@@ -32,6 +32,10 @@ Audience: ILMUcode (the coding tool that builds Afiat). Read `README.md` and
 
 ## 2. Screens (mobile first)
 
+Visual design and layout come from `docs/ui-design.md` (pastel companion style,
+bottom tab bar with a centre Scan button, tabbed result). Where the two differ,
+the UI file wins for look and layout, this file wins for behaviour.
+
 1. **Home**: big "Scan a label" button, "Paste ingredients instead", recent
    scans (device only), language toggle EN/BM, a greyed "Medicine check: coming
    soon" card.

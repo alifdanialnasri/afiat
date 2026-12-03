@@ -5,7 +5,7 @@ Start a fresh ILMUcode session per step. Use `ilmu-glm-5.3` for steps 1, 3, 4 an
 
 Every prompt begins with:
 
-> Read README.md, docs/concept.md and docs/build-spec.md in this repo first. They
+> Read README.md, docs/concept.md, docs/build-spec.md and docs/ui-design.md in this repo first. They
 > are the source of truth. Follow the hard constraints in section 0. Never put the
 > ILMU API key in code; read `ILMU_API_KEY` from the environment and add a
 > `.env.example`.
