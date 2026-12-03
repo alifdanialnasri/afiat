@@ -14,6 +14,7 @@ import {
 import {
   normaliseItem,
   dedupeAndAlias,
+  normaliseTranscript,
   safeParseJson,
   type RawIngredient,
 } from "./normalize.js";
@@ -125,40 +126,31 @@ function normaliseAItems(ingredients: string[]): RawIngredient[] {
   return dedupeAndAlias(ingredients.flatMap((raw) => normaliseItem(raw)));
 }
 
-/** Reconcile A and B normalised sets: flags + overlap ratio. */
+/**
+ * Reconcile A and B normalised sets. The final list is Reader A's list
+ * ONLY: Reader B is used just to flag A items it could not confirm
+ * (case/punctuation-insensitive key match) and to compute overlap.
+ * B-only items are never appended to the list.
+ */
 function reconcile(
   aItems: RawIngredient[],
   bItems: RawIngredient[]
 ): { items: IngredientItem[]; overlap: number } {
-  const aKeys = new Set(aItems.map((i) => ingredientKey(i.name)));
+  const aKeys = aItems.map((i) => ingredientKey(i.name));
   const bKeys = new Set(bItems.map((i) => ingredientKey(i.name)));
-  const inBoth = [...aKeys].filter((k) => bKeys.has(k)).length;
+  const inBoth = aKeys.filter((k) => bKeys.has(k)).length;
   // Agreement is measured against the larger set: a one-item reader
   // that is a subset of the other must not count as full agreement.
   const overlap =
-    aKeys.size && bKeys.size ? inBoth / Math.max(aKeys.size, bKeys.size) : 1;
+    aKeys.length && bKeys.size ? inBoth / Math.max(aKeys.length, bKeys.size) : 1;
 
-  const merged = new Map<string, IngredientItem>();
-  for (const item of aItems) {
-    const key = ingredientKey(item.name);
-    merged.set(key, {
-      name: item.name,
-      note: item.note,
-      flags: bKeys.has(key) ? [] : ["check"],
-    });
-  }
-  for (const item of bItems) {
-    const key = ingredientKey(item.name);
-    if (!merged.has(key)) {
-      merged.set(key, {
-        name: item.name,
-        note: item.note,
-        flags: aKeys.has(key) ? [] : ["check"],
-      });
-    }
-  }
+  const items: IngredientItem[] = aItems.map((item, i) => ({
+    name: item.name,
+    note: item.note,
+    flags: bKeys.has(aKeys[i]) ? [] : ["check"],
+  }));
 
-  return { items: [...merged.values()], overlap };
+  return { items, overlap };
 }
 
 const RETRY_OR_PASTE =
@@ -194,8 +186,8 @@ export async function runExtraction(
   if (readerA) {
     legibility = readerA.legibility;
     mode = readerA.product_type;
-    statements.contains = readerA.contains_statement;
-    statements.may_contain = readerA.may_contain_statement;
+    statements.contains = validContainsStatement(readerA.contains_statement);
+    statements.may_contain = validMayContainStatement(readerA.may_contain_statement);
     unreadable = readerA.unreadable ?? undefined;
     if (legibility === "partial" || legibility === "poor") {
       warnings.push("partial_legibility");
@@ -262,23 +254,47 @@ export async function runExtraction(
 
 /** Normalise a free-text ingredient list (Reader B / pasted text). */
 function normaliseBItems(text: string): RawIngredient[] {
-  return dedupeAndAlias(
-    splitTextList(text)
-      .flatMap((raw) => normaliseItem(raw))
-      .filter((i) => !/unreadable/i.test(i.name))
-  );
-}
-
-function splitTextList(text: string): string[] {
-  return text
-    .split(/\r?\n/)
-    .flatMap((line) => line.split(","))
-    .map((s) => s.trim())
-    .filter(Boolean);
+  return normaliseTranscript(text);
 }
 
 function dedupe<T>(arr: T[]): T[] {
   return [...new Set(arr)];
+}
+
+/**
+ * Label statement validation (build-spec 4.4: allergen statements must
+ * be genuinely printed statements, never model inventions or the "2% or
+ * less" qualifier sentence).
+ */
+const TWO_PERCENT_STATEMENT_RE =
+  /\b(2%|two percent|\d+\s*percent)\s+or less\b/i;
+
+const CONTAINS_PREFIX_RE =
+  /^(?:contains|allergens?|allergy advice)\s*[:,]/i;
+const MAY_CONTAIN_PREFIX_RE =
+  /^(?:may contain|processed in a facility)\b/i;
+
+/** "Contains: X", "Allergens: X", or "Allergy advice: X". */
+export function validContainsStatement(value: string | null): string | null {
+  if (!value) return null;
+  const trimmed = value.trim();
+  if (TWO_PERCENT_STATEMENT_RE.test(trimmed)) return null;
+  if (!CONTAINS_PREFIX_RE.test(trimmed)) return null;
+  // must have an allergen list after the colon/label, not just the header
+  const rest = trimmed.replace(CONTAINS_PREFIX_RE, "").trim();
+  if (!rest) return null;
+  return trimmed;
+}
+
+/** "May contain X" or "Processed in a facility ...". */
+export function validMayContainStatement(value: string | null): string | null {
+  if (!value) return null;
+  const trimmed = value.trim();
+  if (TWO_PERCENT_STATEMENT_RE.test(trimmed)) return null;
+  if (!MAY_CONTAIN_PREFIX_RE.test(trimmed)) return null;
+  const rest = trimmed.replace(MAY_CONTAIN_PREFIX_RE, "").replace(/^[:,\s]*/, "").trim();
+  if (!rest) return null;
+  return trimmed;
 }
 
 export function buildReadersForEnv(env: NodeJS.ProcessEnv): {

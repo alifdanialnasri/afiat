@@ -116,6 +116,45 @@ describe("POST /api/extract", () => {
     expect(res.body.warnings).not.toContain("readers_disagree");
   });
 
+  it("never appends B-only items to the final list", async () => {
+    mockState.a = {
+      resolve: readerAJason({ ingredients: ["Water", "Glycerin"] }),
+    };
+    mockState.b = {
+      resolve: readerBText(["Water", "Glycerin", "SecretBOnlyItem"]),
+    };
+
+    const res = await request(createApp(ENV))
+      .post("/api/extract")
+      .send({ image: IMAGE, lang: "en", imageMeta: { width: 800, height: 800 } });
+
+    expect(res.status).toBe(200);
+    const names = res.body.ingredients.map((i: { name: string }) => i.name);
+    expect(names).toEqual(["Aqua", "Glycerin"]);
+    expect(names).not.toContain("SecretBOnlyItem");
+  });
+
+  it("rejects 2%-or-less text as a contains statement", async () => {
+    mockState.a = {
+      resolve: readerAJason({
+        ingredients: ["Wheat Starch"],
+        contains: "CONTAINS TWO PERCENT OR LESS OF: WHEAT STARCH",
+      }),
+    };
+    mockState.b = { resolve: readerBText(["Wheat Starch"]) };
+
+    const res = await request(createApp(ENV))
+      .post("/api/extract")
+      .send({ image: IMAGE, lang: "en", imageMeta: { width: 800, height: 800 } });
+
+    expect(res.status).toBe(200);
+    expect(res.body.label_statements.contains).toBeNull();
+    // the ingredient itself stays in the list
+    expect(
+      res.body.ingredients.some((i: { name: string }) => /wheat starch/i.test(i.name))
+    ).toBe(true);
+  });
+
   it("adds readers_disagree when overlap is under 60%", async () => {
     mockState.a = { resolve: readerAJason({ ingredients: ["Water", "Glycerin", "Niacinamide"] }) };
     mockState.b = { resolve: readerBText(["Glycerin"]) };
