@@ -154,3 +154,37 @@ export function CheckCircleIcon({ size = 22 }: IconProps) {
     </svg>
   );
 }
+
+export function AlertIcon({ size = 22 }: IconProps) {
+  return (
+    <svg {...base(size)}>
+      <path d="M12 3.5 L21.5 20 H2.5 Z" />
+      <path d="M12 9.5 V14" />
+      <circle cx="12" cy="17" r="0.6" fill="currentColor" />
+    </svg>
+  );
+}
+
+export function CloseIcon({ size = 22 }: IconProps) {
+  return (
+    <svg {...base(size)}>
+      <path d="M6 6 L18 18 M18 6 L6 18" />
+    </svg>
+  );
+}
+
+export function PlusIcon({ size = 22 }: IconProps) {
+  return (
+    <svg {...base(size)}>
+      <path d="M12 5 V19 M5 12 H19" />
+    </svg>
+  );
+}
+
+export function ArrowUpIcon({ size = 22 }: IconProps) {
+  return (
+    <svg {...base(size)}>
+      <path d="M12 19 V5 M6 11 L12 5 L18 11" />
+    </svg>
+  );
+}
