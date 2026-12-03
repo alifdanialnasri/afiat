@@ -4,6 +4,7 @@ import { greetingKey } from "../i18n";
 import { TabBar } from "../components/TabBar";
 import { DisclaimerFooter } from "../components/DisclaimerFooter";
 import { LanguageToggle } from "../components/LanguageToggle";
+import { Lockup } from "../components/Lockup";
 import {
   ClockIcon,
   HeartIcon,
@@ -75,7 +76,8 @@ export function Home() {
       <div className="app-shell">
         <div className="screen-head">
           <div>
-            <h1>
+            <Lockup height={34} />
+            <h1 style={{ marginTop: "10px" }}>
               {t(greetingKey())}
             </h1>
             <p className="muted" style={{ margin: "4px 0 0" }}>{dateLabel}</p>

@@ -7,7 +7,7 @@ export default defineConfig({
     react(),
     VitePWA({
       registerType: "autoUpdate",
-      includeAssets: ["icons/afiat-icon.svg"],
+      includeAssets: ["afiat-favicon.svg", "favicon-32.png", "apple-touch-icon-180.png"],
       manifest: {
         name: "Afiat",
         short_name: "Afiat",
@@ -32,13 +32,13 @@ export default defineConfig({
             purpose: "any",
           },
           {
-            src: "/icons/afiat-maskable-192.png",
+            src: "/icons/afiat-icon-maskable-192.png",
             sizes: "192x192",
             type: "image/png",
             purpose: "maskable",
           },
           {
-            src: "/icons/afiat-maskable-512.png",
+            src: "/icons/afiat-icon-maskable-512.png",
             sizes: "512x512",
             type: "image/png",
             purpose: "maskable",
