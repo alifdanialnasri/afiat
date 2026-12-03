@@ -9,3 +9,6 @@ build/
 .firebase/
 firebase-debug.log
 serviceAccount*.json
+
+# test label photos
+samples/
