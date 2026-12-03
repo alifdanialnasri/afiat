@@ -10,6 +10,7 @@
     "dev": "tsx watch src/index.ts",
     "build": "tsc",
     "start": "node dist/index.js",
+    "try:extract": "tsx scripts/try-extract.mts",
     "test": "vitest run"
   },
   "dependencies": {
