@@ -122,16 +122,7 @@ function parseReaderA(text: string): ReaderAResponse | null {
 
 /** Normalise Reader A's per-item strings, keeping notes attached. */
 function normaliseAItems(ingredients: string[]): RawIngredient[] {
-  const items = ingredients.flatMap((raw) => normaliseItem(raw));
-  const seen = new Map<string, RawIngredient>();
-  for (const item of items) {
-    const key = ingredientKey(item.name);
-    if (!key) continue;
-    const existing = seen.get(key);
-    if (!existing) seen.set(key, { ...item });
-    else if (!existing.note && item.note) existing.note = item.note;
-  }
-  return [...seen.values()];
+  return dedupeAndAlias(ingredients.flatMap((raw) => normaliseItem(raw)));
 }
 
 /** Reconcile A and B normalised sets: flags + overlap ratio. */
@@ -142,8 +133,10 @@ function reconcile(
   const aKeys = new Set(aItems.map((i) => ingredientKey(i.name)));
   const bKeys = new Set(bItems.map((i) => ingredientKey(i.name)));
   const inBoth = [...aKeys].filter((k) => bKeys.has(k)).length;
+  // Agreement is measured against the larger set: a one-item reader
+  // that is a subset of the other must not count as full agreement.
   const overlap =
-    aKeys.size && bKeys.size ? inBoth / Math.min(aKeys.size, bKeys.size) : 1;
+    aKeys.size && bKeys.size ? inBoth / Math.max(aKeys.size, bKeys.size) : 1;
 
   const merged = new Map<string, IngredientItem>();
   for (const item of aItems) {
