@@ -56,6 +56,7 @@
   "review.intro": "Check the list against the label. Tap an item to edit it.",
   "review.checkThis": "check this",
   "review.warning.lowResolution": "The photo was low quality, some items may be wrong",
+  "review.note.lowResolution": "The photo was small, but it read clearly - still worth a quick check",
   "review.warning.partialLegibility": "Parts of the label were hard to read",
   "review.warning.readersDisagree": "Our two readers disagreed, please check the flagged items",
   "review.printedOnLabel": "Printed on the label",

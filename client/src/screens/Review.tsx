@@ -9,6 +9,7 @@ import {
   PlusIcon,
   CloseIcon,
   ScanIcon,
+  InfoIcon,
 } from "../components/Icons";
 import { useScan } from "../scanContext";
 import type { IngredientItem } from "../types";
@@ -82,12 +83,20 @@ export function Review() {
           </div>
         )}
 
-        {warnings.includes("low_resolution") && (
-          <div className="warning-banner" role="status">
-            <AlertIcon size={22} />
-            <span>{t("review.warning.lowResolution")}</span>
-          </div>
-        )}
+        {warnings.includes("low_resolution") &&
+          state.extract.legibility === "clear" && (
+            <div className="info-note" role="status">
+              <InfoIcon size={20} />
+              <span>{t("review.note.lowResolution")}</span>
+            </div>
+          )}
+        {warnings.includes("low_resolution") &&
+          state.extract.legibility !== "clear" && (
+            <div className="warning-banner" role="status">
+              <AlertIcon size={22} />
+              <span>{t("review.warning.lowResolution")}</span>
+            </div>
+          )}
         {warnings.includes("partial_legibility") && (
           <div className="warning-banner" role="status">
             <AlertIcon size={22} />

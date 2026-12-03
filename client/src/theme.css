@@ -591,6 +591,24 @@ h2 {
   margin-top: 1px;
 }
 
+/* Soft informational note - distinct from amber warning banners */
+.info-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: #e9eff8;
+  border: 1.5px solid #b8cbe8;
+  border-radius: 16px;
+  padding: 12px 14px;
+  color: #2d4a6b;
+  font-size: 0.9rem;
+}
+
+.info-note svg {
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
 .label-quote {
   background: #f0ecf8;
   border-radius: 12px;

@@ -165,6 +165,16 @@ export function AlertIcon({ size = 22 }: IconProps) {
   );
 }
 
+export function InfoIcon({ size = 22 }: IconProps) {
+  return (
+    <svg {...base(size)}>
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M12 11 V16.5" />
+      <circle cx="12" cy="8" r="0.6" fill="currentColor" />
+    </svg>
+  );
+}
+
 export function CloseIcon({ size = 22 }: IconProps) {
   return (
     <svg {...base(size)}>

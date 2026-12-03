@@ -56,6 +56,7 @@
   "review.intro": "Semak senarai dengan label. Ketik item untuk menyunting.",
   "review.checkThis": "semak ini",
   "review.warning.lowResolution": "Gambar berkualiti rendah, sesetengah item mungkin salah",
+  "review.note.lowResolution": "Gambar kecil, tetapi dapat dibaca dengan jelas - masih baik disemak cepat",
   "review.warning.partialLegibility": "Sebahagian label sukar dibaca",
   "review.warning.readersDisagree": "Dua pembaca kami tidak sependapat, sila semak item bertanda",
   "review.printedOnLabel": "Tertera pada label",
