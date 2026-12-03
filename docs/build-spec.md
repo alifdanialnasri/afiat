@@ -234,15 +234,40 @@ promise safety, say "not enough information" for unknowns, never give dosage or
 medicine advice, write in `lang` (`en` or `ms`; BM must be natural Malaysian
 Malay, not machine-literal).
 
-## 7. Knowledge base seed
+## 7. Knowledge base seed and approved sources
 
 File `server/data/ingredients.json`. Seed the 150 to 250 most common skincare
-and food ingredients, including all ingredients from the 8 sample labels. Curated
-`sources` come only from: CIR (cir-safety.org), EU CosIng, DermNet
-(dermnetnz.org), NCBI/PubMed, FDA/EFSA, Codex, Malaysia MOH/NPRA. Claude (the
-planning assistant) prepares the seed data in `docs/` for human review; ILMUcode
+and food ingredients, including all ingredients from the 8 sample labels. Claude
+(the planning assistant) prepares the seed in `docs/` for human review; ILMUcode
 loads and uses it. Entries not yet reviewed are tagged `reviewed:false` and shown
-as AI/unverified.
+as "AI explanation, not verified". The app never browses the web live: facts are
+written in advance from the sources below, in our own words, with a link back.
+
+Approved sources (curated `sources` links may only point to these):
+
+| Use | Source | Notes |
+|---|---|---|
+| Skincare safety | CIR (cir-safety.org), EU CosIng (ec.europa.eu/growth/tools-databases/cosing), DermNet (dermnetnz.org) | Primary for cosmetic ingredients and skin conditions |
+| Chemical identity, synonyms | PubChem (pubchem.ncbi.nlm.nih.gov) | Has a free REST API, good for names and CAS numbers |
+| Food additives, E-numbers | EFSA (efsa.europa.eu), FDA additive listings (fda.gov), WHO/Codex | Official safety limits and approvals |
+| Packaged food, additives, allergens | Open Food Facts (world.openfoodfacts.org) | Free API and ingredient/additive taxonomies. Open data licence (ODbL): credit it in the app and README |
+| Supplements and herbal extracts | MedlinePlus (medlineplus.gov), NIH ODS (ods.od.nih.gov) | Public-domain US government text, plain language |
+| Research evidence | PubMed, Cochrane Library | For "what the evidence says" notes |
+| Malaysia | MOH / NPRA (npra.gov.my) for cosmetics and products | Local regulatory context |
+
+Not used in the product: medicine dosing, drug interaction and medicine
+databases (Drugs.com, NHS Medicines A to Z, MedlinePlus drug pages, Open drug
+data). Medicine checks are out of scope ("coming soon").
+
+Rules for using sources:
+- Write the explanations in our own words and link to the source. Do not copy
+  text from Drugs.com, NHS or other copyrighted sites. Short quotes with a link
+  are fine.
+- Credit third-party data in the app footer and README (T&Cs 9.4), including
+  Open Food Facts attribution.
+- Prefer one or two strong sources per ingredient over a long link list.
+- ClinicalTrials.gov, TRIP and Google Scholar are for our own research only, not
+  for in-app links.
 
 ## 8. i18n
 
