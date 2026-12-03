@@ -3,7 +3,6 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { runExtraction, buildReadersForEnv, ExtractError } from "./extract.js";
 import { minuteLimiter } from "./rateLimit.js";
-import type { ExtractResponse } from "./types.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const clientDist = path.resolve(here, "../../client/dist");
@@ -126,6 +125,7 @@ export function createApp(env: NodeJS.ProcessEnv = process.env) {
 
   // Error handler: never echoes request bodies.
   app.use((err: express.Errback, _req: express.Request, res: express.Response, _next: express.NextFunction) => {
+    void err;
     res.status(500).json({ error: "Something went wrong. Please try again." });
   });
 
