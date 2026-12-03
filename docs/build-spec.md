@@ -60,7 +60,8 @@ the UI file wins for look and layout, this file wins for behaviour.
 
 ## 3. API (all stateless, no body logging)
 
-`POST /api/extract` body `{ image: "data:image/jpeg;base64,...", lang }`
+`POST /api/extract` body `{ image: "data:image/jpeg;base64,...", lang, imageMeta: { width, height } }`
+(width/height are those of the ORIGINAL photo before downscaling, measured on the client; used for the `low_resolution` warning)
 Runs two ILMU calls in parallel (section 4), reconciles, returns:
 ```json
 {
