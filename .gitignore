@@ -10,5 +10,8 @@ build/
 firebase-debug.log
 serviceAccount*.json
 
+# build artifacts
+*.tsbuildinfo
+
 # test label photos
 samples/
