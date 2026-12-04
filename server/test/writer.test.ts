@@ -6,6 +6,7 @@ import {
   writeAnalysis,
   fallbackWriter,
   validateWriterOutput,
+  bmOutputHasBadTerms,
 } from "../src/writer.js";
 import { getUnknownCards, setCacheDir } from "../src/cards.js";
 import { runRules } from "../src/rules.js";
@@ -192,6 +193,79 @@ describe("writeAnalysis fallback", () => {
       }) as unknown as Parameters<typeof writeAnalysis>[2]
     );
     expect(result.headline).toBe("Lebih baik dielak");
+  });
+
+  it("BM glossary: falls back when the AI writes 'pengekang'", async () => {
+    const rules = rulesFor(S1, { skin: ["eczema_prone"], food: [] });
+    const result = await writeAnalysis(
+      { lang: "ms", mode: "skincare", verdict: "caution", rules, allergenLines: [] },
+      AI_CONFIG,
+      (async () =>
+        JSON.stringify({
+          headline: "Produk ini mengandungi bahan pengekang",
+          reasons: ["Bahan pengekang boleh merengsakan kulit"],
+          if_you_still_buy: ["Buat ujian tampalan dahulu."],
+          tips: ["Berhenti jika gatal."],
+        })) as unknown as Parameters<typeof writeAnalysis>[2]
+    );
+    expect(result.usedFallback).toBe(true);
+    // the deterministic fallback never uses the bad term
+    expect(JSON.stringify(result)).not.toMatch(/pengekang/i);
+  });
+
+  it("BM glossary: falls back when the AI writes 'pengawat'", async () => {
+    const rules = rulesFor(S1, { skin: [], food: [] });
+    const result = await writeAnalysis(
+      { lang: "ms", mode: "skincare", verdict: "ok", rules, allergenLines: [] },
+      AI_CONFIG,
+      (async () =>
+        JSON.stringify({
+          headline: "Mengandungi pengawat",
+          reasons: [],
+          if_you_still_buy: [],
+          tips: [],
+        })) as unknown as Parameters<typeof writeAnalysis>[2]
+    );
+    expect(result.usedFallback).toBe(true);
+  });
+
+  it("BM glossary: correct term 'pengawet' passes", async () => {
+    const rules = rulesFor(S1, { skin: [], food: [] });
+    const result = await writeAnalysis(
+      { lang: "ms", mode: "skincare", verdict: "caution", rules, allergenLines: [] },
+      AI_CONFIG,
+      (async () =>
+        JSON.stringify({
+          headline: "Mengandungi pengawet yang mungkin merengsakan",
+          reasons: ["Pengawet ini boleh mengganggu kulit sensitif"],
+          if_you_still_buy: ["Buat ujian tampalan pada lengan dalaman."],
+          tips: ["Berhenti jika kulit terasa gatal."],
+        })) as unknown as Parameters<typeof writeAnalysis>[2]
+    );
+    expect(result.usedFallback).toBe(false);
+  });
+});
+
+describe("bmOutputHasBadTerms", () => {
+  const output = (text: string) => ({
+    headline: text,
+    reasons: [],
+    whyForYou: {},
+    ifYouStillBuy: [],
+    tips: [],
+  });
+
+  it("detects pengekang and pengawat in BM output", () => {
+    expect(bmOutputHasBadTerms(output("bahan pengekang"), "ms")).toBe(true);
+    expect(bmOutputHasBadTerms(output("mengandungi pengawat"), "ms")).toBe(true);
+  });
+
+  it("passes on the correct term", () => {
+    expect(bmOutputHasBadTerms(output("mengandungi pengawet"), "ms")).toBe(false);
+  });
+
+  it("does not apply to EN output", () => {
+    expect(bmOutputHasBadTerms(output("pengekang"), "en")).toBe(false);
   });
 });
 

@@ -42,7 +42,14 @@ verdict keep the headline short and calm.
 If the mode is skincare/body care, "if_you_still_buy" is: patch test on the inner forearm for 48 hours,
 start small, watch for redness/itching/swelling, stop and ask a doctor or pharmacist if it happens.
 If the mode is food, "if_you_still_buy" is: avoid / ask first / check with your doctor.
-Write in lang "en" or "ms". If ms, write natural Malaysian Malay, not machine-literal.
+Write in lang "en" or "ms". If ms, write natural Malaysian Malay, not machine-literal, and use
+ONLY this glossary for these terms (never invent alternatives like "pengekang"):
+preservative = pengawet, fragrance = pewangi, allergen = alergen, allergy = alahan,
+irritate = merengsakan, sensitive skin = kulit sensitif, eczema-prone = cenderung ekzema,
+moisturiser = pelembap, sunscreen = pelindung matahari, ingredient = bahan, label = label,
+formaldehyde = formaldehid, patch test = ujian tampalan, doctor = doktor,
+pharmacist = ahli farmasi, avoid = elakkan, caution = berhati-hati.
+Prefer simple spoken Malaysian Malay.
 Return JSON only: {"headline":"...","reasons":["up to 3 short reasons"],
 "why_for_you":{"ingredient name":"one plain sentence"},
 "if_you_still_buy":["..."],"tips":["..."]}`;
@@ -123,6 +130,25 @@ export function headlineMentionsUnselectedAllergen(
   return false;
 }
 
+/** Known BM mistranslation markers (e.g. "bahan pengekang"). */
+const BM_BAD_TERMS = [/\bpengekang\b/i, /\bpengawat\b/i];
+
+/**
+ * BM glossary validator: Malay output must not contain known
+ * mistranslations like "pengekang"/"pengawat" (correct: "pengawet").
+ */
+export function bmOutputHasBadTerms(output: WriterOutput, lang: Lang): boolean {
+  if (lang !== "ms") return false;
+  const allText = [
+    output.headline,
+    ...output.reasons,
+    ...Object.values(output.whyForYou),
+    ...output.ifYouStillBuy,
+    ...output.tips,
+  ].join(" ");
+  return BM_BAD_TERMS.some((re) => re.test(allText));
+}
+
 /** Deterministic fallback: seed plain text + rule reasons. */
 export function fallbackWriter(input: WriterInput): WriterOutput {
   const { lang, mode, verdict, rules } = input;
@@ -192,7 +218,7 @@ export function fallbackWriter(input: WriterInput): WriterOutput {
           ]
       : ms
         ? [
-            "Uji tampal pada lengan dalaman selama 48 jam.",
+            "Buat ujian tampalan pada lengan dalaman selama 48 jam.",
             "Mula dengan jumlah kecil.",
             "Perhatikan kemerahan, gatal atau bengkak.",
             "Berhenti dan rujuk doktor atau ahli farmasi jika ia berlaku.",
@@ -272,7 +298,12 @@ export async function writeAnalysis(
     const valid = validateWriterOutput(parsed);
     // A2: reject a headline/reasons that mention an allergen the user
     // did not select (informational only)
-    if (valid && !headlineMentionsUnselectedAllergen(valid, input.informationalAllergens ?? [])) {
+    // BM glossary: reject mistranslated terms (e.g. "pengekang")
+    if (
+      valid &&
+      !headlineMentionsUnselectedAllergen(valid, input.informationalAllergens ?? []) &&
+      !bmOutputHasBadTerms(valid, input.lang)
+    ) {
       return { ...valid, usedFallback: false };
     }
   } catch {
