@@ -1,0 +1,104 @@
+import { describe, expect, it } from "vitest";
+import { readFileSync, readdirSync, accessSync } from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+/**
+ * CSS-level layout assertions: the shared page container must centre
+ * itself (margin-inline: auto) at every breakpoint, and the desktop
+ * main area must not add asymmetric padding. Reads the built
+ * stylesheet from client/dist after `npm run build`.
+ */
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const distDir = path.resolve(here, "../dist");
+
+function readBuiltCss(): string {
+  const assets = readdirSync(path.join(distDir, "assets")).filter((f) =>
+    f.endsWith(".css")
+  );
+  expect(assets.length).toBeGreaterThan(0);
+  return readFileSync(path.join(distDir, "assets", assets[0]), "utf8");
+}
+
+/** Extract one media query block (minified: @media(...){...} nested). */
+function mediaBlock(css: string, query: string): string {
+  const start = css.indexOf(query);
+  if (start === -1) return "";
+  // walk braces to find the end of this media block
+  let depth = 0;
+  let i = css.indexOf("{", start);
+  const blockStart = i;
+  for (; i < css.length; i++) {
+    if (css[i] === "{") depth++;
+    else if (css[i] === "}") {
+      depth--;
+      if (depth === 0) return css.slice(blockStart + 1, i);
+    }
+  }
+  return "";
+}
+
+describe("shared page container CSS", () => {
+  it("centres with margin-inline: auto and a min() width", () => {
+    const css = readBuiltCss();
+    const shellRule = css.match(/\.app-shell\{[^}]*\}/)?.[0] ?? "";
+    expect(shellRule).toMatch(/margin-inline:\s*auto/);
+    expect(shellRule).toMatch(/width:\s*min\(100%,\s*480px\)/);
+  });
+
+  it("desktop shell caps at 1120px, still auto-centred, symmetric padding", () => {
+    const css = readBuiltCss();
+    const desktopBlock = mediaBlock(css, "@media(min-width:1024px)");
+    expect(desktopBlock).not.toBe("");
+    const shellRule = desktopBlock.match(/\.app-shell\{[^}]*\}/)?.[0] ?? "";
+    expect(shellRule).toMatch(/width:\s*min\(100%,\s*1120px\)/);
+    expect(shellRule).toMatch(/margin-inline:\s*auto/);
+    // symmetric horizontal padding: 32px <inline-clamp> 48px (no
+    // separate left/right values)
+    expect(shellRule).toMatch(/padding:\s*32px clamp\([^)]*\) 48px/);
+  });
+
+  it("tablet shell uses the 720px cap", () => {
+    const css = readBuiltCss();
+    const tabletBlock = mediaBlock(
+      css,
+      "@media(min-width:640px)and (max-width:1023px)"
+    );
+    expect(tabletBlock).not.toBe("");
+    const shellRule = tabletBlock.match(/\.app-shell\{[^}]*\}/)?.[0] ?? "";
+    expect(shellRule).toMatch(/width:\s*min\(100%,\s*720px\)/);
+  });
+
+  it("main area has no asymmetric left/right padding", () => {
+    const css = readBuiltCss();
+    const mainRules = css.match(/\.app-main\{[^}]*\}/g) ?? [];
+    for (const rule of mainRules) {
+      expect(rule).not.toMatch(/padding-left/);
+      expect(rule).not.toMatch(/margin-left/);
+    }
+  });
+
+  it("route transition ends at translate 0", () => {
+    const css = readBuiltCss();
+    const routeIn = css.match(/@keyframes route-in\{[^@]*\}/)?.[0] ?? "";
+    expect(routeIn).toMatch(/translateY\(12px\)/);
+    expect(routeIn).toMatch(/translateY\(0\)/);
+  });
+
+  it("medicine card has the same radius as the pastel cards", () => {
+    const css = readBuiltCss();
+    const rules = css.match(/\.card--disabled\{[^}]*\}/g) ?? [];
+    const base = rules.find((r) => r.includes("border-radius"));
+    expect(base).toBeDefined();
+    expect(base).toMatch(/border-radius:\s*24px/);
+  });
+});
+
+describe("build is fresh", () => {
+  it("client build exists", () => {
+    expect(() =>
+      accessSync(path.join(distDir, "index.html"))
+    ).not.toThrow();
+  });
+});

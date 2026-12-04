@@ -17,13 +17,7 @@ import { TabBar } from "./TabBar";
  * Responsive app shell: bottom tab bar + safe-area padding on
  * phone/tablet, sticky left sidebar (no tab bar) on desktop >= 1024px.
  */
-export function AppShell({
-  children,
-  paddedBottom = true,
-}: {
-  children: ReactNode;
-  paddedBottom?: boolean;
-}) {
+export function AppShell({ children }: { children: ReactNode }) {
   const bp = useBreakpoint();
 
   return (
@@ -34,7 +28,7 @@ export function AppShell({
           <main className="app-main">{children}</main>
         </>
       ) : (
-        <main className={paddedBottom ? "app-main app-main--padded" : "app-main"}>
+        <main className="app-main">
           {children}
           <TabBar />
         </main>

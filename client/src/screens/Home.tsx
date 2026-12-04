@@ -119,21 +119,23 @@ export function Home() {
   return (
     <AppShell>
       <div className="app-shell">
-        {/* Greeting row: lockup + toggle, greeting + date below (phone) */}
+        {/* Greeting row: lockup + toggle (phone/tablet only - the
+            desktop sidebar holds the toggle), greeting + date below */}
         <div className="screen-head">
           <div>
-            <div className="greeting-row">
-              {isDesktop ? null : <Lockup height={30} />}
-              <div style={{ marginLeft: "auto" }}>
-                <LanguageToggle />
+            {!isDesktop && (
+              <div className="greeting-row">
+                <Lockup height={30} />
+                <div style={{ marginLeft: "auto" }}>
+                  <LanguageToggle />
+                </div>
               </div>
-            </div>
+            )}
             <h1 style={{ marginTop: isDesktop ? 0 : "10px" }}>
               {t(greetingKey())}
             </h1>
             <p className="muted" style={{ margin: "4px 0 0" }}>{dateLabel}</p>
           </div>
-          {isDesktop ? <LanguageToggle /> : null}
         </div>
 
         {isDesktop ? (

@@ -73,9 +73,15 @@ h2 {
 
 /* ---------- Layout ---------- */
 
+/* ---------- Shared page container ----------
+   Every screen renders .app-shell inside AppShell's main area. The
+   container centres itself with margin-inline: auto and its content
+   width is capped per breakpoint. The main area has NO asymmetric
+   padding so left/right gaps stay equal. */
+
 .app-shell {
-  max-width: 480px;
-  margin: 0 auto;
+  width: min(100%, 480px);
+  margin-inline: auto;
   padding: 20px 16px calc(112px + env(safe-area-inset-bottom));
   min-height: 100dvh;
   display: flex;
@@ -94,15 +100,10 @@ h2 {
   min-height: 100dvh;
 }
 
-.app-main--padded {
-  /* leave room for the fixed bottom tab bar incl. safe area */
-  padding-bottom: 0;
-}
-
 /* Tablet: centred column up to 720px, 2-column card grid */
 @media (min-width: 640px) and (max-width: 1023px) {
   .app-shell {
-    max-width: 720px;
+    width: min(100%, 720px);
     padding: 28px 24px calc(112px + env(safe-area-inset-bottom));
   }
   .mode-grid {
@@ -119,7 +120,9 @@ h2 {
   }
 }
 
-/* Desktop: sidebar layout, no tab bar */
+/* Desktop: sidebar layout, no tab bar. Main area is flex:1 with
+   min-width:0 and symmetric zero padding - centring is done by the
+   page container inside it. */
 @media (min-width: 1024px) {
   .app-frame--desktop {
     display: grid;
@@ -130,10 +133,9 @@ h2 {
     min-width: 0;
   }
   .app-shell {
-    max-width: 1120px;
-    width: 100%;
-    margin: 0;
-    padding: 40px 48px 48px;
+    width: min(100%, 1120px);
+    margin-inline: auto;
+    padding: 32px clamp(20px, 3vw, 40px) 48px;
     min-height: 100dvh;
   }
   .tabbar {
@@ -328,12 +330,16 @@ h2 {
   box-shadow: 0 10px 28px rgba(90, 80, 130, 0.16);
 }
 
+/* Greyed "coming soon" card: same radius/padding/shadow base as the
+   pastel cards (.card gives 24px radius + soft shadow), keeps the
+   non-interactive look. */
 .card--disabled {
   background: #f0f0f2;
   color: #6b6d78;
   cursor: not-allowed;
-  box-shadow: none;
-  border: none;
+  border: 1px solid rgba(124, 107, 178, 0.08);
+  box-shadow: 0 6px 24px rgba(90, 80, 130, 0.06);
+  border-radius: 24px;
   width: 100%;
   display: flex;
   align-items: center;
@@ -345,7 +351,7 @@ h2 {
 
 .card--disabled:hover {
   transform: none;
-  box-shadow: none;
+  box-shadow: 0 6px 24px rgba(90, 80, 130, 0.06);
 }
 
 .tint-pink {
