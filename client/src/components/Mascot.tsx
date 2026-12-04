@@ -24,9 +24,11 @@ const EYES: Record<MascotExpression, "open" | "flat"> = {
 export function Mascot({
   size = 120,
   expression = "happy",
+  idle = false,
 }: {
   size?: number;
   expression?: MascotExpression;
+  idle?: boolean;
 }) {
   return (
     <svg
@@ -35,6 +37,7 @@ export function Mascot({
       viewBox="0 0 200 200"
       role="img"
       aria-hidden="true"
+      className={idle ? "mascot-idle" : undefined}
     >
       {/* body: rounded droplet */}
       <path
@@ -54,18 +57,20 @@ export function Mascot({
       {/* cheek tints */}
       <circle cx="70" cy="112" r="9" fill="#d8b7c8" opacity="0.55" />
       <circle cx="130" cy="112" r="9" fill="#d8b7c8" opacity="0.55" />
-      {/* eyes */}
-      {EYES[expression] === "open" ? (
-        <>
-          <circle cx="80" cy="104" r="6.5" fill="#24252d" />
-          <circle cx="120" cy="104" r="6.5" fill="#24252d" />
-        </>
-      ) : (
-        <>
-          <path d="M73 104 L87 104" stroke="#24252d" strokeWidth="4" strokeLinecap="round" />
-          <path d="M113 104 L127 104" stroke="#24252d" strokeWidth="4" strokeLinecap="round" />
-        </>
-      )}
+      {/* eyes (grouped so the idle blink can scale them) */}
+      <g className="mascot-eyes">
+        {EYES[expression] === "open" ? (
+          <>
+            <circle cx="80" cy="104" r="6.5" fill="#24252d" />
+            <circle cx="120" cy="104" r="6.5" fill="#24252d" />
+          </>
+        ) : (
+          <>
+            <path d="M73 104 L87 104" stroke="#24252d" strokeWidth="4" strokeLinecap="round" />
+            <path d="M113 104 L127 104" stroke="#24252d" strokeWidth="4" strokeLinecap="round" />
+          </>
+        )}
+      </g>
       {/* mouth */}
       <path
         d={MOUTHS[expression]}

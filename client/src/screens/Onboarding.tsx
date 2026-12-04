@@ -1,6 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import { useLang } from "../i18n/LangContext";
 import { Lockup } from "../components/Lockup";
+import { Mascot } from "../components/Mascot";
 import { setOnboarded } from "../storage";
 
 export function Onboarding() {
@@ -14,8 +15,9 @@ export function Onboarding() {
 
   return (
     <div className="app-shell app-shell--plain">
-      <div className="mascot-spot">
+      <div className="mascot-spot rise-in">
         <Lockup height={72} />
+        <Mascot size={110} expression="happy" idle />
       </div>
 
       <div className="stack" style={{ textAlign: "center", alignItems: "center" }}>

@@ -10,7 +10,13 @@ export function LanguageToggle() {
   ];
 
   return (
-    <div className="lang-toggle" role="group" aria-label={t("profile.language")}>
+    <div
+      className="lang-toggle"
+      role="group"
+      aria-label={t("profile.language")}
+      data-active={lang}
+    >
+      <span className="lang-thumb" aria-hidden="true" />
       {options.map((opt) => (
         <button
           key={opt.value}

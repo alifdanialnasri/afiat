@@ -14,6 +14,7 @@
   "onboarding.privacyBody": "Sensitiviti anda disimpan hanya pada peranti ini. Tiada akaun, dan tiada maklumat kesihatan disimpan pada mana-mana pelayan.",
 
   "home.whatChecking": "Apa yang anda semak hari ini?",
+  "home.heroSub": "Pilih satu, kemudian imej label",
   "home.scanLabel": "Imej label",
   "home.emergency": "Reaksi alahan teruk?",
   "home.call999": "Telefon 999",
@@ -36,6 +37,10 @@
   "scan.placeholderTitle": "Imbasan datang dalam langkah seterusnya",
   "scan.placeholderBody": "Ambil gambar label, semakan kualiti dan semakan semula bahan belum disertakan dalam binaan ini.",
   "scan.guidance": "Isikan bingkai dengan senarai bahan sahaja, cahaya baik, tiada silau",
+  "scan.guidanceSub": "Satu gambar jelas sudah memadai",
+  "scan.dropZone": "Letak gambar di sini, atau klik untuk memilih",
+  "scan.dropHint": "Anda juga boleh tampal dari papan klip dengan Ctrl+V",
+  "scan.previewAlt": "Gambar label yang anda pilih",
   "scan.takePhoto": "Ambil gambar",
   "scan.pasteInstead": "Taip bahan sebaliknya",
   "scan.pasteTitle": "Taip senarai bahan",
@@ -51,6 +56,7 @@
   "scan.cancel": "Batal",
   "scan.errorRetry": "Kami tidak dapat membaca label. Sila cuba lagi, atau taip senarai bahan.",
   "scan.errorGeneric": "Sesuatu tidak kena. Sila cuba lagi.",
+  "scan.errorRetryAction": "Mula semula",
 
   "review.title": "Semak bahan",
   "review.intro": "Semak senarai dengan label. Ketik item untuk menyunting.",
@@ -66,6 +72,8 @@
   "review.add": "Tambah",
   "review.removeItem": "Buang",
   "review.moveUp": "Naik",
+  "review.showPhoto": "Tunjuk gambar",
+  "review.yourPhoto": "Gambar anda",
   "review.confirmCheck": "Saya telah menyemak senarai ini dengan label",
   "review.analyse": "Analisis",
   "review.emptyList": "Senarai kosong. Tambah bahan atau imbas semula.",
@@ -74,7 +82,9 @@
   "review.readAgain": "Tidak dapat membaca label dengan jelas. Cuba lagi dengan cahaya lebih baik, lebih dekat, atau taip senarai ini.",
 
   "result.title": "Keputusan",
-  "result.placeholder": "Analisis datang dalam langkah seterusnya",
+  "result.placeholder": "Analisis datang dalam langkah seterusnya.",
+  "result.demoHeadline": "Guna berhati-hati (demo)",
+  "result.demoReason": "Beginilah keputusan anda akan kelihatan dalam langkah seterusnya",
   "result.confirmedList": "Senarai yang anda sahkan",
   "result.scanAnother": "Imbas lagi",
 

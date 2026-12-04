@@ -14,6 +14,7 @@
   "onboarding.privacyBody": "Your sensitivities are stored only on this device. There is no account, and no health information is kept on any server.",
 
   "home.whatChecking": "What are you checking today?",
+  "home.heroSub": "Pick one, then scan the label",
   "home.scanLabel": "Scan a label",
   "home.emergency": "Severe allergic reaction?",
   "home.call999": "Call 999",
@@ -36,6 +37,10 @@
   "scan.placeholderTitle": "Scan is coming in the next step",
   "scan.placeholderBody": "Label capture, quality checks and ingredient review are not part of this build yet.",
   "scan.guidance": "Fill the frame with only the ingredient list, good light, no glare",
+  "scan.guidanceSub": "One clear photo is all we need",
+  "scan.dropZone": "Drop a photo here, or click to choose",
+  "scan.dropHint": "You can also paste from the clipboard with Ctrl+V",
+  "scan.previewAlt": "The label photo you chose",
   "scan.takePhoto": "Take a photo",
   "scan.pasteInstead": "Paste ingredients instead",
   "scan.pasteTitle": "Paste the ingredient list",
@@ -51,6 +56,7 @@
   "scan.cancel": "Cancel",
   "scan.errorRetry": "We could not read the label. Please try again, or paste the ingredient list instead.",
   "scan.errorGeneric": "Something went wrong. Please try again.",
+  "scan.errorRetryAction": "Start over",
 
   "review.title": "Review ingredients",
   "review.intro": "Check the list against the label. Tap an item to edit it.",
@@ -66,6 +72,8 @@
   "review.add": "Add",
   "review.removeItem": "Remove",
   "review.moveUp": "Move up",
+  "review.showPhoto": "Show photo",
+  "review.yourPhoto": "Your photo",
   "review.confirmCheck": "I checked this list against the label",
   "review.analyse": "Analyse",
   "review.emptyList": "The list is empty. Add ingredients or scan again.",
@@ -74,7 +82,9 @@
   "review.readAgain": "Could not read the label clearly enough. Try again with better light, closer, or paste the list instead.",
 
   "result.title": "Result",
-  "result.placeholder": "Analysis comes in the next step",
+  "result.placeholder": "Analysis comes in the next step.",
+  "result.demoHeadline": "Use caution (demo)",
+  "result.demoReason": "This is how your verdict will look in the next step",
   "result.confirmedList": "Your confirmed list",
   "result.scanAnother": "Scan another",
 
