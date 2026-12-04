@@ -40,6 +40,21 @@ return an empty ingredients array and legibility "poor".`;
 export const READER_B_PROMPT = `Transcribe the ingredient list exactly as printed, in order. Output plain text
 only. If part is unreadable write [unreadable]. Do not guess.`;
 
+/** Text mode (pasted ingredients): same JSON shape, no photo involved. */
+export const READER_A_TEXT_PROMPT = `Read this pasted ingredient list and structure it. Use only the text given.
+Return JSON only: {"product_type":"skincare|bodycare|food|unknown",
+"legibility":"clear|partial|poor","ingredients":["..."],
+"contains_statement":"verbatim text of a printed Contains/Allergen sentence or null",
+"may_contain_statement":"verbatim text of a printed May contain sentence or null",
+"unreadable":"what you could not read"}.
+Include active and inactive ingredients. Flatten bracketed sub-ingredients into
+separate items. Split "(and)" groups. Keep names as written. Do not guess missing
+words. Do not add typical ingredients. If the list is empty or unusable, return an
+empty ingredients array and legibility "poor".
+
+PASTED TEXT:
+`;
+
 const OVERLAP_THRESHOLD = 0.6;
 
 export type ReaderResult =
@@ -86,13 +101,19 @@ function toResult(r: PromiseSettledResult<string>): ReaderResult {
     : { ok: false, error: r.reason instanceof Error ? r.reason.message : "reader failed" };
 }
 
-/** Run both readers in parallel; each failure is tolerated. */
+/**
+ * Run both readers in parallel; each failure is tolerated. Text mode
+ * (pasted list, no image): Reader A gets a text-specific prompt that
+ * includes the pasted text, Reader B is skipped.
+ */
 async function runReaders(
   readers: Readers,
   input: PipelineInput
 ): Promise<{ a: ReaderResult; b: ReaderResult }> {
   const [a, b] = await Promise.allSettled([
-    readers.readA(READER_A_PROMPT, input.imageDataUrl),
+    input.text
+      ? readers.readA(READER_A_TEXT_PROMPT + input.text.slice(0, 20_000), undefined)
+      : readers.readA(READER_A_PROMPT, input.imageDataUrl),
     input.imageDataUrl
       ? readers.readB(READER_B_PROMPT, input.imageDataUrl)
       : Promise.reject(new Error("no image")),

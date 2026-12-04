@@ -315,6 +315,36 @@ describe("POST /api/extract", () => {
 });
 
 describe("POST /api/extract-text", () => {
+  it("pasted text reaches Reader A's prompt (text mode, no image prompt)", async () => {
+    mockState.a = {
+      resolve: readerAJason({ ingredients: ["Water", "Glycerin", "Fragrance"] }),
+    };
+    mockState.b = null;
+
+    const res = await request(createApp(ENV))
+      .post("/api/extract-text")
+      .send({ text: "Water, Glycerin, Fragrance", lang: "en" });
+
+    // the pasted text must be inside the prompt Reader A received
+    expect(mockState.callsA.length).toBeGreaterThan(0);
+    const lastPrompt = mockState.callsA[mockState.callsA.length - 1];
+    expect(lastPrompt).toContain("Water, Glycerin, Fragrance");
+    // the text-specific prompt, never the label-photo prompt
+    expect(lastPrompt).toContain("pasted ingredient list");
+    expect(lastPrompt).not.toContain("Read this product label photo");
+
+    // and the parsed result flows through
+    expect(res.status).toBe(200);
+    expect(res.body.ingredients.map((i: { name: string }) => i.name)).toEqual([
+      "Aqua",
+      "Glycerin",
+      "Fragrance",
+    ]);
+    expect(res.body.legibility).toBe("clear");
+    // Reader B is skipped in text mode
+    expect(mockState.callsB.length).toBe(0);
+  });
+
   it("parses pasted text via Reader A and returns clear+partial flow", async () => {
     mockState.a = { resolve: readerAJason({ ingredients: ["Water", "Glycerin"] }) };
     mockState.b = null;
