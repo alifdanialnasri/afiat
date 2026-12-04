@@ -127,20 +127,24 @@ describe("Result screen (EN)", () => {
   it("shows the verdict word with the headline, groups and disclaimer", () => {
     const { container, unmount } = renderResult(fixture());
 
-    // verdict word + headline
-    expect(screen.getByText(/Use caution · A few things to watch/i)).toBeTruthy();
+    // verdict word shown ONCE, headline separate (no duplication)
+    const verdictWords = screen.getAllByText(/Use caution/i);
+    expect(verdictWords.length).toBe(1);
+    expect(screen.getByText("A few things to watch")).toBeTruthy();
 
-    // attention group: avoid (Milk) before caution (Fragrance)
-    const headings = screen.getAllByText(/Needs your attention/i);
+    // attention group with count, open by default
+    const headings = screen.getAllByText(/Needs your attention \(2\)/i);
     expect(headings.length).toBeGreaterThan(0);
 
-    // status chips: icon + word, not colour alone
-    expect(screen.getAllByText("Avoid").length).toBeGreaterThan(0);
-    expect(screen.getAllByText("Caution").length).toBeGreaterThan(0);
+    // compact rows present with status dots (icon + group headings
+    // carry the status words, not colour alone)
+    const dots = document.querySelectorAll(".status-dot");
+    expect(dots.length).toBeGreaterThan(0);
 
-    // unknown group
-    expect(screen.getByText("Mystery Blend")).toBeTruthy();
-    expect(screen.getByText(/AI explanation, not verified/i)).toBeTruthy();
+    // unknown group collapsed by default with a count
+    expect(screen.getByRole("button", { name: /Not enough info \(1\)/i })).toBeTruthy();
+    // the 'Looks fine' group also collapsed with a count
+    expect(screen.getByRole("button", { name: /Looks fine \(1\)/i })).toBeTruthy();
 
     // disclaimer footer (VerdictReveal includes one too)
     expect(screen.getAllByText(/Not medical advice/i).length).toBeGreaterThan(0);

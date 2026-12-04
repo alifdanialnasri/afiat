@@ -47,18 +47,29 @@ export function VerdictReveal({
   }
 
   const { tint, icon: Icon, mascot } = VERDICT_META[verdict];
+  const verdictWord = t(
+    verdict === "ok"
+      ? "result.verdict.ok"
+      : verdict === "caution"
+        ? "result.verdict.caution"
+        : "result.verdict.avoid"
+  );
 
   return (
     <div className={`card verdict-reveal ${tint}`} role="status">
       <div className="verdict-body">
-        <Mascot size={84} expression={mascot} />
-        <span className="verdict-icon">
-          <Icon size={30} />
-        </span>
+        {/* mascot + status icon in fixed slots, never over the text */}
+        <div className="verdict-mascot-slot">
+          <Mascot size={84} expression={mascot} />
+          <span className="verdict-icon">
+            <Icon size={26} />
+          </span>
+        </div>
         <div className="verdict-text">
-          <h2 style={{ margin: 0, fontSize: "1.35rem" }}>{headline}</h2>
+          <p className="verdict-word">{verdictWord}</p>
+          <h2 className="verdict-headline">{headline}</h2>
           {reasons && reasons.length > 0 && (
-            <ul className="muted" style={{ margin: "8px 0 0", paddingLeft: "18px" }}>
+            <ul className="muted verdict-reasons">
               {reasons.map((r) => (
                 <li key={r}>{r}</li>
               ))}

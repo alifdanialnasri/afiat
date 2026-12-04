@@ -2,12 +2,8 @@ import { useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
 import { useLang } from "../i18n/LangContext";
 import { AppShell } from "../components/AppShell";
-import { VerdictReveal, type Verdict } from "../components/VerdictReveal";
+import { VerdictReveal } from "../components/VerdictReveal";
 import {
-  AlertIcon,
-  InfoIcon,
-  CheckCircleIcon,
-  StopIcon,
   ChevronDownIcon,
   ChevronRightIcon,
   ScanIcon,
@@ -23,12 +19,6 @@ import { markSaved, toHistoryEntry, addHistory } from "../history";
 import type { HistoryEntry } from "../history";
 
 type Tab = "ingredients" | "why" | "tips";
-
-const VERDICT_LABEL: Record<Verdict, string> = {
-  ok: "result.verdict.ok",
-  caution: "result.verdict.caution",
-  avoid: "result.verdict.avoid",
-};
 
 /**
  * Result screen. Live mode reads state.analysis (in-memory); read-only
@@ -49,6 +39,7 @@ export function Result({ entry }: { entry?: HistoryEntry }) {
   const [tab, setTab] = useState<Tab>("ingredients");
   const [expanded, setExpanded] = useState<string | null>(null);
   const [fineOpen, setFineOpen] = useState(false);
+  const [unknownOpen, setUnknownOpen] = useState(false);
   const [saveOpen, setSaveOpen] = useState(false);
   const [productName, setProductName] = useState(entry?.productName ?? "");
   const [saved, setSaved] = useState(Boolean(entry?.saved));
@@ -64,8 +55,6 @@ export function Result({ entry }: { entry?: HistoryEntry }) {
   }
 
   const groups = groupIngredients(response.ingredients);
-  const verdictWord = t(VERDICT_LABEL[response.verdict]);
-
   const historyEntryId = entry?.id;
 
   const saveProduct = () => {
@@ -103,7 +92,7 @@ export function Result({ entry }: { entry?: HistoryEntry }) {
     <div aria-live="polite">
       <VerdictReveal
         verdict={response.verdict}
-        headline={`${verdictWord} · ${response.headline}`}
+        headline={response.headline}
         reasons={response.reasons}
       />
       {!isReadOnly && (
@@ -191,6 +180,8 @@ export function Result({ entry }: { entry?: HistoryEntry }) {
             setExpanded={setExpanded}
             fineOpen={fineOpen}
             setFineOpen={setFineOpen}
+            unknownOpen={unknownOpen}
+            setUnknownOpen={setUnknownOpen}
             t={t}
           />
         )}
@@ -227,33 +218,22 @@ export function Result({ entry }: { entry?: HistoryEntry }) {
 
 // ---------- Ingredients tab ----------
 
-function StatusChip({ status, t }: { status: string; t: (k: string) => string }) {
-  const map: Record<string, { key: string; Icon: typeof AlertIcon; cls: string }> = {
-    avoid: { key: "result.status.avoid", Icon: StopIcon, cls: "chip-status--avoid" },
-    caution: { key: "result.status.caution", Icon: AlertIcon, cls: "chip-status--caution" },
-    unknown: { key: "result.status.unknown", Icon: InfoIcon, cls: "chip-status--unknown" },
-    ok: { key: "result.status.ok", Icon: CheckCircleIcon, cls: "chip-status--ok" },
-  };
-  const meta = map[status] ?? map.unknown;
-  return (
-    <span className={`chip-status ${meta.cls}`}>
-      <meta.Icon size={14} />
-      {t(meta.key)}
-    </span>
-  );
-}
 
 function IngredientRow({
   ing,
   expanded,
   onToggle,
   t,
+  hideNoInfo,
 }: {
   ing: AnalyzedIngredient;
   expanded: boolean;
   onToggle: () => void;
   t: (k: string) => string;
+  hideNoInfo?: boolean;
 }) {
+  const summary =
+    ing.what_it_does || (hideNoInfo ? "" : t("result.noInfo"));
   return (
     <div className={`result-row${expanded ? " result-row--open" : ""}`}>
       <button
@@ -262,14 +242,14 @@ function IngredientRow({
         aria-expanded={expanded}
         onClick={onToggle}
       >
+        <span className="status-dot status-dot--${ing.status}" aria-hidden="true" />
         <span className="result-row-name">{ing.canonicalName ?? ing.printedName}</span>
-        <StatusChip status={ing.status} t={t} />
         {expanded ? <ChevronDownIcon size={18} /> : <ChevronRightIcon size={18} />}
       </button>
 
       {!expanded && (
         <p className="result-row-line">
-          {ing.what_it_does || t("result.noInfo")}
+          {summary}
           {ing.why_for_you && (
             <span className="result-row-why"> {ing.why_for_you}</span>
           )}
@@ -278,7 +258,7 @@ function IngredientRow({
 
       {expanded && (
         <div className="result-row-detail stack" style={{ gap: "8px" }}>
-          <p style={{ margin: 0 }}>{ing.what_it_does || t("result.noInfo")}</p>
+          {summary && <p style={{ margin: 0 }}>{summary}</p>}
           {ing.why_for_you && (
             <p className="result-row-why" style={{ margin: 0 }}>
               {ing.why_for_you}
@@ -319,6 +299,8 @@ function IngredientList({
   setExpanded,
   fineOpen,
   setFineOpen,
+  unknownOpen,
+  setUnknownOpen,
   t,
 }: {
   groups: ReturnType<typeof groupIngredients>;
@@ -326,6 +308,8 @@ function IngredientList({
   setExpanded: (name: string | null) => void;
   fineOpen: boolean;
   setFineOpen: (open: boolean) => void;
+  unknownOpen: boolean;
+  setUnknownOpen: (open: boolean) => void;
   t: (k: string) => string;
 }) {
   // paginate very long "Looks fine" groups: first 30 + expand-all
@@ -336,28 +320,9 @@ function IngredientList({
     <div className="stack" style={{ gap: "16px" }}>
       {groups.attention.length > 0 && (
         <section>
-          <h2 className="section-label">{t("result.group.attention")}</h2>
+          <GroupHeading label={t("result.group.attention")} count={groups.attention.length} />
           <div className="stack" style={{ gap: "8px", marginTop: "8px" }}>
             {groups.attention.map((ing) => (
-              <IngredientRow
-                key={ing.printedName}
-                ing={ing}
-                expanded={expanded === ing.printedName}
-                onToggle={() =>
-                  setExpanded(expanded === ing.printedName ? null : ing.printedName)
-                }
-                t={t}
-              />
-            ))}
-          </div>
-        </section>
-      )}
-
-      {groups.unknown.length > 0 && (
-        <section>
-          <h2 className="section-label">{t("result.group.unknown")}</h2>
-          <div className="stack" style={{ gap: "8px", marginTop: "8px" }}>
-            {groups.unknown.map((ing) => (
               <IngredientRow
                 key={ing.printedName}
                 ing={ing}
@@ -380,7 +345,8 @@ function IngredientList({
             aria-expanded={fineOpen}
             onClick={() => setFineOpen(!fineOpen)}
           >
-            <span className="section-label" style={{ margin: 0 }}>
+            <span className="group-heading">
+              <span className="status-dot status-dot--ok" aria-hidden="true" />
               {t("result.group.fine")} ({groups.fine.length})
             </span>
             <ChevronDownIcon size={18} />
@@ -403,12 +369,57 @@ function IngredientList({
         </section>
       )}
 
+      {groups.unknown.length > 0 && (
+        <section>
+          <button
+            type="button"
+            className="fine-toggle"
+            aria-expanded={unknownOpen}
+            onClick={() => setUnknownOpen(!unknownOpen)}
+          >
+            <span className="group-heading">
+              <span className="status-dot status-dot--unknown" aria-hidden="true" />
+              {t("result.group.unknown")} ({groups.unknown.length})
+            </span>
+            <ChevronDownIcon size={18} />
+          </button>
+          {unknownOpen && (
+            <div className="stack" style={{ gap: "8px", marginTop: "8px" }}>
+              <p className="muted" style={{ margin: 0, fontSize: "0.82rem" }}>
+                {t("result.group.unknownNote")}
+              </p>
+              {groups.unknown.map((ing) => (
+                <IngredientRow
+                  key={ing.printedName}
+                  ing={ing}
+                  expanded={expanded === ing.printedName}
+                  onToggle={() =>
+                    setExpanded(expanded === ing.printedName ? null : ing.printedName)
+                  }
+                  t={t}
+                  hideNoInfo
+                />
+              ))}
+            </div>
+          )}
+        </section>
+      )}
+
       {groups.attention.length === 0 &&
         groups.unknown.length === 0 &&
         groups.fine.length === 0 && (
           <p className="empty-state">{t("result.emptyList")}</p>
         )}
     </div>
+  );
+}
+
+function GroupHeading({ label, count }: { label: string; count: number }) {
+  return (
+    <h2 className="group-heading group-heading--static">
+      <span className="status-dot status-dot--caution" aria-hidden="true" />
+      {label} ({count})
+    </h2>
   );
 }
 
