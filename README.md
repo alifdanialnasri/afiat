@@ -26,7 +26,7 @@ prototype made for one real person, not a finished commercial product.
 ## Who it is for
 
 I built Afiat for someone close to me with sensitive, eczema-prone skin. Before buying
-any skincare they photograph the ingredient list and look up every chemical name by
+any skincare she photograph the ingredient list and look up every chemical name by
 hand. It is slow, confusing without a chemistry background, and easy to get wrong.
 People with food allergies or diet limits have the same problem with food labels.
 
@@ -194,7 +194,26 @@ result against sample labels. All of it is shared openly in this repository.
 _To be added after the real-user session: who used it, what they checked, and one quote,
 only with their agreement._
 
-<!-- Add a "Feedback" section here once the feedback page is merged. -->
+## Feedback
+
+Anyone can leave public feedback (a star rating, a category and a short message) on the
+Feedback page - no account needed. Messages are moderated automatically: links, emails,
+phone numbers, identity numbers, profanity and spam-like input are rejected, and items
+with 3 reports are hidden.
+
+Feedback is stored in **Firebase Firestore**, which the **server only** accesses with the
+Admin SDK - browsers never talk to Firebase, and Firestore rules deny all client access.
+Documents contain only: nickname, rating, category, message, lang, createdAt, status -
+never IPs, user agents or anything health-related. No request bodies are logged.
+
+Server environment variables (in `.env`, never committed):
+
+- `FIREBASE_SERVICE_ACCOUNT_PATH` - path to a service-account JSON file outside the repo
+  (or `FIREBASE_SERVICE_ACCOUNT_JSON` with the JSON inline)
+- `ADMIN_TOKEN` - token for the hide/delete moderation endpoints
+  (`X-Admin-Token` header, compared in constant time)
+
+Without these, feedback runs in an in-memory dev store and the page says so.
 
 ## Team
 
