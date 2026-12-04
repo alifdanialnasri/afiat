@@ -57,6 +57,7 @@
   "scan.errorRetry": "We could not read the label. Please try again, or paste the ingredient list instead.",
   "scan.errorGeneric": "Something went wrong. Please try again.",
   "scan.errorRetryAction": "Start over",
+  "scan.missingNotice": "Your last scan wasn't kept. Photos and label text are never saved, so please scan again.",
 
   "review.title": "Review ingredients",
   "review.intro": "Check the list against the label. Tap an item to edit it.",

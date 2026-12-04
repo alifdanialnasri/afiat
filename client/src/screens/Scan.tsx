@@ -10,8 +10,10 @@ import {
   CloseIcon,
   CameraIcon,
   DropletIcon,
+  InfoIcon,
 } from "../components/Icons";
 import { useScan } from "../scanContext";
+import { consumeScanMissingNotice } from "../scanMissing";
 import { prepareForUpload, TooSmallError, loadImage } from "../image";
 import { callExtract, callExtractText } from "../types";
 import type { ExtractResponse } from "../types";
@@ -38,6 +40,9 @@ export function Scan() {
   const [phase, setPhase] = useState<Phase>({ kind: "idle" });
   const [pastedText, setPastedText] = useState("");
   const [dragOver, setDragOver] = useState(false);
+  // one-time notice when Review/Result redirected here because the
+  // in-memory scan state was missing (direct load or refresh)
+  const showMissingNotice = useState(() => consumeScanMissingNotice())[0];
 
   // release the preview object URL whenever the phase leaves it
   const setPhaseReleasing = useCallback((next: Phase) => {
@@ -279,6 +284,13 @@ export function Scan() {
     <AppShell>
       <div className="app-shell">
         <h1 className="rise-in">{t("scan.title")}</h1>
+
+        {showMissingNotice && (
+          <div className="info-note" role="status">
+            <InfoIcon size={20} />
+            <span>{t("scan.missingNotice")}</span>
+          </div>
+        )}
 
         {phase.kind === "idle" && (
           <div className={bp === "desktop" ? "layout-2col layout-2col--scan" : "stack"}>

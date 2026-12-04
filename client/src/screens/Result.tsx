@@ -1,5 +1,5 @@
-import { useEffect, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useState } from "react";
+import { Navigate, useNavigate } from "react-router-dom";
 import { useLang } from "../i18n/LangContext";
 import { AppShell } from "../components/AppShell";
 import { VerdictReveal, type Verdict } from "../components/VerdictReveal";
@@ -14,6 +14,7 @@ import {
   HeartIcon,
 } from "../components/Icons";
 import { useScan } from "../scanContext";
+import { raiseScanMissingNotice } from "../scanMissing";
 import { useBreakpoint } from "../hooks/useBreakpoint";
 import { groupIngredients, type AnalyzedIngredient } from "../types";
 import { getProfile } from "../storage";
@@ -52,13 +53,14 @@ export function Result({ entry }: { entry?: HistoryEntry }) {
   const [saved, setSaved] = useState(Boolean(entry?.saved));
   const [accordionOpen, setAccordionOpen] = useState(false);
 
-  // No analysis (e.g. direct navigation): back to scan. Kept AFTER all
-  // hooks so the hook order is stable.
-  useEffect(() => {
-    if (!response) navigate("/scan", { replace: true });
-  }, [response, navigate]);
-
-  if (!response) return null;
+  // No analysis (e.g. direct navigation or refresh): the scan state is
+  // intentionally in-memory only, so redirect to /scan declaratively -
+  // never navigate() during render, never a blank page. All hooks run
+  // before this return. (Read-only history entries render normally.)
+  if (!response) {
+    raiseScanMissingNotice();
+    return <Navigate to="/scan" replace />;
+  }
 
   const groups = groupIngredients(response.ingredients);
   const verdictWord = t(VERDICT_LABEL[response.verdict]);

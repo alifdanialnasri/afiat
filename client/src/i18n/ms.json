@@ -57,6 +57,7 @@
   "scan.errorRetry": "Kami tidak dapat membaca label. Sila cuba lagi, atau taip senarai bahan.",
   "scan.errorGeneric": "Sesuatu tidak kena. Sila cuba lagi.",
   "scan.errorRetryAction": "Mula semula",
+  "scan.missingNotice": "Imbasan terakhir anda tidak disimpan. Gambar dan teks label tidak pernah disimpan, jadi sila imbas semula.",
 
   "review.title": "Semak bahan",
   "review.intro": "Semak senarai dengan label. Ketik item untuk menyunting.",

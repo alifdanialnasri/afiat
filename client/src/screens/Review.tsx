@@ -1,5 +1,5 @@
-import { useEffect, useRef, useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useRef, useState } from "react";
+import { Navigate, useNavigate } from "react-router-dom";
 import { useLang } from "../i18n/LangContext";
 import { AppShell } from "../components/AppShell";
 import { DisclaimerFooter } from "../components/DisclaimerFooter";
@@ -14,6 +14,7 @@ import {
   CameraIcon,
 } from "../components/Icons";
 import { useScan } from "../scanContext";
+import { raiseScanMissingNotice } from "../scanMissing";
 import { useBreakpoint } from "../hooks/useBreakpoint";
 import { callAnalyze, needsRetakeGate } from "../types";
 import { getProfile } from "../storage";
@@ -44,13 +45,14 @@ export function Review() {
 
   const extract = state.extract;
 
-  // No extract result (e.g. direct navigation): back to scan. Kept
-  // AFTER all hooks so the hook order stays stable.
-  useEffect(() => {
-    if (!extract) navigate("/scan", { replace: true });
-  }, [extract, navigate]);
-
-  if (!extract) return null;
+  // No extract result (e.g. direct navigation or refresh): the scan
+  // state is intentionally in-memory only, so redirect to /scan
+  // declaratively - never navigate() during render, never a blank
+  // page. All hooks run before this return.
+  if (!extract) {
+    raiseScanMissingNotice();
+    return <Navigate to="/scan" replace />;
+  }
 
   const update = (next: IngredientItem[], addedIndex = -1) => {
     setItems(next);
