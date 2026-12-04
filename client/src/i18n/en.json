@@ -60,6 +60,10 @@
   "scan.errorGeneric": "Something went wrong. Please try again.",
   "scan.errorRetryAction": "Start over",
   "scan.missingNotice": "Your last scan wasn't kept. Photos and label text are never saved, so please scan again.",
+  "scan.takePhoto": "Take a photo",
+  "scan.uploadPhoto": "Upload a photo",
+  "scan.readingList": "Reading your list...",
+  "scan.analysingTitle": "Reading the label",
 
   "review.title": "Review ingredients",
   "review.intro": "Check the list against the label. Tap an item to edit it.",

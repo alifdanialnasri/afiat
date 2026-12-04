@@ -252,3 +252,13 @@ export function ArrowUpIcon({ size = 22 }: IconProps) {
     </svg>
   );
 }
+
+export function ImageIcon({ size = 22 }: IconProps) {
+  return (
+    <svg {...base(size)}>
+      <rect x="3.5" y="5" width="17" height="14" rx="3" />
+      <circle cx="8.5" cy="9.5" r="1.5" />
+      <path d="M4.5 17 L9.5 12 L13 15.5 L16 13 L19.5 16.5" />
+    </svg>
+  );
+}

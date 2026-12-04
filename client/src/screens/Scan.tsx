@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import { useNavigate } from "react-router-dom";
 import { useLang } from "../i18n/LangContext";
 import { AppShell } from "../components/AppShell";
@@ -7,11 +7,12 @@ import { Mascot } from "../components/Mascot";
 import {
   ScanIcon,
   AlertIcon,
-  CloseIcon,
   CameraIcon,
   DropletIcon,
   InfoIcon,
+  ImageIcon,
 } from "../components/Icons";
+import { ProgressModal } from "../components/ProgressModal";
 import { useScan } from "../scanContext";
 import { consumeScanMissingNotice } from "../scanMissing";
 import { prepareForUpload, TooSmallError, loadImage } from "../image";
@@ -24,6 +25,7 @@ type Phase =
   | { kind: "tooSmall"; width: number; height: number; file: File; previewUrl: string }
   | { kind: "uploading"; previewUrl: string; step: 0 | 1 | 2; original: { width: number; height: number } }
   | { kind: "pasting" }
+  | { kind: "readingText" } // pasted-list request in flight (modal)
   | { kind: "error"; message: string };
 
 export function Scan() {
@@ -31,7 +33,8 @@ export function Scan() {
   const navigate = useNavigate();
   const bp = useBreakpoint();
   const { setState } = useScan();
-  const fileInputRef = useRef<HTMLInputElement>(null);
+  const cameraInputRef = useRef<HTMLInputElement>(null);
+  const uploadInputRef = useRef<HTMLInputElement>(null);
   const abortRef = useRef<AbortController | null>(null);
   const previewUrlRef = useRef<string | null>(null);
   // photo the scan context takes ownership of on success
@@ -40,11 +43,15 @@ export function Scan() {
   const [phase, setPhase] = useState<Phase>({ kind: "idle" });
   const [pastedText, setPastedText] = useState("");
   const [dragOver, setDragOver] = useState(false);
+  // in-flight guard: true from the moment a request starts until it
+  // settles; prevents double submits and double file picks
+  const busyRef = useRef(false);
   // one-time notice when Review/Result redirected here because the
   // in-memory scan state was missing (direct load or refresh)
   const showMissingNotice = useState(() => consumeScanMissingNotice())[0];
 
-  // release the preview object URL whenever the phase leaves it
+  // release the preview object URL whenever the phase leaves it, and
+  // release the in-flight guard when landing in a resting phase
   const setPhaseReleasing = useCallback((next: Phase) => {
     const keepsUrl =
       (next.kind === "tooSmall" || next.kind === "uploading") && next.previewUrl;
@@ -53,6 +60,16 @@ export function Scan() {
       previewUrlRef.current = null;
     }
     if (keepsUrl) previewUrlRef.current = keepsUrl;
+    // resting phases: no request in flight any more (the paste form
+    // counts - a cancel returns there with the request aborted)
+    if (
+      next.kind === "idle" ||
+      next.kind === "error" ||
+      next.kind === "tooSmall" ||
+      next.kind === "pasting"
+    ) {
+      busyRef.current = false;
+    }
     setPhase(next);
   }, []);
 
@@ -147,6 +164,8 @@ export function Scan() {
   };
 
   const onFileChosen = async (file: File) => {
+    if (busyRef.current) return;
+    busyRef.current = true;
     try {
       const img = await loadImage(file);
       const previewUrl = URL.createObjectURL(file);
@@ -188,15 +207,17 @@ export function Scan() {
 
   const submitPasted = async () => {
     if (pastedText.trim().length < 3) return;
+    if (busyRef.current) return; // a request is already in flight
+    busyRef.current = true;
     const controller = new AbortController();
     abortRef.current = controller;
-    setPhaseReleasing({ kind: "pasting" });
+    setPhase({ kind: "readingText" });
     try {
       const result = await callExtractText({ text: pastedText, lang }, controller.signal);
       applyResult(result);
     } catch (err) {
       if ((err as Error).name === "AbortError") {
-        setPhaseReleasing({ kind: "idle" });
+        setPhaseReleasing({ kind: "pasting" });
         return;
       }
       setPhaseReleasing({
@@ -214,57 +235,34 @@ export function Scan() {
     abortRef.current?.abort();
     activePhotoRef.current = null;
     activeSizeRef.current = null;
-    setPhaseReleasing({ kind: "idle" });
-    setPastedText("");
+    // return to the paste box with the text still filled in
+    setPhaseReleasing({ kind: "pasting" });
   };
 
   const isTouch =
     typeof window !== "undefined" &&
     window.matchMedia?.("(hover: none) and (pointer: coarse)").matches;
 
-  const stepLabels = [
-    t("scan.progress.reading"),
-    t("scan.progress.checking"),
-    t("scan.progress.preparing"),
-  ];
-
-  const previewCard = (previewUrl: string, original: { width: number; height: number }, step: 0 | 1 | 2) => (
-    <div className="card">
-      <div className="stack" style={{ gap: "14px" }}>
-        <div className="preview-frame">
-          <img src={previewUrl} alt={t("scan.previewAlt")} />
-          <span className="preview-size-chip">
-            {original.width} × {original.height}
-          </span>
-          <span className="scan-line" aria-hidden="true" />
-        </div>
-        <ol className="step-list" style={{ listStyle: "none", margin: 0, padding: 0 }}>
-          {stepLabels.map((label, i) => {
-            const state = i < step ? "done" : i === step ? "active" : "todo";
-            return (
-              <li key={label} className={`step-row step-row--${state}`}>
-                <span className={`step-dot${state === "done" ? " step-dot--done" : ""}${state === "active" ? " step-dot--active" : ""}`}>
-                  {state === "done" ? (
-                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#ffffff" strokeWidth="3" strokeLinecap="round" className="step-tick">
-                      <path d="M5 12.5 L10 17.5 L19 7" />
-                    </svg>
-                  ) : null}
-                </span>
-                <span>{label}</span>
-              </li>
-            );
-          })}
-        </ol>
-        <div className="progress-track" role="progressbar" aria-valuenow={(step + 1) * 33} aria-valuemin={0} aria-valuemax={100}>
-          <div className="progress-bar" style={{ width: `${(step + 1) * 33}%`, transition: `width ${bp === "desktop" ? "400" : "250"}ms var(--ease-out)` }} />
-        </div>
-        <button type="button" className="btn btn--secondary btn--block" onClick={cancel}>
-          <CloseIcon size={18} />
-          {t("scan.cancel")}
-        </button>
-      </div>
-    </div>
+  // shared progress modal shown while a request runs (photo reading
+  // and pasted-text reading). Photo mode keeps the preview image
+  // inside the modal; text mode shows a short reading line.
+  const progressModal = (steps: { label: string; active: boolean; done: boolean }[], progress: number, onCancel: () => void, children?: ReactNode) => (
+    <ProgressModal
+      title={t("scan.analysingTitle")}
+      steps={steps}
+      progress={progress}
+      onCancel={onCancel}
+      cancelLabel={t("scan.cancel")}
+    >
+      {children}
+    </ProgressModal>
   );
+
+  const uploadSteps = (step: 0 | 1 | 2) => [
+    { label: t("scan.progress.reading"), active: step === 0, done: step > 0 },
+    { label: t("scan.progress.checking"), active: step === 1, done: step > 1 },
+    { label: t("scan.progress.preparing"), active: step === 2, done: false },
+  ];
 
   const guidanceCard = (
     <div className="card" style={{ textAlign: "center" }}>
@@ -295,59 +293,115 @@ export function Scan() {
         {phase.kind === "idle" && (
           <div className={bp === "desktop" ? "layout-2col layout-2col--scan" : "stack"}>
             <div className="stack" style={{ gap: "14px" }}>
+              {/*
+                Two labelled photo inputs:
+                - camera (touch only): capture="environment"
+                - upload (every device): no capture, opens the gallery
+                Both feed the same flow (size check, preview, extraction).
+              */}
+              {isTouch && (
+                <input
+                  ref={cameraInputRef}
+                  type="file"
+                  accept="image/*"
+                  capture="environment"
+                  className="hidden-input"
+                  aria-hidden="true"
+                  tabIndex={-1}
+                  onChange={(e) => {
+                    const file = e.target.files?.[0];
+                    e.target.value = "";
+                    if (file) void onFileChosen(file);
+                  }}
+                />
+              )}
               <input
-                ref={fileInputRef}
+                ref={uploadInputRef}
                 type="file"
                 accept="image/*"
-                {...(isTouch ? { capture: "environment" as const } : {})}
-                style={{ display: "none" }}
+                className="hidden-input"
+                aria-hidden="true"
+                tabIndex={-1}
                 onChange={(e) => {
                   const file = e.target.files?.[0];
                   e.target.value = "";
                   if (file) void onFileChosen(file);
                 }}
               />
-              <div
-                className={`drop-zone${dragOver ? " drop-zone--over" : ""} rise-in`}
-                role="button"
-                tabIndex={0}
-                aria-label={t("scan.dropZone")}
-                onClick={() => fileInputRef.current?.click()}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
+
+              {bp === "desktop" ? (
+                <div
+                  className={`drop-zone${dragOver ? " drop-zone--over" : ""} rise-in`}
+                  role="button"
+                  tabIndex={0}
+                  aria-label={t("scan.dropZone")}
+                  onClick={() => uploadInputRef.current?.click()}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter" || e.key === " ") {
+                      e.preventDefault();
+                      uploadInputRef.current?.click();
+                    }
+                  }}
+                  onDragOver={(e) => {
                     e.preventDefault();
-                    fileInputRef.current?.click();
-                  }
-                }}
-                onDragOver={(e) => {
-                  e.preventDefault();
-                  setDragOver(true);
-                }}
-                onDragLeave={() => setDragOver(false)}
-                onDrop={(e) => {
-                  e.preventDefault();
-                  setDragOver(false);
-                  const file = Array.from(e.dataTransfer.files).find((f) =>
-                    f.type.startsWith("image/")
-                  );
-                  if (file) void onFileChosen(file);
-                }}
-              >
-                <span className="drop-icon">
-                  {isTouch ? <CameraIcon size={40} /> : <ScanIcon size={40} />}
-                </span>
-                <p style={{ fontWeight: 600, margin: 0 }}>{t("scan.dropZone")}</p>
-                {!isTouch && (
+                    setDragOver(true);
+                  }}
+                  onDragLeave={() => setDragOver(false)}
+                  onDrop={(e) => {
+                    e.preventDefault();
+                    setDragOver(false);
+                    const file = Array.from(e.dataTransfer.files).find((f) =>
+                      f.type.startsWith("image/")
+                    );
+                    if (file) void onFileChosen(file);
+                  }}
+                >
+                  <span className="drop-icon">
+                    <ScanIcon size={40} />
+                  </span>
+                  <p style={{ fontWeight: 600, margin: 0 }}>{t("scan.dropZone")}</p>
                   <p className="muted" style={{ margin: 0, fontSize: "0.85rem" }}>
                     {t("scan.dropHint")}
                   </p>
-                )}
-              </div>
+                  <button
+                    type="button"
+                    className="btn btn--secondary btn--small"
+                    onClick={(e) => {
+                      e.stopPropagation();
+                      uploadInputRef.current?.click();
+                    }}
+                  >
+                    <ImageIcon size={18} />
+                    {t("scan.uploadPhoto")}
+                  </button>
+                </div>
+              ) : (
+                <div className="photo-buttons rise-in">
+                  {isTouch && (
+                    <button
+                      type="button"
+                      className="btn btn--primary photo-btn"
+                      onClick={() => cameraInputRef.current?.click()}
+                    >
+                      <CameraIcon size={24} />
+                      {t("scan.takePhoto")}
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    className={`btn ${isTouch ? "btn--secondary" : "btn--primary"} photo-btn`}
+                    onClick={() => uploadInputRef.current?.click()}
+                  >
+                    <ImageIcon size={24} />
+                    {t("scan.uploadPhoto")}
+                  </button>
+                </div>
+              )}
 
               <button
                 type="button"
                 className="btn btn--secondary btn--block rise-in"
-                onClick={() => setPhaseReleasing({ kind: "pasting" })}
+                onClick={() => setPhase({ kind: "pasting" })}
               >
                 {t("scan.pasteInstead")}
               </button>
@@ -384,7 +438,28 @@ export function Scan() {
         )}
 
         {phase.kind === "uploading" &&
-          previewCard(phase.previewUrl, phase.original, phase.step)}
+          progressModal(
+            uploadSteps(phase.step),
+            (phase.step + 1) * 33,
+            cancel,
+            <div className="preview-frame">
+              <img src={phase.previewUrl} alt={t("scan.previewAlt")} />
+              {phase.original && (
+                <span className="preview-size-chip">
+                  {phase.original.width} × {phase.original.height}
+                </span>
+              )}
+            </div>
+          )}
+
+        {phase.kind === "readingText" &&
+          progressModal(
+            [
+              { label: t("scan.readingList"), active: true, done: false },
+            ],
+            50,
+            cancel
+          )}
 
         {phase.kind === "pasting" && (
           <div className="card rise-in">

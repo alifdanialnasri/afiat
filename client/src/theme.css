@@ -2164,6 +2164,34 @@ input.ingredient-edit,
   gap: 10px;
 }
 
+/* ---------- Scan: two photo buttons + hidden inputs ---------- */
+
+.hidden-input {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  overflow: hidden;
+}
+
+.photo-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+@media (min-width: 480px) {
+  .photo-buttons {
+    flex-direction: row;
+  }
+}
+
+.photo-btn {
+  flex: 1;
+  min-height: 64px;
+}
+
 /* ---------- Scroll reveal ---------- */
 
 .reveal-hidden {

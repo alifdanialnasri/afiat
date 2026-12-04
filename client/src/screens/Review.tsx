@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useRef, useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
 import { useLang } from "../i18n/LangContext";
 import { AppShell } from "../components/AppShell";
@@ -14,10 +14,10 @@ import {
   PencilIcon,
   SearchIcon,
 } from "../components/Icons";
+import { ProgressModal } from "../components/ProgressModal";
 import { useScan } from "../scanContext";
 import { raiseScanMissingNotice } from "../scanMissing";
 import { useBreakpoint } from "../hooks/useBreakpoint";
-import { useReducedMotion } from "../hooks/useReducedMotion";
 import { callAnalyze, needsRetakeGate } from "../types";
 import { getProfile } from "../storage";
 import { getHistorySettings, addHistory, toHistoryEntry } from "../history";
@@ -32,7 +32,6 @@ export function Review() {
   const { t, lang } = useLang();
   const navigate = useNavigate();
   const bp = useBreakpoint();
-  const reduced = useReducedMotion();
   const { state, setState, reset } = useScan();
 
   const [items, setItems] = useState<IngredientItem[]>(
@@ -47,7 +46,6 @@ export function Review() {
   const [editValue, setEditValue] = useState("");
   const [filter, setFilter] = useState("");
   const abortRef = useRef<AbortController | null>(null);
-  const modalRef = useRef<HTMLDivElement>(null);
 
   const extract = state.extract;
 
@@ -163,30 +161,6 @@ export function Review() {
     setItems(next);
     setState({ ...state, edited: true, confirmedIngredients: next });
   };
-
-  // ---- focus trap for the analysis modal ----
-  useEffect(() => {
-    if (phase.kind !== "analysing") return;
-    const modal = modalRef.current;
-    if (!modal) return;
-    const focusables = modal.querySelectorAll<HTMLElement>("button, [tabindex]:not([tabindex='-1'])");
-    (focusables[0] ?? modal).focus();
-
-    const trap = (e: KeyboardEvent) => {
-      if (e.key !== "Tab" || !focusables.length) return;
-      const first = focusables[0];
-      const last = focusables[focusables.length - 1];
-      if (e.shiftKey && document.activeElement === first) {
-        e.preventDefault();
-        last.focus();
-      } else if (!e.shiftKey && document.activeElement === last) {
-        e.preventDefault();
-        first.focus();
-      }
-    };
-    modal.addEventListener("keydown", trap);
-    return () => modal.removeEventListener("keydown", trap);
-  }, [phase.kind]);
 
   // ---- badge: only when warranted ----
   const badgeWarranted =
@@ -444,49 +418,33 @@ export function Review() {
     </div>
   ) : null;
 
-  // analysis modal overlay (B1): centred, focus-trapped, aria-live
+  // analysis modal overlay (B1): shared centred component
   const analyseModal =
     phase.kind === "analysing" ? (
-      <div
-        className="modal-backdrop"
-        role="dialog"
-        aria-modal="true"
-        aria-label={t("review.analysingTitle")}
-      >
-        <div className={`modal-card${reduced ? "" : " rise-in"}`} ref={modalRef} tabIndex={-1}>
-          <div className="stack" style={{ gap: "14px" }} aria-live="polite">
-            <p className="section-label" style={{ margin: 0 }}>
-              {t("review.analysingTitle")}
-            </p>
-            <div className="step-row step-row--active">
-              <span className="step-dot step-dot--active" />
-              <span>
-                {phase.step === 0
-                  ? t("review.progress.checking", { count: items.length })
-                  : t("review.progress.checkingDone")}
-              </span>
-            </div>
-            <div className={`step-row ${phase.step >= 1 ? "step-row--active" : ""}`}>
-              <span className={`step-dot${phase.step >= 1 ? " step-dot--active" : ""}`} />
-              <span>{t("review.progress.writing")}</span>
-            </div>
-            <div className="progress-track" role="progressbar" aria-valuenow={phase.step === 0 ? 50 : 90} aria-valuemin={0} aria-valuemax={100}>
-              <div className="progress-bar" style={{ width: `${phase.step === 0 ? 50 : 90}%` }} />
-            </div>
-            <button
-              type="button"
-              className="btn btn--secondary btn--block"
-              onClick={() => {
-                abortRef.current?.abort();
-                setPhase({ kind: "idle" });
-              }}
-            >
-              <CloseIcon size={18} />
-              {t("scan.cancel")}
-            </button>
-          </div>
-        </div>
-      </div>
+      <ProgressModal
+        title={t("review.analysingTitle")}
+        steps={[
+          {
+            label:
+              phase.step === 0
+                ? t("review.progress.checking", { count: items.length })
+                : t("review.progress.checkingDone"),
+            active: true,
+            done: phase.step >= 1,
+          },
+          {
+            label: t("review.progress.writing"),
+            active: phase.step >= 1,
+            done: false,
+          },
+        ]}
+        progress={phase.step === 0 ? 50 : 90}
+        onCancel={() => {
+          abortRef.current?.abort();
+          setPhase({ kind: "idle" });
+        }}
+        cancelLabel={t("scan.cancel")}
+      />
     ) : null;
 
   return (

@@ -60,6 +60,10 @@
   "scan.errorGeneric": "Sesuatu tidak kena. Sila cuba lagi.",
   "scan.errorRetryAction": "Mula semula",
   "scan.missingNotice": "Imbasan terakhir anda tidak disimpan. Gambar dan teks label tidak pernah disimpan, jadi sila imbas semula.",
+  "scan.takePhoto": "Ambil gambar",
+  "scan.uploadPhoto": "Muat naik gambar",
+  "scan.readingList": "Membaca senarai anda...",
+  "scan.analysingTitle": "Membaca label",
 
   "review.title": "Semak bahan",
   "review.intro": "Semak senarai dengan label. Ketik item untuk menyunting.",
