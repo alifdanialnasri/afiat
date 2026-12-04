@@ -13,5 +13,8 @@ serviceAccount*.json
 # build artifacts
 *.tsbuildinfo
 
+# server-side AI ingredient-card cache (ingredient facts only)
+server/.cache/
+
 # test label photos
 samples/

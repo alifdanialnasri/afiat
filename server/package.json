@@ -11,6 +11,7 @@
     "build": "tsc",
     "start": "node dist/index.js",
     "try:extract": "tsx scripts/try-extract.mts",
+    "try:analyze": "tsx scripts/try-analyze.mts",
     "test": "vitest run"
   },
   "dependencies": {
