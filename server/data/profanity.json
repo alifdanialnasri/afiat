@@ -1,0 +1,10 @@
+{
+  "_comment": "Basic English and Bahasa Malaysia profanity list for feedback moderation. Kept minimal and non-exhaustive on purpose; matches word stems so inflections are caught.",
+  "words": [
+    "fuck", "fucking", "shit", "bitch", "bastard", "asshole", "dick", "cunt",
+    "piss", "slut", "whore", "wanker", "bollocks", "arsehole",
+    "babi", "sial", "celaka", "pukimak", "anjing", "kurang ajar", "hampes",
+    "kepala bapak", "sundal", "pelacur", "gila babi", "bodoh", "bangang",
+    "tankap", "suck my", "motherfucker"
+  ]
+}

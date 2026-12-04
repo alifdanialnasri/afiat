@@ -3,6 +3,7 @@ import { fileURLToPath } from "node:url";
 import { config as loadEnv } from "dotenv";
 import { createApp } from "./app.js";
 import { describeEnv } from "./env.js";
+import { createFirestoreStore, MemoryFeedbackStore, type FeedbackStore } from "./feedbackStore.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 // dist/index.js -> server/dist, so the repo root is two levels up.
@@ -23,9 +24,38 @@ console.log(
 );
 console.log(`ILMU base URL: ${env.baseUrl}`);
 
+// ---- Feedback store: Firestore when configured, else in-memory ----
+// Firebase is accessed ONLY from this server via the Admin SDK.
+// Config comes from env: FIREBASE_SERVICE_ACCOUNT_PATH (file outside
+// the repo) or FIREBASE_SERVICE_ACCOUNT_JSON. Secrets are never
+// logged.
+let feedbackStore: FeedbackStore = new MemoryFeedbackStore();
+let feedbackConfigured = false;
+const serviceAccountPath = process.env.FIREBASE_SERVICE_ACCOUNT_PATH;
+const serviceAccountJson = process.env.FIREBASE_SERVICE_ACCOUNT_JSON;
+if (serviceAccountPath || serviceAccountJson) {
+  const firestoreStore = await createFirestoreStore(
+    serviceAccountPath,
+    serviceAccountJson
+  );
+  if (firestoreStore) {
+    feedbackStore = firestoreStore;
+    feedbackConfigured = true;
+  }
+}
+console.log(
+  `Feedback: Firestore ${feedbackConfigured ? "configured" : "NOT configured (in-memory dev store)"}`
+);
+
+const adminToken = process.env.ADMIN_TOKEN;
+
 const port = Number(process.env.PORT) || 3000;
 
-const app = createApp();
+const app = createApp(process.env, {
+  feedbackStore,
+  feedbackConfigured,
+  adminToken,
+});
 const server = app.listen(port, () => {
   console.log(`Afiat server listening on http://localhost:${port}`);
 });

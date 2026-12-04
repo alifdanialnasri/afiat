@@ -4,6 +4,11 @@ import { fileURLToPath } from "node:url";
 import { runExtraction, buildReadersForEnv, ExtractError } from "./extract.js";
 import { minuteLimiter } from "./rateLimit.js";
 import { runAnalysis, type AnalyzeRequest } from "./analyze.js";
+import {
+  type FeedbackStore,
+  MemoryFeedbackStore,
+} from "./feedbackStore.js";
+import { registerFeedbackRoutes } from "./feedbackRoutes.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const clientDist = path.resolve(here, "../../client/dist");
@@ -20,10 +25,19 @@ const FOOD_CHIPS = new Set([
 ]);
 
 /**
- * Express app. Stateless: no database, no request-body logging, no
- * health data stored server-side (hard constraints, build-spec 0).
+ * Express app. No accounts, no request-body logging, no health data
+ * stored server-side (hard constraints, build-spec 0).
  */
-export function createApp(env: NodeJS.ProcessEnv = process.env) {
+export function createApp(
+  env: NodeJS.ProcessEnv = process.env,
+  deps?: {
+    /** tests inject the in-memory feedback store */
+    feedbackStore?: FeedbackStore;
+    /** true when the injected store is the real Firestore one */
+    feedbackConfigured?: boolean;
+    adminToken?: string;
+  }
+) {
   const app = express();
   app.disable("x-powered-by");
 
@@ -235,6 +249,18 @@ export function createApp(env: NodeJS.ProcessEnv = process.env) {
       res.status(500).json({ error: "Something went wrong reading the label. Please try again." });
     }
   }
+
+  // ---- Feedback (public, Firestore via server-only Admin SDK) ----
+  // No injected store means dev/test: in-memory, reported as not
+  // configured so the UI can show the demo state honestly.
+  const feedbackStore = deps?.feedbackStore ?? new MemoryFeedbackStore();
+  const feedbackConfigured = Boolean(deps?.feedbackConfigured);
+  const feedbackAdminToken = deps?.adminToken ?? env.ADMIN_TOKEN;
+  registerFeedbackRoutes(app, {
+    store: feedbackStore,
+    adminToken: feedbackAdminToken,
+    configured: feedbackConfigured,
+  });
 
   // Serve the built PWA. SPA fallback must not swallow /api routes.
   app.use(
