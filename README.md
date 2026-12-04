@@ -1,49 +1,211 @@
 # Afiat
 
-> Know what's in it. *Tahu apa dalamnya.*
+> **Know what's in it.** *Tahu apa dalamnya.*
 
-Afiat is a bilingual (English / Bahasa Malaysia) ingredient-check PWA. Snap the
-ingredient label on skincare, body care or food, and Afiat checks it against
-the sensitivities you choose and explains, in plain language, whether it looks
-OK, needs caution, or is better avoided.
+![Afiat cover](docs/brand/afiat-cover-1200x630.png)
+
+Afiat is a bilingual (English and Bahasa Malaysia) web app that reads the ingredient
+list on a **skincare, body care or food** label and tells you, in plain words, whether
+the product looks OK **for you**. You choose your sensitivities, snap the label, check
+the list the app read, and get a verdict with a simple explanation of every ingredient.
 
 *Afiat* (عافية) means well-being and protection from harm.
 
-Built for **ILMUcode: Jom Bina Hackathon** by team **Nyctora**, made with ILMUcode
-and the ILMU models.
+**Hackathon project.** Built in one week for **ILMUcode: Jom Bina** (1 to 8 December
+2026) by team **Nyctora**, using ILMUcode and the ILMU models. It is a working
+prototype made for one real person, not a finished commercial product.
 
-## Who it's for
+| | |
+|---|---|
+| **Live app** | _add the live URL here once deployed_ |
+| **Demo video** | _add the link here_ |
+| **Code** | this repository |
 
-My partner, who has pityriasis alba and checks every skincare label by hand
-before buying.
+---
+
+## Who it is for
+
+I built Afiat for someone close to me with sensitive, eczema-prone skin. Before buying
+any skincare they photograph the ingredient list and look up every chemical name by
+hand. It is slow, confusing without a chemistry background, and easy to get wrong.
+People with food allergies or diet limits have the same problem with food labels.
 
 ## How it works
 
-1. Pick your sensitivities (for example eczema-prone skin, fragrance
-   sensitivity, nut allergy). No sign-up.
-2. Scan or upload a label (or paste the ingredients).
-3. Review and correct the extracted ingredient list.
-4. Get a verdict, a plain-language explanation per ingredient, the risks if you
-   buy anyway, usage tips and source links.
+```
+Pick sensitivities  ->  Scan label  ->  Review the list  ->  Analyse  ->  Verdict and tips
+ (stored on device)    (photo/paste)    (you confirm it)    (code + AI)     (EN or BM)
+```
 
-## Privacy by design
+1. **Choose your sensitivities** from a short list, for example eczema-prone skin,
+   fragrance sensitivity, a peanut or wheat allergy, or low sugar. No sign-up.
+2. **Scan** a photo of the ingredient list, upload one, or paste the ingredients.
+3. **Review.** Two ILMU models read the photo in parallel. You see the extracted list,
+   correct it, and tick that you checked it against the real label.
+4. **Analyse.** A rules engine decides the verdict, an allergen detector checks the
+   list, and an AI writer explains the result in simple language.
+5. **Result.** A verdict (**Looks OK**, **Use caution** or **Better avoid**), why it
+   matters for you, every ingredient explained, what to do if you still want to buy it,
+   and usage tips. You can save it to your history on your device.
 
-- Your profile is stored **only on your device**. There is no account and no
-  server-side database of health information.
-- The profile is sent with each scan only to generate the analysis. It is not
-  logged or saved, and carries no name or email.
+### Features
 
-## Scope
+- Skincare, body care and food labels in one app
+- English and Bahasa Malaysia interface and results
+- Photo, upload or paste input, with a photo-size check and a retake prompt when a
+  label cannot be read reliably
+- Two readers cross-check each photo, and anything they disagree on is flagged
+- A review step where you correct the list before anything is analysed
+- A knowledge base of common skincare and food ingredients, with fuzzy matching for typos
+- Allergen detection for wheat/gluten, milk, egg, soy, peanut, tree nuts, fish,
+  shellfish, sesame and sulfites, plus the label's own "Contains / May contain" text
+  quoted word for word
+- Notes that apply to everyone, for example "source not stated, check certification"
+- History and Safe picks stored only on your device
+- Installable PWA, responsive layouts for phone and desktop
 
-- Skincare, body care, food
-- English and Bahasa Malaysia
-- Medicine and drug interactions: coming soon (deliberately out of scope)
+### Safety by design
 
-## Status
+- **Code decides the verdict, not the AI.** The verdict comes from a rules engine using
+  your chosen sensitivities. The AI only writes the explanation, and its output is
+  validated. If it fails or says something it should not, the app falls back to
+  deterministic text written from the knowledge base, so a result always appears.
+- **Allergens are never guessed by the AI.** They are detected by code from a fixed list.
+- **Honest about gaps.** "Fragrance" and "natural flavour" hide their contents, labels do
+  not list quantities, and sugar or salt warnings are estimated from ingredient order.
+  The app says so instead of marking these as safe.
+- **You confirm the list.** Photo reading can be wrong, so nothing is analysed until you
+  tick that the list matches the label.
 
-Work in progress. See [docs/concept.md](docs/concept.md).
+## Privacy
+
+- Your sensitivities and history are stored **only on your own device**.
+- There are **no accounts** and **no database of health information**.
+- A photo is used for one scan and is **never stored**. The scan result is not kept on
+  the server.
+- Your sensitivities are sent with each scan only to produce the analysis. Request bodies
+  are never logged.
+- The app does not collect names, emails or any identifiers.
+
+## Tech stack
+
+| Part | Technology |
+|---|---|
+| Client | React 19, TypeScript, Vite 6, React Router, installable PWA (vite-plugin-pwa) |
+| Server | Node 20+, Express, TypeScript |
+| AI | ILMU API (OpenAI-compatible): `ilmu-vision-v1.3` and `ilmu-glm-5.3-flash` read labels, `ilmu-glm-5.3` writes ingredient cards for unknown ingredients |
+| Data | JSON ingredient knowledge bases in `server/data/` (no database) |
+| Tests | Vitest (client and server) |
+
+## Run it locally
+
+**Prerequisites:** Node.js 20 or newer, and an ILMU API key from
+<https://console.ilmu.ai/dashboard/keys>.
+
+```bash
+git clone https://github.com/alifdanialnasri/afiat.git
+cd afiat
+npm install
+cp .env.example .env        # then put your key in ILMU_API_KEY
+npm run dev                  # client on http://localhost:5173, API on :3000
+```
+
+Production-style run (the server serves the built app):
+
+```bash
+npm run build
+npm start                    # http://localhost:3000
+```
+
+Tests:
+
+```bash
+npm test
+```
+
+### Configuration (`.env`)
+
+| Variable | Purpose |
+|---|---|
+| `ILMU_API_KEY` | Your ILMU API key. **Never commit it.** Without it, analysis still works with built-in text but photo reading returns a friendly error. |
+| `PORT` | Server port, default `3000` |
+| `ILMU_MODEL_FLASH` | Optional. Default `ilmu-glm-5.3-flash` |
+| `ILMU_MODEL_VISION` | Optional. Default `ilmu-vision-v1.3` |
+
+### Try the pipeline from the command line
+
+```bash
+npm run try:extract -w server -- path/to/label.jpg      # read a photo
+npm run try:analyze -w server -- list.txt demo           # analyse an ingredient list
+```
+
+Both read the key from `.env` and never print it.
+
+## API
+
+| Method and path | What it does |
+|---|---|
+| `GET /api/health` | Health check |
+| `POST /api/extract` | Photo in, ingredient list, legibility and warnings out |
+| `POST /api/extract-text` | Same, for pasted text |
+| `POST /api/analyze` | Ingredient list plus sensitivities in, verdict and explanations out |
+
+## Project structure
+
+```
+client/   React PWA (screens, components, i18n, device storage)
+server/   Express API (extraction, normaliser, rules, allergens, writer, knowledge base)
+  data/   ingredient knowledge bases (skincare and food)
+docs/     specs, UI direction, brand files and the prompts used to build the app
+```
+
+## Known limitations
+
+- **Very small or blurry photos can be misread.** In testing, a tiny low-resolution photo
+  made both models invent a plausible but wrong list. That is why the size check, retake
+  prompt and the review step exist. Always check the list against the label.
+- Reading **Bahasa Malaysia labels** was not tested. The interface and results are in
+  both languages, but label reading was tested on English labels only.
+- The ingredient explanations are **general information drafted for this prototype and
+  not yet reviewed by a clinician**. Use them as a starting point, not as advice.
+- Verdicts depend on the sensitivities you choose. It does not check medicines or drug
+  interactions (planned, out of scope for now).
+
+## Built with ILMUcode, and who did what
+
+This project was built for the **ILMUcode: Jom Bina** hackathon. The application code
+was written with **ILMUcode**. **Claude (Anthropic)** assisted with planning, the build
+specs and prompts in `docs/`, research on trusted ingredient sources, the draft ingredient
+data in `docs/seed/`, the logo files in `docs/brand/`, and reviewing and testing the
+result against sample labels. All of it is shared openly in this repository.
+
+## Credits
+
+- **ILMU** models and the ILMUcode platform by YTL AI Labs
+- Fonts: **Fraunces** and **Inter** (SIL Open Font License), served via `@fontsource`
+- Open-source libraries: React, Vite, React Router, Express, Vitest and others
+- Ingredient information was drafted with reference to public sources such as **CIR**,
+  **EU CosIng**, **DermNet NZ**, **PubChem**, **EFSA**, **FDA** and **Open Food Facts**,
+  written in our own words. No data from these sources is bundled.
+- Logo and brand: an original mark drawn for this project (see `docs/brand/`)
+
+## Real user
+
+_To be added after the real-user session: who used it, what they checked, and one quote,
+only with their agreement._
+
+<!-- Add a "Feedback" section here once the feedback page is merged. -->
+
+## Team
+
+**Nyctora**: Alif Danial Nasri Nazrul Hisham (UniKL).
 
 ## Disclaimer
 
-Afiat is not medical advice. Talk to your doctor or pharmacist before changing
-what you use or eat.
+Afiat is **not medical advice**. Talk to your doctor or pharmacist before changing what
+you use or eat. If you have a severe allergic reaction, call **999**.
+
+## License
+
+No open-source license has been chosen yet. The code is shared publicly for hackathon
+judging.
