@@ -165,6 +165,33 @@ export function AlertIcon({ size = 22 }: IconProps) {
   );
 }
 
+export function StopIcon({ size = 22 }: IconProps) {
+  return (
+    <svg {...base(size)}>
+      <circle cx="12" cy="12" r="8.5" />
+      <path d="M6 6 L18 18" />
+    </svg>
+  );
+}
+
+export function ChevronDownIcon({ size = 22 }: IconProps) {
+  return (
+    <svg {...base(size)}>
+      <path d="M6 9 L12 15 L18 9" />
+    </svg>
+  );
+}
+
+export function CameraIcon({ size = 22 }: IconProps) {
+  return (
+    <svg {...base(size)}>
+      <rect x="3.5" y="7" width="17" height="13" rx="3" />
+      <path d="M8.5 7 L10 4.5 H14 L15.5 7" />
+      <circle cx="12" cy="13.2" r="3.4" />
+    </svg>
+  );
+}
+
 export function InfoIcon({ size = 22 }: IconProps) {
   return (
     <svg {...base(size)}>
