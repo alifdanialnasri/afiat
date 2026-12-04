@@ -96,6 +96,28 @@ describe("shared page container CSS", () => {
     expect(base).toBeDefined();
     expect(base).toMatch(/border-radius:\s*24px/);
   });
+
+  it("tab bar: pill wraps the whole tab, no underline, bold active label", () => {
+    const css = readBuiltCss();
+    const tabRule = css.match(/\.tab\{[^}]*\}/)?.[0] ?? "";
+    // NavLink <a> tabs must not be underlined
+    expect(tabRule).toMatch(/text-decoration:\s*none/);
+    // active label: purple + bold
+    const activeRule =
+      css.match(/\.tab\[aria-current=page\]\{[^}]*\}/)?.[0] ?? "";
+    expect(activeRule).toMatch(/color:\s*#5b4f92/);
+    expect(activeRule).toMatch(/font-weight:\s*700/);
+    // the indicator pill wraps icon+label: minified inset expands to
+    // top/right/bottom/left, no fixed height, 16px radius, purple
+    // tint minified to #7c6bb21f
+    const pillRule = css.match(/\.tab:after\{[^}]*\}/)?.[0] ?? "";
+    expect(pillRule).toMatch(/top:\s*2px/);
+    expect(pillRule).toMatch(/bottom:\s*2px/);
+    expect(pillRule).toMatch(/left:\s*4px/);
+    expect(pillRule).not.toMatch(/height:\s*34px/);
+    expect(pillRule).toMatch(/border-radius:\s*16px/);
+    expect(pillRule).toMatch(/#7c6bb21f/);
+  });
 });
 
 describe("build is fresh", () => {

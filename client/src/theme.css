@@ -528,17 +528,26 @@ h2 {
   gap: 3px;
   background: none;
   border: none;
-  padding: 6px 2px;
+  padding: 8px 2px;
   min-height: 48px;
   min-width: 44px;
   font-size: 0.72rem;
   font-weight: 600;
   color: var(--ink-soft);
+  text-decoration: none;
   cursor: pointer;
-  border-radius: 12px;
+  border-radius: 16px;
   position: relative;
   transition: color var(--dur-fast) var(--ease-soft),
     transform var(--dur-fast) var(--ease-soft);
+}
+
+/* NavLink renders tabs as <a>: kill the underline everywhere */
+.tab:hover,
+.tab:visited,
+.tab:focus,
+.tab:active {
+  text-decoration: none;
 }
 
 .tab:active {
@@ -547,15 +556,15 @@ h2 {
 
 .tab[aria-current="page"] {
   color: #5b4f92;
+  font-weight: 700;
 }
 
-/* sliding active indicator pill */
+/* active indicator pill: wraps the whole tab (icon + label) */
 .tab::after {
   content: "";
   position: absolute;
-  inset: 4px 10px auto 10px;
-  height: 34px;
-  border-radius: 12px;
+  inset: 2px 4px;
+  border-radius: 16px;
   background: rgba(124, 107, 178, 0.12);
   z-index: -1;
   transform: scale(0.8);
