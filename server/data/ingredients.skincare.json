@@ -1,0 +1,3175 @@
+{
+  "_meta": {
+    "version": "0.1",
+    "domain": "skincare",
+    "status": "UNREVIEWED seed, written by Claude from general knowledge. Do not present as medical fact until checked.",
+    "how_to_review": "For each entry check tags and wording against CIR (cir-safety.org), EU CosIng, DermNet and PubChem; set reviewed:true and source_verified:true; replace the generic PubChem link with a specific source link where useful. Have a native BM speaker check plain_ms.",
+    "tag_notes": {
+      "irritant_possible / stinging_possible / drying_possible": "informational; shown as caution only for eczema, sensitive or rosacea profiles",
+      "allergen_possible": "known contact allergen in some people; caution for contact-allergy and sensitive profiles",
+      "unknown_composition": "label does not say what is inside; always shown as unknown",
+      "chemical_uv_filter": "never discourage sunscreen use; only mention a mineral option if the user reacts",
+      "paraben": "allergy is uncommon; informational only, not a caution by default"
+    },
+    "pityriasis_alba_note": "DermNet (dermnetnz.org/topics/pityriasis-alba): cause unknown; low-grade eczema often with dry skin; moisturiser and sunscreen use can help; mild topical steroids may be prescribed. DermNet does not list specific products to avoid, so product cautions here come from general eczema and contact-allergy knowledge, not from that page.",
+    "count": 116
+  },
+  "ingredients": [
+    {
+      "id": "water",
+      "inci_name": "Water",
+      "aliases": [
+        "Aqua",
+        "D.M. Water",
+        "Demineralized Water",
+        "Eau",
+        "Purified Water",
+        "Air"
+      ],
+      "domain": "skincare",
+      "category": "solvent",
+      "tags": [],
+      "plain_en": "Water. It dissolves the other ingredients and makes up most of a lotion or cream.",
+      "plain_ms": "Air. Ia melarutkan bahan lain dan merupakan sebahagian besar losyen atau krim.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Water"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "glycerin",
+      "inci_name": "Glycerin",
+      "aliases": [
+        "Glycerine",
+        "Glycerol"
+      ],
+      "domain": "skincare",
+      "category": "humectant",
+      "tags": [
+        "humectant",
+        "barrier_support"
+      ],
+      "plain_en": "A gentle moisturiser that draws water into the skin. Very common and usually well tolerated.",
+      "plain_ms": "Pelembap lembut yang menarik air ke dalam kulit. Sangat biasa dan biasanya sesuai untuk kebanyakan orang.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Glycerin"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "propylene_glycol",
+      "inci_name": "Propylene Glycol",
+      "aliases": [
+        "PG"
+      ],
+      "domain": "skincare",
+      "category": "solvent",
+      "tags": [
+        "humectant",
+        "solvent",
+        "irritant_possible"
+      ],
+      "plain_en": "Helps other ingredients dissolve and keeps skin moist. Can sting or cause a reaction in a small number of people, especially on very dry or broken skin.",
+      "plain_ms": "Membantu bahan lain larut dan mengekalkan kelembapan. Boleh menyebabkan pedih atau reaksi pada sebilangan kecil orang, terutamanya pada kulit sangat kering atau luka.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Propylene%20Glycol"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false,
+      "reviewer_note": "Reported as an irritant/sensitiser in some people at higher concentrations; check CIR and DermNet before keeping this tag."
+    },
+    {
+      "id": "butylene_glycol",
+      "inci_name": "Butylene Glycol",
+      "aliases": [
+        "1,3-Butylene Glycol",
+        "13-Butylene Glycol",
+        "Butane-1,3-diol"
+      ],
+      "domain": "skincare",
+      "category": "solvent",
+      "tags": [
+        "humectant",
+        "solvent"
+      ],
+      "plain_en": "A light moisturising solvent that helps ingredients spread and absorb. Usually well tolerated.",
+      "plain_ms": "Pelarut pelembap ringan yang membantu bahan tersebar dan diserap. Biasanya sesuai untuk kebanyakan orang.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Butylene%20Glycol"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "caprylyl_glycol",
+      "inci_name": "Caprylyl Glycol",
+      "aliases": [
+        "1,2-Octanediol"
+      ],
+      "domain": "skincare",
+      "category": "humectant",
+      "tags": [
+        "humectant",
+        "preservative_booster"
+      ],
+      "plain_en": "A mild moisturiser that also helps preserve the product so it lasts longer.",
+      "plain_ms": "Pelembap ringan yang juga membantu mengawet produk supaya tahan lebih lama.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Caprylyl%20Glycol"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "anhydroxylitol",
+      "inci_name": "Anhydroxylitol",
+      "aliases": [],
+      "domain": "skincare",
+      "category": "humectant",
+      "tags": [
+        "humectant"
+      ],
+      "plain_en": "A plant-derived moisturiser that helps skin hold water.",
+      "plain_ms": "Pelembap berasal daripada tumbuhan yang membantu kulit menyimpan air.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Anhydroxylitol"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "xylitylglucoside",
+      "inci_name": "Xylitylglucoside",
+      "aliases": [],
+      "domain": "skincare",
+      "category": "humectant",
+      "tags": [
+        "humectant"
+      ],
+      "plain_en": "A sugar-based moisturiser that holds water in the skin. Often paired with anhydroxylitol.",
+      "plain_ms": "Pelembap berasaskan gula yang menyimpan air dalam kulit. Selalunya digandingkan dengan anhydroxylitol.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Xylitylglucoside"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "sodium_pca",
+      "inci_name": "Sodium PCA",
+      "aliases": [
+        "PCA Sodium"
+      ],
+      "domain": "skincare",
+      "category": "humectant",
+      "tags": [
+        "humectant",
+        "barrier_support"
+      ],
+      "plain_en": "A natural part of skin's own moisture system. Holds water in the skin.",
+      "plain_ms": "Sebahagian daripada sistem kelembapan semula jadi kulit. Menyimpan air dalam kulit.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Sodium%20PCA"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "sodium_hyaluronate",
+      "inci_name": "Sodium Hyaluronate",
+      "aliases": [
+        "Hyaluronic Acid",
+        "Sodium Hyaluronate Crosspolymer"
+      ],
+      "domain": "skincare",
+      "category": "humectant",
+      "tags": [
+        "humectant",
+        "barrier_support"
+      ],
+      "plain_en": "A moisturiser that holds a lot of water on the skin's surface. Usually well tolerated.",
+      "plain_ms": "Pelembap yang menyimpan banyak air di permukaan kulit. Biasanya sesuai untuk kebanyakan orang.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Sodium%20Hyaluronate"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "urea",
+      "inci_name": "Urea",
+      "aliases": [
+        "Carbamide"
+      ],
+      "domain": "skincare",
+      "category": "humectant",
+      "tags": [
+        "humectant",
+        "barrier_support",
+        "stinging_possible"
+      ],
+      "plain_en": "A moisturiser that softens dry, rough skin. Can sting on cracked or inflamed skin, especially at higher strengths.",
+      "plain_ms": "Pelembap yang melembutkan kulit kering dan kasar. Boleh terasa pedih pada kulit pecah atau radang, terutamanya pada kepekatan tinggi.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Urea"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "panthenol",
+      "inci_name": "Panthenol",
+      "aliases": [
+        "Pro-Vitamin B5",
+        "Provitamin B5",
+        "Dexpanthenol"
+      ],
+      "domain": "skincare",
+      "category": "humectant",
+      "tags": [
+        "humectant",
+        "soothing",
+        "barrier_support"
+      ],
+      "plain_en": "Vitamin B5. Moisturises and helps calm dry, irritated skin.",
+      "plain_ms": "Vitamin B5. Melembapkan dan membantu menenangkan kulit kering yang mudah merah atau pedih.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Panthenol"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "allantoin",
+      "inci_name": "Allantoin",
+      "aliases": [],
+      "domain": "skincare",
+      "category": "soothing",
+      "tags": [
+        "soothing",
+        "barrier_support"
+      ],
+      "plain_en": "A soothing ingredient that softens skin and helps calm irritation. Usually very gentle.",
+      "plain_ms": "Bahan penenang yang melembutkan kulit dan membantu mengurangkan kerengsaan. Biasanya sangat lembut.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Allantoin"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "aloe_barbadensis_leaf_juice",
+      "inci_name": "Aloe Barbadensis Leaf Juice",
+      "aliases": [
+        "Aloe Vera",
+        "Aloe Barbadensis Leaf Extract",
+        "Aloe Barbadensis Leaf Juice Powder"
+      ],
+      "domain": "skincare",
+      "category": "plant_extract",
+      "tags": [
+        "soothing",
+        "plant_extract"
+      ],
+      "plain_en": "Aloe vera juice. Cooling and soothing. A small number of people can react to plant extracts.",
+      "plain_ms": "Jus lidah buaya. Menyejukkan dan menenangkan. Sebilangan kecil orang boleh bertindak balas terhadap ekstrak tumbuhan.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Aloe%20Barbadensis%20Leaf%20Juice"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "petrolatum",
+      "inci_name": "Petrolatum",
+      "aliases": [
+        "Petroleum Jelly",
+        "Vaseline"
+      ],
+      "domain": "skincare",
+      "category": "occlusive",
+      "tags": [
+        "occlusive",
+        "barrier_support"
+      ],
+      "plain_en": "Seals water into the skin and protects it. A common choice for very dry skin and rarely causes reactions.",
+      "plain_ms": "Mengunci air dalam kulit dan melindunginya. Pilihan biasa untuk kulit sangat kering dan jarang menyebabkan reaksi.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Petrolatum"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "mineral_oil",
+      "inci_name": "Mineral Oil",
+      "aliases": [
+        "Paraffinum Liquidum",
+        "Liquid Paraffin"
+      ],
+      "domain": "skincare",
+      "category": "occlusive",
+      "tags": [
+        "occlusive",
+        "barrier_support"
+      ],
+      "plain_en": "A purified oil that seals in moisture. Cosmetic-grade mineral oil is generally well tolerated.",
+      "plain_ms": "Minyak tulen yang mengunci kelembapan. Minyak mineral gred kosmetik biasanya sesuai untuk kebanyakan orang.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Mineral%20Oil"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "squalane",
+      "inci_name": "Squalane",
+      "aliases": [],
+      "domain": "skincare",
+      "category": "emollient",
+      "tags": [
+        "emollient",
+        "barrier_support"
+      ],
+      "plain_en": "A light, skin-like oil that softens and moisturises. Usually well tolerated.",
+      "plain_ms": "Minyak ringan yang serupa dengan minyak semula jadi kulit. Melembutkan dan melembapkan; biasanya sesuai.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Squalane"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "squalene",
+      "inci_name": "Squalene",
+      "aliases": [],
+      "domain": "skincare",
+      "category": "emollient",
+      "tags": [
+        "emollient",
+        "barrier_support"
+      ],
+      "plain_en": "A natural skin oil that softens and moisturises. Often replaced by squalane because it is more stable.",
+      "plain_ms": "Minyak semula jadi kulit yang melembutkan dan melembapkan. Selalunya digantikan dengan squalane kerana lebih stabil.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Squalene"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "caprylic_capric_triglyceride",
+      "inci_name": "Caprylic/Capric Triglyceride",
+      "aliases": [
+        "Caprylic Capric Triglyceride"
+      ],
+      "domain": "skincare",
+      "category": "emollient",
+      "tags": [
+        "emollient"
+      ],
+      "plain_en": "A light, non-greasy oil from coconut and palm that softens skin. Usually well tolerated.",
+      "plain_ms": "Minyak ringan tidak berminyak daripada kelapa dan sawit yang melembutkan kulit. Biasanya sesuai.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Caprylic/Capric%20Triglyceride"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "isopropyl_myristate",
+      "inci_name": "Isopropyl Myristate",
+      "aliases": [
+        "IPM"
+      ],
+      "domain": "skincare",
+      "category": "emollient",
+      "tags": [
+        "emollient",
+        "comedogenic_high"
+      ],
+      "plain_en": "A light oil that makes a product feel silky. It can clog pores in people who get breakouts.",
+      "plain_ms": "Minyak ringan yang menjadikan produk terasa licin. Boleh menyumbat liang roma pada orang yang mudah berjerawat.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Isopropyl%20Myristate"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "ethylhexyl_stearate",
+      "inci_name": "Ethylhexyl Stearate",
+      "aliases": [
+        "Octyl Stearate"
+      ],
+      "domain": "skincare",
+      "category": "emollient",
+      "tags": [
+        "emollient"
+      ],
+      "plain_en": "A soft, light oil that makes skin feel smooth. Usually well tolerated.",
+      "plain_ms": "Minyak ringan yang menjadikan kulit terasa licin. Biasanya sesuai.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Ethylhexyl%20Stearate"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "butyloctyl_salicylate",
+      "inci_name": "Butyloctyl Salicylate",
+      "aliases": [],
+      "domain": "skincare",
+      "category": "emollient",
+      "tags": [
+        "emollient"
+      ],
+      "plain_en": "A light oil that helps sunscreen ingredients spread and feel smooth. It is not the same as salicylic acid.",
+      "plain_ms": "Minyak ringan yang membantu bahan pelindung matahari tersebar dengan licin. Ia tidak sama dengan asid salisilik.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Butyloctyl%20Salicylate"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "isoamyl_laurate",
+      "inci_name": "Isoamyl Laurate",
+      "aliases": [],
+      "domain": "skincare",
+      "category": "emollient",
+      "tags": [
+        "emollient"
+      ],
+      "plain_en": "A light plant-derived oil that softens skin. Usually well tolerated.",
+      "plain_ms": "Minyak ringan berasal daripada tumbuhan yang melembutkan kulit. Biasanya sesuai.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Isoamyl%20Laurate"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "dicaprylyl_carbonate",
+      "inci_name": "Dicaprylyl Carbonate",
+      "aliases": [],
+      "domain": "skincare",
+      "category": "emollient",
+      "tags": [
+        "emollient"
+      ],
+      "plain_en": "A light, silky oil that helps a product spread. Usually well tolerated.",
+      "plain_ms": "Minyak ringan yang membantu produk mudah disapu. Biasanya sesuai.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Dicaprylyl%20Carbonate"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "neopentyl_glycol_diheptanoate",
+      "inci_name": "Neopentyl Glycol Diheptanoate",
+      "aliases": [],
+      "domain": "skincare",
+      "category": "emollient",
+      "tags": [
+        "emollient"
+      ],
+      "plain_en": "A light oil that gives a smooth feel and helps dissolve sunscreen ingredients.",
+      "plain_ms": "Minyak ringan yang memberi rasa licin dan membantu melarutkan bahan pelindung matahari.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Neopentyl%20Glycol%20Diheptanoate"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "hydrogenated_polydecene",
+      "inci_name": "Hydrogenated Polydecene",
+      "aliases": [],
+      "domain": "skincare",
+      "category": "emollient",
+      "tags": [
+        "emollient"
+      ],
+      "plain_en": "A light, non-greasy oil that makes a lotion feel smooth.",
+      "plain_ms": "Minyak ringan tidak berminyak yang menjadikan losyen terasa licin.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Hydrogenated%20Polydecene"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "dimethicone",
+      "inci_name": "Dimethicone",
+      "aliases": [
+        "Polydimethylsiloxane"
+      ],
+      "domain": "skincare",
+      "category": "silicone",
+      "tags": [
+        "silicone",
+        "emollient"
+      ],
+      "plain_en": "A silicone that makes skin feel silky and forms a light protective layer. Usually well tolerated.",
+      "plain_ms": "Silikon yang menjadikan kulit terasa licin dan membentuk lapisan pelindung nipis. Biasanya sesuai.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Dimethicone"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "cetyl_dimethicone",
+      "inci_name": "Cetyl Dimethicone",
+      "aliases": [],
+      "domain": "skincare",
+      "category": "silicone",
+      "tags": [
+        "silicone",
+        "emollient"
+      ],
+      "plain_en": "A silicone-based softener that gives a smooth, non-sticky feel.",
+      "plain_ms": "Pelembut berasaskan silikon yang memberi rasa licin dan tidak melekit.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Cetyl%20Dimethicone"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "cyclopentasiloxane",
+      "inci_name": "Cyclopentasiloxane",
+      "aliases": [
+        "Cyclomethicone",
+        "D5"
+      ],
+      "domain": "skincare",
+      "category": "silicone",
+      "tags": [
+        "silicone"
+      ],
+      "plain_en": "A light silicone that helps a product spread and then evaporates.",
+      "plain_ms": "Silikon ringan yang membantu produk tersebar dan kemudian menyejat.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Cyclopentasiloxane"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "triethoxycaprylylsilane",
+      "inci_name": "Triethoxycaprylylsilane",
+      "aliases": [],
+      "domain": "skincare",
+      "category": "silicone",
+      "tags": [
+        "film_former"
+      ],
+      "plain_en": "A coating used on mineral sunscreen particles so they mix evenly.",
+      "plain_ms": "Salutan pada zarah pelindung matahari mineral supaya tercampur sekata.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Triethoxycaprylylsilane"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "shea_butter",
+      "inci_name": "Shea Butter",
+      "aliases": [
+        "Butyrospermum Parkii Butter",
+        "Butyrospermum Parkii (Shea) Butter"
+      ],
+      "domain": "skincare",
+      "category": "emollient",
+      "tags": [
+        "emollient",
+        "barrier_support",
+        "plant_extract"
+      ],
+      "plain_en": "A rich plant butter that softens and protects dry skin.",
+      "plain_ms": "Mentega tumbuhan yang kaya, melembutkan dan melindungi kulit kering.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Shea%20Butter"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "coconut_oil",
+      "inci_name": "Coconut Oil",
+      "aliases": [
+        "Cocos Nucifera Oil",
+        "Cocos Nucifera (Coconut) Oil"
+      ],
+      "domain": "skincare",
+      "category": "emollient",
+      "tags": [
+        "emollient",
+        "comedogenic_high",
+        "plant_extract"
+      ],
+      "plain_en": "A rich oil that softens skin. It can clog pores in people who get breakouts.",
+      "plain_ms": "Minyak pekat yang melembutkan kulit. Boleh menyumbat liang roma pada orang yang mudah berjerawat.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Coconut%20Oil"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "lanolin",
+      "inci_name": "Lanolin",
+      "aliases": [
+        "Wool Wax",
+        "Wool Alcohol",
+        "Lanolin Alcohol"
+      ],
+      "domain": "skincare",
+      "category": "emollient",
+      "tags": [
+        "lanolin",
+        "emollient",
+        "allergen_possible"
+      ],
+      "plain_en": "A rich moisturiser from sheep's wool. A known cause of skin allergy in some people.",
+      "plain_ms": "Pelembap pekat daripada bulu biri-biri. Diketahui boleh menyebabkan alahan kulit pada sebilangan orang.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Lanolin"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "ceramide_np",
+      "inci_name": "Ceramide NP",
+      "aliases": [
+        "Ceramide 3",
+        "Ceramide-NP"
+      ],
+      "domain": "skincare",
+      "category": "barrier",
+      "tags": [
+        "ceramide",
+        "barrier_support"
+      ],
+      "plain_en": "A fat found naturally in skin that helps keep the skin barrier strong and holds in moisture.",
+      "plain_ms": "Lemak yang terdapat secara semula jadi dalam kulit, membantu menguatkan benteng kulit dan mengekalkan kelembapan.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Ceramide%20NP"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "phospholipids",
+      "inci_name": "Phospholipids",
+      "aliases": [],
+      "domain": "skincare",
+      "category": "barrier",
+      "tags": [
+        "barrier_support",
+        "emollient"
+      ],
+      "plain_en": "Skin-friendly fats that help hold in moisture and keep the skin barrier healthy.",
+      "plain_ms": "Lemak mesra kulit yang membantu mengekalkan kelembapan dan benteng kulit.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Phospholipids"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "lecithin",
+      "inci_name": "Lecithin",
+      "aliases": [
+        "Soy Lecithin",
+        "Sunflower Lecithin"
+      ],
+      "domain": "skincare",
+      "category": "emulsifier",
+      "tags": [
+        "emulsifier",
+        "barrier_support"
+      ],
+      "plain_en": "A natural fat that helps oil and water mix and softens skin. Soy-based lecithin comes from soybeans.",
+      "plain_ms": "Lemak semula jadi yang membantu minyak dan air bercampur serta melembutkan kulit. Lesitin soya datang daripada kacang soya.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Lecithin"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "glyceryl_stearate",
+      "inci_name": "Glyceryl Stearate",
+      "aliases": [
+        "Glyceryl Monostearate"
+      ],
+      "domain": "skincare",
+      "category": "emulsifier",
+      "tags": [
+        "emulsifier",
+        "emollient"
+      ],
+      "plain_en": "Helps oil and water stay mixed in creams and softens skin. Usually well tolerated.",
+      "plain_ms": "Membantu minyak dan air kekal bercampur dalam krim dan melembutkan kulit. Biasanya sesuai.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Glyceryl%20Stearate"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "peg_100_stearate",
+      "inci_name": "PEG-100 Stearate",
+      "aliases": [],
+      "domain": "skincare",
+      "category": "emulsifier",
+      "tags": [
+        "emulsifier",
+        "peg_compound"
+      ],
+      "plain_en": "Helps oil and water mix in creams. A PEG compound; usually well tolerated on healthy skin.",
+      "plain_ms": "Membantu minyak dan air bercampur dalam krim. Sebatian PEG; biasanya sesuai pada kulit yang sihat.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=PEG-100%20Stearate"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "cetyl_alcohol",
+      "inci_name": "Cetyl Alcohol",
+      "aliases": [],
+      "domain": "skincare",
+      "category": "fatty_alcohol",
+      "tags": [
+        "emollient",
+        "thickener",
+        "fatty_alcohol"
+      ],
+      "plain_en": "A waxy fatty alcohol that thickens creams and softens skin. It is not drying like drinking alcohol and is usually well tolerated.",
+      "plain_ms": "Alkohol berlilin berlemak yang memekatkan krim dan melembutkan kulit. Ia tidak mengeringkan seperti alkohol biasa dan biasanya sesuai.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Cetyl%20Alcohol"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "cetearyl_alcohol",
+      "inci_name": "Cetearyl Alcohol",
+      "aliases": [
+        "Cetostearyl Alcohol",
+        "Cetostearly Alcohol",
+        "Cetearyl/Stearyl Alcohol"
+      ],
+      "domain": "skincare",
+      "category": "fatty_alcohol",
+      "tags": [
+        "emollient",
+        "thickener",
+        "fatty_alcohol"
+      ],
+      "plain_en": "A waxy fatty alcohol that thickens creams and softens skin. Not drying; usually well tolerated.",
+      "plain_ms": "Alkohol berlilin berlemak yang memekatkan krim dan melembutkan kulit. Tidak mengeringkan; biasanya sesuai.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Cetearyl%20Alcohol"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "behenyl_alcohol",
+      "inci_name": "Behenyl Alcohol",
+      "aliases": [],
+      "domain": "skincare",
+      "category": "fatty_alcohol",
+      "tags": [
+        "emollient",
+        "thickener",
+        "fatty_alcohol"
+      ],
+      "plain_en": "A waxy fatty alcohol that thickens creams. Not drying; usually well tolerated.",
+      "plain_ms": "Alkohol berlilin berlemak yang memekatkan krim. Tidak mengeringkan; biasanya sesuai.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Behenyl%20Alcohol"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "stearic_acid",
+      "inci_name": "Stearic Acid",
+      "aliases": [],
+      "domain": "skincare",
+      "category": "fatty_acid",
+      "tags": [
+        "emulsifier",
+        "thickener"
+      ],
+      "plain_en": "A natural fatty acid that thickens creams and helps them blend. Usually well tolerated.",
+      "plain_ms": "Asid lemak semula jadi yang memekatkan krim dan membantu campuran sebati. Biasanya sesuai.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Stearic%20Acid"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "pentaerythrityl_distearate",
+      "inci_name": "Pentaerythrityl Distearate",
+      "aliases": [],
+      "domain": "skincare",
+      "category": "emollient",
+      "tags": [
+        "thickener",
+        "emollient"
+      ],
+      "plain_en": "A wax-like ingredient that thickens and softens.",
+      "plain_ms": "Bahan seperti lilin yang memekatkan dan melembutkan.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Pentaerythrityl%20Distearate"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "ceteareth_12",
+      "inci_name": "Ceteareth-12",
+      "aliases": [],
+      "domain": "skincare",
+      "category": "emulsifier",
+      "tags": [
+        "emulsifier",
+        "peg_compound"
+      ],
+      "plain_en": "Helps oil and water mix. A PEG-type compound; usually well tolerated on healthy skin.",
+      "plain_ms": "Membantu minyak dan air bercampur. Sebatian jenis PEG; biasanya sesuai pada kulit yang sihat.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Ceteareth-12"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "laureth_7",
+      "inci_name": "Laureth-7",
+      "aliases": [],
+      "domain": "skincare",
+      "category": "emulsifier",
+      "tags": [
+        "emulsifier",
+        "peg_compound"
+      ],
+      "plain_en": "Helps oil and water mix. A PEG-type compound; usually well tolerated at low levels.",
+      "plain_ms": "Membantu minyak dan air bercampur. Sebatian jenis PEG; biasanya sesuai pada paras rendah.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Laureth-7"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "ppg_1_trideceth_6",
+      "inci_name": "PPG-1 Trideceth-6",
+      "aliases": [],
+      "domain": "skincare",
+      "category": "emulsifier",
+      "tags": [
+        "emulsifier"
+      ],
+      "plain_en": "Helps oil and water mix in lotions.",
+      "plain_ms": "Membantu minyak dan air bercampur dalam losyen.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=PPG-1%20Trideceth-6"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "potassium_cetyl_phosphate",
+      "inci_name": "Potassium Cetyl Phosphate",
+      "aliases": [],
+      "domain": "skincare",
+      "category": "emulsifier",
+      "tags": [
+        "emulsifier"
+      ],
+      "plain_en": "A gentle emulsifier that keeps a lotion smooth and mixed.",
+      "plain_ms": "Pengemulsi lembut yang memastikan losyen licin dan sebati.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Potassium%20Cetyl%20Phosphate"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "polyglyceryl_3_diisostearate",
+      "inci_name": "Polyglyceryl-3 Diisostearate",
+      "aliases": [],
+      "domain": "skincare",
+      "category": "emulsifier",
+      "tags": [
+        "emulsifier"
+      ],
+      "plain_en": "Helps oil and water mix. Usually well tolerated.",
+      "plain_ms": "Membantu minyak dan air bercampur. Biasanya sesuai.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Polyglyceryl-3%20Diisostearate"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "polyhydroxystearic_acid",
+      "inci_name": "Polyhydroxystearic Acid",
+      "aliases": [],
+      "domain": "skincare",
+      "category": "emulsifier",
+      "tags": [
+        "emulsifier"
+      ],
+      "plain_en": "Helps spread mineral sunscreen particles evenly.",
+      "plain_ms": "Membantu menyebarkan zarah pelindung matahari mineral dengan sekata.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Polyhydroxystearic%20Acid"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "decyl_glucoside",
+      "inci_name": "Decyl Glucoside",
+      "aliases": [],
+      "domain": "skincare",
+      "category": "surfactant",
+      "tags": [
+        "surfactant",
+        "mild_surfactant"
+      ],
+      "plain_en": "A mild plant-based cleansing and mixing agent. Gentler than harsh soaps.",
+      "plain_ms": "Agen pembersih dan pencampur berasaskan tumbuhan yang lembut. Lebih lembut daripada sabun yang kasar.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Decyl%20Glucoside"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "cocamidopropyl_betaine",
+      "inci_name": "Cocamidopropyl Betaine",
+      "aliases": [],
+      "domain": "skincare",
+      "category": "surfactant",
+      "tags": [
+        "surfactant",
+        "allergen_possible"
+      ],
+      "plain_en": "A mild cleansing agent from coconut that makes foam. A small number of people react to it.",
+      "plain_ms": "Agen pembersih ringan daripada kelapa yang menghasilkan buih. Sebilangan kecil orang bertindak balas terhadapnya.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Cocamidopropyl%20Betaine"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "sodium_lauryl_sulfate",
+      "inci_name": "Sodium Lauryl Sulfate",
+      "aliases": [
+        "SLS",
+        "Sodium Dodecyl Sulfate"
+      ],
+      "domain": "skincare",
+      "category": "surfactant",
+      "tags": [
+        "sulfate_surfactant",
+        "surfactant",
+        "irritant_possible"
+      ],
+      "plain_en": "A strong cleansing and foaming agent. It can dry out and irritate sensitive or eczema-prone skin.",
+      "plain_ms": "Agen pembersih dan pembuih yang kuat. Boleh mengeringkan dan merengsakan kulit sensitif atau cenderung ekzema.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Sodium%20Lauryl%20Sulfate"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "sodium_laureth_sulfate",
+      "inci_name": "Sodium Laureth Sulfate",
+      "aliases": [
+        "SLES"
+      ],
+      "domain": "skincare",
+      "category": "surfactant",
+      "tags": [
+        "sulfate_surfactant",
+        "surfactant",
+        "irritant_possible"
+      ],
+      "plain_en": "A cleansing and foaming agent, milder than SLS but still able to dry or irritate sensitive skin.",
+      "plain_ms": "Agen pembersih dan pembuih, lebih lembut daripada SLS tetapi masih boleh mengeringkan atau merengsakan kulit sensitif.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Sodium%20Laureth%20Sulfate"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "xanthan_gum",
+      "inci_name": "Xanthan Gum",
+      "aliases": [],
+      "domain": "skincare",
+      "category": "thickener",
+      "tags": [
+        "thickener"
+      ],
+      "plain_en": "A natural thickener that gives a product a smooth, gel-like feel.",
+      "plain_ms": "Pemekat semula jadi yang memberi tekstur licin seperti gel.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Xanthan%20Gum"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "sodium_polyacrylate",
+      "inci_name": "Sodium Polyacrylate",
+      "aliases": [],
+      "domain": "skincare",
+      "category": "thickener",
+      "tags": [
+        "thickener",
+        "film_former"
+      ],
+      "plain_en": "A thickener that gives creams and gels body.",
+      "plain_ms": "Pemekat yang memberi kekentalan pada krim dan gel.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Sodium%20Polyacrylate"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "polyacrylamide",
+      "inci_name": "Polyacrylamide",
+      "aliases": [],
+      "domain": "skincare",
+      "category": "thickener",
+      "tags": [
+        "thickener"
+      ],
+      "plain_en": "A thickener that gives lotions a smooth texture.",
+      "plain_ms": "Pemekat yang memberi tekstur licin pada losyen.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Polyacrylamide"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "sodium_acrylates_copolymer",
+      "inci_name": "Sodium Acrylates Copolymer",
+      "aliases": [],
+      "domain": "skincare",
+      "category": "thickener",
+      "tags": [
+        "thickener"
+      ],
+      "plain_en": "A thickener that gives lotions body and helps them feel smooth.",
+      "plain_ms": "Pemekat yang memberi kekentalan pada losyen dan rasa licin.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Sodium%20Acrylates%20Copolymer"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "acrylates_c12_22_alkyl_methacrylate_copolymer",
+      "inci_name": "Acrylates/C12-22 Alkyl Methacrylate Copolymer",
+      "aliases": [],
+      "domain": "skincare",
+      "category": "film_former",
+      "tags": [
+        "film_former",
+        "thickener"
+      ],
+      "plain_en": "A film-forming polymer that helps a product spread and stay on the skin.",
+      "plain_ms": "Polimer pembentuk filem yang membantu produk tersebar dan kekal pada kulit.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Acrylates/C12-22%20Alkyl%20Methacrylate%20Copolymer"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "acrylates_octylacrylamide_copolymer",
+      "inci_name": "Acrylates/Octylacrylamide Copolymer",
+      "aliases": [],
+      "domain": "skincare",
+      "category": "film_former",
+      "tags": [
+        "film_former"
+      ],
+      "plain_en": "A film-forming polymer that helps a sunscreen stay on and resist water.",
+      "plain_ms": "Polimer pembentuk filem yang membantu pelindung matahari kekal dan tahan air.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Acrylates/Octylacrylamide%20Copolymer"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "vp_eicosene_copolymer",
+      "inci_name": "VP/Eicosene Copolymer",
+      "aliases": [],
+      "domain": "skincare",
+      "category": "film_former",
+      "tags": [
+        "film_former"
+      ],
+      "plain_en": "Helps a sunscreen stay on the skin and resist water.",
+      "plain_ms": "Membantu pelindung matahari kekal pada kulit dan tahan air.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=VP/Eicosene%20Copolymer"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "vp_hexadecene_copolymer",
+      "inci_name": "VP/Hexadecene Copolymer",
+      "aliases": [],
+      "domain": "skincare",
+      "category": "film_former",
+      "tags": [
+        "film_former"
+      ],
+      "plain_en": "Helps a sunscreen stay on the skin and resist water.",
+      "plain_ms": "Membantu pelindung matahari kekal pada kulit dan tahan air.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=VP/Hexadecene%20Copolymer"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "polyester_7",
+      "inci_name": "Polyester-7",
+      "aliases": [],
+      "domain": "skincare",
+      "category": "film_former",
+      "tags": [
+        "film_former"
+      ],
+      "plain_en": "A film-forming ingredient that helps a product last on the skin.",
+      "plain_ms": "Bahan pembentuk filem yang membantu produk tahan lama pada kulit.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Polyester-7"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "polyester_8",
+      "inci_name": "Polyester-8",
+      "aliases": [],
+      "domain": "skincare",
+      "category": "film_former",
+      "tags": [
+        "film_former"
+      ],
+      "plain_en": "A film-forming ingredient that helps a product last on the skin.",
+      "plain_ms": "Bahan pembentuk filem yang membantu produk tahan lama pada kulit.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Polyester-8"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "c13_14_isoparaffin",
+      "inci_name": "C13-14 Isoparaffin",
+      "aliases": [
+        "C13-14 Isoalkane",
+        "Formerly C13-14 Isoparaffin"
+      ],
+      "domain": "skincare",
+      "category": "emollient",
+      "tags": [
+        "emollient"
+      ],
+      "plain_en": "A light, non-greasy oil that helps a lotion spread.",
+      "plain_ms": "Minyak ringan tidak berminyak yang membantu losyen mudah disapu.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=C13-14%20Isoparaffin"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "sodium_phytate",
+      "inci_name": "Sodium Phytate",
+      "aliases": [],
+      "domain": "skincare",
+      "category": "chelator",
+      "tags": [
+        "chelator"
+      ],
+      "plain_en": "Helps keep the product stable and working well. A plant-derived ingredient.",
+      "plain_ms": "Membantu produk kekal stabil. Bahan berasal daripada tumbuhan.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Sodium%20Phytate"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "disodium_edta",
+      "inci_name": "Disodium EDTA",
+      "aliases": [
+        "Disodium Dihydrogen Ethylenediaminetetraacetate",
+        "Disodium Ethylenediaminetetraacetate",
+        "EDTA"
+      ],
+      "domain": "skincare",
+      "category": "chelator",
+      "tags": [
+        "chelator"
+      ],
+      "plain_en": "Helps keep the product stable and preserved. Usually well tolerated.",
+      "plain_ms": "Membantu produk kekal stabil dan terpelihara. Biasanya sesuai.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Disodium%20EDTA"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "citric_acid",
+      "inci_name": "Citric Acid",
+      "aliases": [],
+      "domain": "skincare",
+      "category": "ph_adjuster",
+      "tags": [
+        "ph_adjuster"
+      ],
+      "plain_en": "Adjusts how acidic the product is. At the small amounts used here it is usually well tolerated.",
+      "plain_ms": "Melaraskan tahap keasidan produk. Pada kuantiti kecil yang digunakan, biasanya sesuai.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Citric%20Acid"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "sodium_hydroxide",
+      "inci_name": "Sodium Hydroxide",
+      "aliases": [
+        "Lye"
+      ],
+      "domain": "skincare",
+      "category": "ph_adjuster",
+      "tags": [
+        "ph_adjuster"
+      ],
+      "plain_en": "Adjusts the acidity of the product. Used in tiny amounts and not left in its strong form.",
+      "plain_ms": "Melaraskan keasidan produk. Digunakan dalam jumlah sangat kecil dan tidak kekal dalam bentuk kuatnya.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Sodium%20Hydroxide"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "triethanolamine",
+      "inci_name": "Triethanolamine",
+      "aliases": [
+        "TEA"
+      ],
+      "domain": "skincare",
+      "category": "ph_adjuster",
+      "tags": [
+        "ph_adjuster"
+      ],
+      "plain_en": "Adjusts the acidity of the product. Usually well tolerated at low levels.",
+      "plain_ms": "Melaraskan keasidan produk. Biasanya sesuai pada paras rendah.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Triethanolamine"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "phenoxyethanol",
+      "inci_name": "Phenoxyethanol",
+      "aliases": [],
+      "domain": "skincare",
+      "category": "preservative",
+      "tags": [
+        "preservative"
+      ],
+      "plain_en": "A common preservative that stops germs growing in the product. Usually well tolerated at normal levels.",
+      "plain_ms": "Pengawet biasa yang menghalang kuman membiak dalam produk. Biasanya sesuai pada paras biasa.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Phenoxyethanol"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "ethylhexylglycerin",
+      "inci_name": "Ethylhexylglycerin",
+      "aliases": [],
+      "domain": "skincare",
+      "category": "preservative",
+      "tags": [
+        "preservative_booster",
+        "humectant"
+      ],
+      "plain_en": "Softens skin and helps preservatives work. Usually well tolerated.",
+      "plain_ms": "Melembutkan kulit dan membantu pengawet berfungsi. Biasanya sesuai.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Ethylhexylglycerin"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "chlorphenesin",
+      "inci_name": "Chlorphenesin",
+      "aliases": [],
+      "domain": "skincare",
+      "category": "preservative",
+      "tags": [
+        "preservative"
+      ],
+      "plain_en": "A preservative that stops germs growing in the product. Usually well tolerated.",
+      "plain_ms": "Pengawet yang menghalang kuman membiak dalam produk. Biasanya sesuai.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Chlorphenesin"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "benzyl_alcohol",
+      "inci_name": "Benzyl Alcohol",
+      "aliases": [],
+      "domain": "skincare",
+      "category": "preservative",
+      "tags": [
+        "preservative",
+        "fragrance_allergen"
+      ],
+      "plain_en": "A preservative and scent ingredient. Listed among fragrance allergens, so it can matter for people allergic to fragrance.",
+      "plain_ms": "Pengawet dan bahan pewangi. Disenaraikan antara alergen pewangi, jadi mungkin penting bagi orang yang alah kepada pewangi.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Benzyl%20Alcohol"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "dimethylol_dimethyl_hydantoin",
+      "inci_name": "Dimethylol Dimethyl Hydantoin",
+      "aliases": [
+        "DMDM Hydantoin",
+        "Dimethyldimethyl Hydantoin"
+      ],
+      "domain": "skincare",
+      "category": "preservative",
+      "tags": [
+        "formaldehyde_releaser",
+        "preservative",
+        "allergen_possible"
+      ],
+      "plain_en": "A preservative that slowly releases tiny amounts of formaldehyde to keep germs out. This can trigger reactions in sensitive skin or people with a preservative allergy.",
+      "plain_ms": "Pengawet yang melepaskan sedikit formaldehid secara perlahan untuk menghalang kuman. Ini boleh mencetuskan reaksi pada kulit sensitif atau orang yang alah kepada pengawet.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Dimethylol%20Dimethyl%20Hydantoin"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "imidazolidinyl_urea",
+      "inci_name": "Imidazolidinyl Urea",
+      "aliases": [],
+      "domain": "skincare",
+      "category": "preservative",
+      "tags": [
+        "formaldehyde_releaser",
+        "preservative",
+        "allergen_possible"
+      ],
+      "plain_en": "A preservative that releases small amounts of formaldehyde. It can trigger reactions in people allergic to it.",
+      "plain_ms": "Pengawet yang melepaskan sedikit formaldehid. Boleh mencetuskan reaksi pada orang yang alah kepadanya.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Imidazolidinyl%20Urea"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "diazolidinyl_urea",
+      "inci_name": "Diazolidinyl Urea",
+      "aliases": [],
+      "domain": "skincare",
+      "category": "preservative",
+      "tags": [
+        "formaldehyde_releaser",
+        "preservative",
+        "allergen_possible"
+      ],
+      "plain_en": "A preservative that releases small amounts of formaldehyde. It can trigger reactions in people allergic to it.",
+      "plain_ms": "Pengawet yang melepaskan sedikit formaldehid. Boleh mencetuskan reaksi pada orang yang alah kepadanya.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Diazolidinyl%20Urea"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "methylisothiazolinone",
+      "inci_name": "Methylisothiazolinone",
+      "aliases": [
+        "MI",
+        "MIT"
+      ],
+      "domain": "skincare",
+      "category": "preservative",
+      "tags": [
+        "isothiazolinone",
+        "preservative",
+        "allergen_possible"
+      ],
+      "plain_en": "A strong preservative and a well-known cause of skin allergy. Best avoided if you have sensitive skin or a preservative allergy.",
+      "plain_ms": "Pengawet kuat dan punca alahan kulit yang diketahui umum. Sebaiknya dielakkan jika kulit anda sensitif atau alah kepada pengawet.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Methylisothiazolinone"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "methylchloroisothiazolinone",
+      "inci_name": "Methylchloroisothiazolinone",
+      "aliases": [
+        "MCI"
+      ],
+      "domain": "skincare",
+      "category": "preservative",
+      "tags": [
+        "isothiazolinone",
+        "preservative",
+        "allergen_possible"
+      ],
+      "plain_en": "A strong preservative that often causes skin allergy. Best avoided if you have sensitive skin or a preservative allergy.",
+      "plain_ms": "Pengawet kuat yang kerap menyebabkan alahan kulit. Sebaiknya dielakkan jika kulit anda sensitif atau alah kepada pengawet.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Methylchloroisothiazolinone"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "methylparaben",
+      "inci_name": "Methylparaben",
+      "aliases": [],
+      "domain": "skincare",
+      "category": "preservative",
+      "tags": [
+        "paraben",
+        "preservative"
+      ],
+      "plain_en": "A preservative used for decades. Allergy to parabens is uncommon. Some people choose to avoid them by preference.",
+      "plain_ms": "Pengawet yang telah digunakan selama beberapa dekad. Alahan kepada paraben jarang berlaku. Sesetengah orang memilih untuk mengelaknya.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Methylparaben"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "propylparaben",
+      "inci_name": "Propylparaben",
+      "aliases": [],
+      "domain": "skincare",
+      "category": "preservative",
+      "tags": [
+        "paraben",
+        "preservative"
+      ],
+      "plain_en": "A preservative used for decades. Allergy to parabens is uncommon. Some people choose to avoid them by preference.",
+      "plain_ms": "Pengawet yang telah digunakan selama beberapa dekad. Alahan kepada paraben jarang berlaku. Sesetengah orang memilih untuk mengelaknya.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Propylparaben"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "potassium_sorbate",
+      "inci_name": "Potassium Sorbate",
+      "aliases": [],
+      "domain": "skincare",
+      "category": "preservative",
+      "tags": [
+        "preservative"
+      ],
+      "plain_en": "A mild preservative. Usually well tolerated.",
+      "plain_ms": "Pengawet ringan. Biasanya sesuai.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Potassium%20Sorbate"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "sodium_benzoate",
+      "inci_name": "Sodium Benzoate",
+      "aliases": [],
+      "domain": "skincare",
+      "category": "preservative",
+      "tags": [
+        "preservative"
+      ],
+      "plain_en": "A mild preservative. Usually well tolerated at normal levels.",
+      "plain_ms": "Pengawet ringan. Biasanya sesuai pada paras biasa.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Sodium%20Benzoate"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "fragrance",
+      "inci_name": "Fragrance",
+      "aliases": [
+        "Parfum",
+        "Perfume",
+        "Aroma",
+        "Pewangi"
+      ],
+      "domain": "skincare",
+      "category": "fragrance",
+      "tags": [
+        "fragrance",
+        "unknown_composition"
+      ],
+      "plain_en": "A blend of scent ingredients. The label does not say which ones, and fragrance is a leading cause of skin allergy to cosmetics.",
+      "plain_ms": "Campuran bahan pewangi. Label tidak menyatakan bahan yang digunakan, dan pewangi ialah punca utama alahan kulit terhadap kosmetik.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Fragrance"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "linalool",
+      "inci_name": "Linalool",
+      "aliases": [],
+      "domain": "skincare",
+      "category": "fragrance",
+      "tags": [
+        "fragrance_allergen",
+        "fragrance"
+      ],
+      "plain_en": "A scent ingredient found in lavender and many perfumes. It can cause allergy in some people, especially when it ages with air.",
+      "plain_ms": "Bahan wangian yang terdapat dalam lavender dan banyak minyak wangi. Boleh menyebabkan alahan pada sesetengah orang, terutamanya apabila terdedah kepada udara.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Linalool"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "limonene",
+      "inci_name": "Limonene",
+      "aliases": [],
+      "domain": "skincare",
+      "category": "fragrance",
+      "tags": [
+        "fragrance_allergen",
+        "fragrance"
+      ],
+      "plain_en": "A citrus scent ingredient. It can cause allergy in some people, especially when it ages with air.",
+      "plain_ms": "Bahan wangian sitrus. Boleh menyebabkan alahan pada sesetengah orang, terutamanya apabila terdedah kepada udara.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Limonene"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "lavender_oil",
+      "inci_name": "Lavender Oil",
+      "aliases": [
+        "Lavandula Angustifolia Oil",
+        "Lavandula Angustifolia (Lavender) Oil"
+      ],
+      "domain": "skincare",
+      "category": "essential_oil",
+      "tags": [
+        "essential_oil",
+        "fragrance"
+      ],
+      "plain_en": "A scented plant oil. Natural does not mean gentle: essential oils can irritate or cause allergy.",
+      "plain_ms": "Minyak tumbuhan berbau wangi. Semula jadi tidak bermakna lembut: minyak pati boleh merengsakan atau menyebabkan alahan.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Lavender%20Oil"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "tea_tree_oil",
+      "inci_name": "Tea Tree Oil",
+      "aliases": [
+        "Melaleuca Alternifolia Leaf Oil",
+        "Melaleuca Alternifolia (Tea Tree) Leaf Oil"
+      ],
+      "domain": "skincare",
+      "category": "essential_oil",
+      "tags": [
+        "essential_oil"
+      ],
+      "plain_en": "A strong plant oil. It can irritate skin, and old, air-exposed tea tree oil is a known cause of allergy.",
+      "plain_ms": "Minyak tumbuhan yang kuat. Boleh merengsakan kulit, dan minyak pokok teh yang lama terdedah kepada udara diketahui boleh menyebabkan alahan.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Tea%20Tree%20Oil"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "menthol",
+      "inci_name": "Menthol",
+      "aliases": [],
+      "domain": "skincare",
+      "category": "cooling",
+      "tags": [
+        "menthol_camphor",
+        "stinging_possible"
+      ],
+      "plain_en": "Gives a cooling feeling. It can sting or irritate sensitive or inflamed skin.",
+      "plain_ms": "Memberi rasa sejuk. Boleh terasa pedih atau merengsakan kulit sensitif atau radang.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Menthol"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "camphor",
+      "inci_name": "Camphor",
+      "aliases": [],
+      "domain": "skincare",
+      "category": "cooling",
+      "tags": [
+        "menthol_camphor",
+        "stinging_possible"
+      ],
+      "plain_en": "Gives a cooling, medicated feeling. It can irritate sensitive or inflamed skin.",
+      "plain_ms": "Memberi rasa sejuk dan berubat. Boleh merengsakan kulit sensitif atau radang.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Camphor"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "witch_hazel",
+      "inci_name": "Witch Hazel",
+      "aliases": [
+        "Hamamelis Virginiana Water",
+        "Hamamelis Virginiana (Witch Hazel) Water",
+        "Hamamelis Virginiana Extract"
+      ],
+      "domain": "skincare",
+      "category": "plant_extract",
+      "tags": [
+        "plant_extract",
+        "astringent",
+        "drying_possible"
+      ],
+      "plain_en": "A plant extract used as a toner. It can dry or sting sensitive skin, and many witch hazel products also contain alcohol.",
+      "plain_ms": "Ekstrak tumbuhan yang digunakan sebagai toner. Boleh mengeringkan atau menjadikan kulit sensitif terasa pedih, dan banyak produk witch hazel juga mengandungi alkohol.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Witch%20Hazel"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "alcohol_denat",
+      "inci_name": "Alcohol Denat.",
+      "aliases": [
+        "Alcohol Denat",
+        "Denatured Alcohol",
+        "Alcohol",
+        "SD Alcohol",
+        "Ethanol"
+      ],
+      "domain": "skincare",
+      "category": "alcohol",
+      "tags": [
+        "denatured_alcohol",
+        "solvent",
+        "drying_possible"
+      ],
+      "plain_en": "A quick-drying alcohol used in sprays and toners. In larger amounts it can dry and sting sensitive or eczema-prone skin.",
+      "plain_ms": "Alkohol yang cepat kering digunakan dalam semburan dan toner. Dalam jumlah besar, ia boleh mengeringkan dan menjadikan kulit sensitif atau cenderung ekzema terasa pedih.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Alcohol%20Denat."
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false,
+      "reviewer_note": "Plain 'Alcohol' on a label usually means ethanol. Position in the list matters: high on the list means more."
+    },
+    {
+      "id": "isobutane",
+      "inci_name": "Isobutane",
+      "aliases": [],
+      "domain": "skincare",
+      "category": "propellant",
+      "tags": [
+        "propellant"
+      ],
+      "plain_en": "A gas that pushes a spray out of the can. It evaporates and does not stay on the skin.",
+      "plain_ms": "Gas yang menolak semburan keluar dari tin. Ia menyejat dan tidak kekal pada kulit.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Isobutane"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "salicylic_acid",
+      "inci_name": "Salicylic Acid",
+      "aliases": [
+        "BHA"
+      ],
+      "domain": "skincare",
+      "category": "exfoliant",
+      "tags": [
+        "harsh_exfoliant",
+        "stinging_possible"
+      ],
+      "plain_en": "An acid that unclogs pores and peels away dead skin. It can dry out or irritate sensitive, dry or eczema-prone skin.",
+      "plain_ms": "Asid yang membuka liang roma tersumbat dan mengelupas kulit mati. Boleh mengeringkan atau merengsakan kulit sensitif, kering atau cenderung ekzema.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Salicylic%20Acid"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "glycolic_acid",
+      "inci_name": "Glycolic Acid",
+      "aliases": [
+        "AHA"
+      ],
+      "domain": "skincare",
+      "category": "exfoliant",
+      "tags": [
+        "harsh_exfoliant",
+        "stinging_possible"
+      ],
+      "plain_en": "An acid that peels away dead skin. It can sting and make skin more sun-sensitive.",
+      "plain_ms": "Asid yang mengelupas kulit mati. Boleh terasa pedih dan menjadikan kulit lebih sensitif kepada matahari.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Glycolic%20Acid"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "retinol",
+      "inci_name": "Retinol",
+      "aliases": [],
+      "domain": "skincare",
+      "category": "retinoid",
+      "tags": [
+        "harsh_exfoliant",
+        "retinoid",
+        "stinging_possible"
+      ],
+      "plain_en": "A vitamin A ingredient for fine lines and acne. It can cause dryness, peeling and redness, especially when starting.",
+      "plain_ms": "Bahan vitamin A untuk garis halus dan jerawat. Boleh menyebabkan kekeringan, kulit mengelupas dan kemerahan, terutamanya pada permulaan.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Retinol"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "niacinamide",
+      "inci_name": "Niacinamide",
+      "aliases": [
+        "Vitamin B3",
+        "Nicotinamide"
+      ],
+      "domain": "skincare",
+      "category": "active",
+      "tags": [
+        "soothing",
+        "barrier_support"
+      ],
+      "plain_en": "Vitamin B3. Supports the skin barrier, evens tone and helps calm redness. Usually well tolerated.",
+      "plain_ms": "Vitamin B3. Menyokong benteng kulit, menyeragamkan warna kulit dan membantu mengurangkan kemerahan. Biasanya sesuai.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Niacinamide"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "tocopheryl_acetate",
+      "inci_name": "Tocopheryl Acetate",
+      "aliases": [
+        "Vitamin E Acetate"
+      ],
+      "domain": "skincare",
+      "category": "antioxidant",
+      "tags": [
+        "antioxidant"
+      ],
+      "plain_en": "A form of vitamin E that protects and softens skin. Usually well tolerated.",
+      "plain_ms": "Bentuk vitamin E yang melindungi dan melembutkan kulit. Biasanya sesuai.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Tocopheryl%20Acetate"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "tocopherol",
+      "inci_name": "Tocopherol",
+      "aliases": [
+        "Vitamin E"
+      ],
+      "domain": "skincare",
+      "category": "antioxidant",
+      "tags": [
+        "antioxidant"
+      ],
+      "plain_en": "Vitamin E. Protects the product and the skin from damage. Usually well tolerated.",
+      "plain_ms": "Vitamin E. Melindungi produk dan kulit daripada kerosakan. Biasanya sesuai.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Tocopherol"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "copper_tripeptide_1",
+      "inci_name": "Copper Tripeptide-1",
+      "aliases": [
+        "Copper Tripeptide"
+      ],
+      "domain": "skincare",
+      "category": "peptide",
+      "tags": [
+        "peptide"
+      ],
+      "plain_en": "A small protein piece used for skin conditioning. Little is known about its effect on very sensitive skin.",
+      "plain_ms": "Serpihan protein kecil untuk menjaga kulit. Kesannya pada kulit yang sangat sensitif belum banyak diketahui.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Copper%20Tripeptide-1"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "colloidal_oatmeal",
+      "inci_name": "Colloidal Oatmeal",
+      "aliases": [
+        "Avena Sativa Kernel Flour",
+        "Avena Sativa (Oat) Kernel Flour",
+        "Oat Flour"
+      ],
+      "domain": "skincare",
+      "category": "soothing",
+      "tags": [
+        "soothing",
+        "barrier_support"
+      ],
+      "plain_en": "Finely ground oats that calm itchy, dry skin. Often used in eczema-friendly products.",
+      "plain_ms": "Oat yang dikisar halus untuk menenangkan kulit kering dan gatal. Sering digunakan dalam produk mesra ekzema.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Colloidal%20Oatmeal"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "licorice_root_extract",
+      "inci_name": "Licorice Root Extract",
+      "aliases": [
+        "Glycyrrhiza Glabra Root Extract",
+        "Glycyrrhiza Glabra (Licorice) Root Extract"
+      ],
+      "domain": "skincare",
+      "category": "plant_extract",
+      "tags": [
+        "plant_extract",
+        "soothing"
+      ],
+      "plain_en": "A plant extract that calms skin and helps even tone.",
+      "plain_ms": "Ekstrak tumbuhan yang menenangkan kulit dan membantu menyeragamkan warna kulit.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Licorice%20Root%20Extract"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "rosemary_extract",
+      "inci_name": "Rosemary Extract",
+      "aliases": [
+        "Rosmarinus Officinalis Leaf Extract",
+        "Rosmarinus Officinalis (Rosemary) Leaf Extract"
+      ],
+      "domain": "skincare",
+      "category": "plant_extract",
+      "tags": [
+        "plant_extract",
+        "antioxidant"
+      ],
+      "plain_en": "A plant extract that helps protect the product from spoiling. A small number of people can react to it.",
+      "plain_ms": "Ekstrak tumbuhan yang membantu melindungi produk daripada rosak. Sebilangan kecil orang boleh bertindak balas terhadapnya.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Rosemary%20Extract"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "turmeric_extract",
+      "inci_name": "Turmeric Extract",
+      "aliases": [
+        "Curcuma Longa Root Extract",
+        "Curcuma Longa (Turmeric) Root Extract"
+      ],
+      "domain": "skincare",
+      "category": "plant_extract",
+      "tags": [
+        "plant_extract",
+        "antioxidant"
+      ],
+      "plain_en": "A yellow plant extract used for its soothing reputation. It can stain skin slightly and may cause reactions in a few people.",
+      "plain_ms": "Ekstrak tumbuhan kuning yang dikenali menenangkan. Boleh meninggalkan kesan warna pada kulit dan mungkin menyebabkan reaksi pada segelintir orang.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Turmeric%20Extract"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "papaya_extract",
+      "inci_name": "Papaya Extract",
+      "aliases": [
+        "Carica Papaya Fruit Extract",
+        "Carica Papaya (Papaya) Fruit Extract"
+      ],
+      "domain": "skincare",
+      "category": "plant_extract",
+      "tags": [
+        "plant_extract"
+      ],
+      "plain_en": "A fruit extract that gently softens dead skin. People sensitive to plant extracts may react.",
+      "plain_ms": "Ekstrak buah yang melembutkan kulit mati secara perlahan. Orang yang sensitif kepada ekstrak tumbuhan mungkin bertindak balas.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Papaya%20Extract"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "zinc_oxide",
+      "inci_name": "Zinc Oxide",
+      "aliases": [],
+      "domain": "skincare",
+      "category": "uv_filter",
+      "tags": [
+        "mineral_uv_filter"
+      ],
+      "plain_en": "A mineral sunscreen ingredient that sits on the skin and blocks UV. Usually well tolerated, including by sensitive skin.",
+      "plain_ms": "Bahan pelindung matahari mineral yang berada di atas kulit dan menyekat UV. Biasanya sesuai, termasuk untuk kulit sensitif.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Zinc%20Oxide"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false,
+      "reviewer_note": "Sunscreen use is generally recommended; DermNet says sunscreen can reduce how noticeable pityriasis alba is."
+    },
+    {
+      "id": "titanium_dioxide",
+      "inci_name": "Titanium Dioxide",
+      "aliases": [
+        "Micronized Titanium Dioxide",
+        "CI 77891"
+      ],
+      "domain": "skincare",
+      "category": "uv_filter",
+      "tags": [
+        "mineral_uv_filter"
+      ],
+      "plain_en": "A mineral sunscreen ingredient that blocks UV. Usually well tolerated.",
+      "plain_ms": "Bahan pelindung matahari mineral yang menyekat UV. Biasanya sesuai.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Titanium%20Dioxide"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "avobenzone",
+      "inci_name": "Avobenzone",
+      "aliases": [
+        "Butyl Methoxydibenzoylmethane"
+      ],
+      "domain": "skincare",
+      "category": "uv_filter",
+      "tags": [
+        "chemical_uv_filter",
+        "allergen_possible"
+      ],
+      "plain_en": "A chemical sunscreen ingredient that absorbs UVA. Most people tolerate it, but a few react.",
+      "plain_ms": "Bahan pelindung matahari kimia yang menyerap UVA. Kebanyakan orang sesuai, tetapi segelintir bertindak balas.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Avobenzone"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false,
+      "reviewer_note": "Do not discourage sunscreen use; suggest a mineral option only if the user reacts."
+    },
+    {
+      "id": "ethylhexyl_methoxycinnamate",
+      "inci_name": "Ethylhexyl Methoxycinnamate",
+      "aliases": [
+        "Octinoxate",
+        "Octyl Methoxycinnamate"
+      ],
+      "domain": "skincare",
+      "category": "uv_filter",
+      "tags": [
+        "chemical_uv_filter"
+      ],
+      "plain_en": "A chemical sunscreen ingredient that absorbs UVB. Most people tolerate it.",
+      "plain_ms": "Bahan pelindung matahari kimia yang menyerap UVB. Kebanyakan orang sesuai.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Ethylhexyl%20Methoxycinnamate"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "homosalate",
+      "inci_name": "Homosalate",
+      "aliases": [],
+      "domain": "skincare",
+      "category": "uv_filter",
+      "tags": [
+        "chemical_uv_filter"
+      ],
+      "plain_en": "A chemical sunscreen ingredient that absorbs UVB. Most people tolerate it.",
+      "plain_ms": "Bahan pelindung matahari kimia yang menyerap UVB. Kebanyakan orang sesuai.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Homosalate"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "octisalate",
+      "inci_name": "Octisalate",
+      "aliases": [
+        "Ethylhexyl Salicylate"
+      ],
+      "domain": "skincare",
+      "category": "uv_filter",
+      "tags": [
+        "chemical_uv_filter"
+      ],
+      "plain_en": "A chemical sunscreen ingredient that absorbs UVB. Most people tolerate it.",
+      "plain_ms": "Bahan pelindung matahari kimia yang menyerap UVB. Kebanyakan orang sesuai.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Octisalate"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "octocrylene",
+      "inci_name": "Octocrylene",
+      "aliases": [],
+      "domain": "skincare",
+      "category": "uv_filter",
+      "tags": [
+        "chemical_uv_filter",
+        "allergen_possible"
+      ],
+      "plain_en": "A chemical sunscreen ingredient that stabilises other filters. Most people tolerate it, but it can cause reactions in a few.",
+      "plain_ms": "Bahan pelindung matahari kimia yang menstabilkan penapis lain. Kebanyakan orang sesuai, tetapi boleh menyebabkan reaksi pada segelintir.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Octocrylene"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "oxybenzone",
+      "inci_name": "Oxybenzone",
+      "aliases": [
+        "Benzophenone-3"
+      ],
+      "domain": "skincare",
+      "category": "uv_filter",
+      "tags": [
+        "chemical_uv_filter",
+        "allergen_possible"
+      ],
+      "plain_en": "A chemical sunscreen ingredient. It is a more common cause of sunscreen skin allergy than most other filters.",
+      "plain_ms": "Bahan pelindung matahari kimia. Ia punca alahan kulit terhadap pelindung matahari yang lebih kerap berbanding kebanyakan penapis lain.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Oxybenzone"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "methylene_bis_benzotriazolyl_tetramethylbutylphenol",
+      "inci_name": "Methylene Bis-Benzotriazolyl Tetramethylbutylphenol",
+      "aliases": [
+        "Bisoctrizole",
+        "MBBT"
+      ],
+      "domain": "skincare",
+      "category": "uv_filter",
+      "tags": [
+        "chemical_uv_filter"
+      ],
+      "plain_en": "A UV filter used in newer sunscreens that works partly like a mineral. Usually well tolerated.",
+      "plain_ms": "Penapis UV yang digunakan dalam pelindung matahari baharu dan berfungsi separuh seperti mineral. Biasanya sesuai.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Methylene%20Bis-Benzotriazolyl%20Tetramethylbutylphenol"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "diethylamino_hydroxybenzoyl_hexyl_benzoate",
+      "inci_name": "Diethylamino Hydroxybenzoyl Hexyl Benzoate",
+      "aliases": [
+        "DHHB",
+        "Uvinul A Plus"
+      ],
+      "domain": "skincare",
+      "category": "uv_filter",
+      "tags": [
+        "chemical_uv_filter"
+      ],
+      "plain_en": "A chemical sunscreen ingredient that absorbs UVA. Most people tolerate it.",
+      "plain_ms": "Bahan pelindung matahari kimia yang menyerap UVA. Kebanyakan orang sesuai.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Diethylamino%20Hydroxybenzoyl%20Hexyl%20Benzoate"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "ethylhexyl_triazone",
+      "inci_name": "Ethylhexyl Triazone",
+      "aliases": [
+        "Octyl Triazone"
+      ],
+      "domain": "skincare",
+      "category": "uv_filter",
+      "tags": [
+        "chemical_uv_filter"
+      ],
+      "plain_en": "A chemical sunscreen ingredient that absorbs UVB. Most people tolerate it.",
+      "plain_ms": "Bahan pelindung matahari kimia yang menyerap UVB. Kebanyakan orang sesuai.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Ethylhexyl%20Triazone"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "bis_ethylhexyloxyphenol_methoxyphenyl_triazine",
+      "inci_name": "Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine",
+      "aliases": [
+        "Bemotrizinol",
+        "Tinosorb S"
+      ],
+      "domain": "skincare",
+      "category": "uv_filter",
+      "tags": [
+        "chemical_uv_filter"
+      ],
+      "plain_en": "A broad-spectrum chemical sunscreen ingredient. Most people tolerate it.",
+      "plain_ms": "Bahan pelindung matahari kimia spektrum luas. Kebanyakan orang sesuai.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Bis-Ethylhexyloxyphenol%20Methoxyphenyl%20Triazine"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    },
+    {
+      "id": "mom_s_love_746",
+      "inci_name": "Mom's Love 746",
+      "aliases": [],
+      "domain": "skincare",
+      "category": "unknown",
+      "tags": [
+        "unknown_composition"
+      ],
+      "plain_en": "A brand or trade name we do not recognise, so we cannot tell what is in it.",
+      "plain_ms": "Nama jenama atau dagangan yang kami tidak kenali, jadi kami tidak dapat memastikan kandungannya.",
+      "sources": [
+        {
+          "name": "PubChem (chemical identity)",
+          "url": "https://pubchem.ncbi.nlm.nih.gov/#query=Mom%27s%20Love%20746"
+        }
+      ],
+      "reference_hints": [
+        "CIR",
+        "EU CosIng",
+        "DermNet"
+      ],
+      "reviewed": false,
+      "source_verified": false
+    }
+  ]
+}

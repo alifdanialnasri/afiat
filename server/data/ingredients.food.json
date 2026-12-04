@@ -1,0 +1,2978 @@
+{
+ "_meta": {
+  "version": "0.1",
+  "domain": "food",
+  "status": "UNREVIEWED seed, written by Claude from general knowledge. Do not present as medical or religious advice until checked.",
+  "schema_note": "Skincare entries use inci_name, food entries use name. Loader should read either. The same ingredient (e.g. glycerin, citric acid, xanthan gum) may exist in both files; look up by the scan mode, not globally.",
+  "how_to_review": "Check tags, allergens, E-numbers and wording against EFSA, FDA additive listings, WHO/Codex and Open Food Facts; set reviewed:true and source_verified:true; replace the generic source link with a specific page. Have a native BM speaker check plain_ms.",
+  "tag_notes": {
+   "origin_check": "ingredient can come from plant or animal sources. Shown to EVERYONE as an information note ('source not stated, check certification'). NEVER offered as a profile setting (religion is sensitive data under hackathon T&Cs 16.2) and never described as haram.",
+   "alcohol_trace": "same handling as origin_check",
+   "unknown_composition": "label does not say what is inside; shown as unknown",
+   "child_activity_warning": "EU requires a warning on foods with E102, E104, E110, E122, E124, E129. Informational only.",
+   "sugar": "counts for the low_sugar profile chip",
+   "sodium": "counts for the low_sodium profile chip"
+  },
+  "allergen_keys": [
+   "wheat",
+   "gluten",
+   "milk",
+   "egg",
+   "soy",
+   "peanut",
+   "tree_nuts",
+   "fish",
+   "shellfish",
+   "sesame",
+   "sulfites"
+  ],
+  "allergen_note": "Allergens are derived from this list by code, never by the AI. Soy oil/lecithin and coconut carry a note because tolerance varies; the app should still flag soy and ask the user to confirm with a doctor.",
+  "count": 91
+ },
+ "ingredients": [
+  {
+   "id": "enriched_flour",
+   "name": "Enriched Flour",
+   "aliases": [
+    "Enriched Unbleached Flour",
+    "Enriched Wheat Flour",
+    "Wheat Flour",
+    "Flour",
+    "Tepung Gandum",
+    "Tepung"
+   ],
+   "domain": "food",
+   "category": "grain",
+   "allergens": [
+    "wheat",
+    "gluten"
+   ],
+   "tags": [
+    "refined_grain"
+   ],
+   "plain_en": "Wheat flour with some vitamins and iron added back after refining. Contains wheat and gluten.",
+   "plain_ms": "Tepung gandum yang ditambah semula vitamin dan zat besi selepas ditapis. Mengandungi gandum dan gluten.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false
+  },
+  {
+   "id": "malted_barley_flour",
+   "name": "Malted Barley Flour",
+   "aliases": [
+    "Barley Malt",
+    "Malt",
+    "Malt Extract",
+    "Barley"
+   ],
+   "domain": "food",
+   "category": "grain",
+   "allergens": [
+    "gluten"
+   ],
+   "tags": [
+    "gluten_grain"
+   ],
+   "plain_en": "Flour made from sprouted barley, used for colour and flavour. Barley contains gluten.",
+   "plain_ms": "Tepung daripada barli yang bercambah, digunakan untuk warna dan rasa. Barli mengandungi gluten.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false
+  },
+  {
+   "id": "rye",
+   "name": "Rye",
+   "aliases": [
+    "Rye Flour"
+   ],
+   "domain": "food",
+   "category": "grain",
+   "allergens": [
+    "gluten"
+   ],
+   "tags": [
+    "gluten_grain"
+   ],
+   "plain_en": "A cereal grain related to wheat. Contains gluten.",
+   "plain_ms": "Bijirin berkaitan gandum. Mengandungi gluten.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false
+  },
+  {
+   "id": "wheat_starch",
+   "name": "Wheat Starch",
+   "aliases": [],
+   "domain": "food",
+   "category": "starch",
+   "allergens": [
+    "wheat"
+   ],
+   "tags": [
+    "gluten_possible"
+   ],
+   "plain_en": "Starch made from wheat. It comes from wheat, so it matters for wheat allergy. Some wheat starch has very little gluten, but people with coeliac disease should check.",
+   "plain_ms": "Kanji daripada gandum. Ia datang daripada gandum, jadi penting untuk alahan gandum. Sesetengah kanji gandum mengandungi gluten yang sangat sedikit, tetapi pesakit seliak perlu menyemak.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false
+  },
+  {
+   "id": "modified_wheat_starch",
+   "name": "Modified Wheat Starch",
+   "aliases": [],
+   "domain": "food",
+   "category": "starch",
+   "allergens": [
+    "wheat"
+   ],
+   "tags": [
+    "gluten_possible"
+   ],
+   "plain_en": "Wheat starch changed to make food thicker or smoother. It comes from wheat.",
+   "plain_ms": "Kanji gandum yang diubah suai untuk menjadikan makanan lebih pekat atau licin. Ia datang daripada gandum.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false
+  },
+  {
+   "id": "cracker_meal",
+   "name": "Cracker Meal",
+   "aliases": [
+    "Bread Crumbs",
+    "Breadcrumbs"
+   ],
+   "domain": "food",
+   "category": "grain",
+   "allergens": [
+    "wheat",
+    "gluten"
+   ],
+   "tags": [
+    "refined_grain"
+   ],
+   "plain_en": "Finely ground baked wheat crackers or bread. Contains wheat and gluten.",
+   "plain_ms": "Keropok atau roti gandum yang dikisar halus. Mengandungi gandum dan gluten.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false
+  },
+  {
+   "id": "semolina",
+   "name": "Semolina",
+   "aliases": [
+    "Durum Wheat",
+    "Durum"
+   ],
+   "domain": "food",
+   "category": "grain",
+   "allergens": [
+    "wheat",
+    "gluten"
+   ],
+   "tags": [],
+   "plain_en": "Coarse flour from durum wheat, used in pasta. Contains wheat and gluten.",
+   "plain_ms": "Tepung kasar daripada gandum durum, digunakan dalam pasta. Mengandungi gandum dan gluten.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false
+  },
+  {
+   "id": "degermed_yellow_cornmeal",
+   "name": "Degermed Yellow Cornmeal",
+   "aliases": [
+    "Cornmeal",
+    "Corn Meal",
+    "Yellow Cornmeal",
+    "Corn Flour"
+   ],
+   "domain": "food",
+   "category": "grain",
+   "allergens": [],
+   "tags": [],
+   "plain_en": "Ground corn with the germ removed. Contains no wheat or gluten.",
+   "plain_ms": "Jagung dikisar dengan kuman jagung dibuang. Tidak mengandungi gandum atau gluten.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false
+  },
+  {
+   "id": "cornstarch",
+   "name": "Cornstarch",
+   "aliases": [
+    "Corn Starch",
+    "Maize Starch"
+   ],
+   "domain": "food",
+   "category": "starch",
+   "allergens": [],
+   "tags": [],
+   "plain_en": "A starch from corn used to thicken food. Contains no gluten.",
+   "plain_ms": "Kanji daripada jagung untuk memekatkan makanan. Tidak mengandungi gluten.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false
+  },
+  {
+   "id": "modified_corn_starch",
+   "name": "Modified Corn Starch",
+   "aliases": [
+    "Modified Starch",
+    "Modified Maize Starch",
+    "Tapioca Starch",
+    "Modified Tapioca Starch"
+   ],
+   "domain": "food",
+   "category": "starch",
+   "allergens": [],
+   "tags": [],
+   "plain_en": "Starch changed to make food thicker, smoother or more stable. If the source is not named, check the label for wheat.",
+   "plain_ms": "Kanji yang diubah suai untuk menjadikan makanan lebih pekat atau licin. Jika sumber tidak dinyatakan, semak label untuk gandum.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false
+  },
+  {
+   "id": "rice_flour",
+   "name": "Rice Flour",
+   "aliases": [
+    "Rice",
+    "Tepung Beras"
+   ],
+   "domain": "food",
+   "category": "grain",
+   "allergens": [],
+   "tags": [],
+   "plain_en": "Flour made from rice. Contains no gluten.",
+   "plain_ms": "Tepung daripada beras. Tidak mengandungi gluten.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false
+  },
+  {
+   "id": "oats",
+   "name": "Oats",
+   "aliases": [
+    "Oat",
+    "Rolled Oats",
+    "Oat Flour",
+    "Oatmeal"
+   ],
+   "domain": "food",
+   "category": "grain",
+   "allergens": [],
+   "tags": [
+    "gluten_possible"
+   ],
+   "plain_en": "Oats do not contain wheat gluten, but they are often processed alongside wheat, so people with coeliac disease should look for a gluten-free label.",
+   "plain_ms": "Oat tidak mengandungi gluten gandum, tetapi sering diproses bersama gandum, jadi pesakit seliak perlu mencari label bebas gluten.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false
+  },
+  {
+   "id": "sugar",
+   "name": "Sugar",
+   "aliases": [
+    "Sucrose",
+    "Cane Sugar",
+    "White Sugar",
+    "Gula",
+    "Brown Sugar",
+    "Raw Sugar",
+    "Cane Juice",
+    "Invert Sugar"
+   ],
+   "domain": "food",
+   "category": "sugar",
+   "allergens": [],
+   "tags": [
+    "sugar"
+   ],
+   "plain_en": "Added sugar. Raises blood sugar and adds calories, which matters if you are limiting sugar.",
+   "plain_ms": "Gula tambahan. Menaikkan paras gula dalam darah dan menambah kalori, penting jika anda mengehadkan gula.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false
+  },
+  {
+   "id": "corn_syrup",
+   "name": "Corn Syrup",
+   "aliases": [
+    "Glucose Syrup",
+    "Corn Syrup Solids",
+    "Glucose-Fructose Syrup",
+    "Sirap Jagung"
+   ],
+   "domain": "food",
+   "category": "sugar",
+   "allergens": [],
+   "tags": [
+    "sugar"
+   ],
+   "plain_en": "A sweet syrup made from corn starch. Counts as added sugar.",
+   "plain_ms": "Sirap manis daripada kanji jagung. Dikira sebagai gula tambahan.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false
+  },
+  {
+   "id": "high_fructose_corn_syrup",
+   "name": "High Fructose Corn Syrup",
+   "aliases": [
+    "HFCS"
+   ],
+   "domain": "food",
+   "category": "sugar",
+   "allergens": [],
+   "tags": [
+    "sugar"
+   ],
+   "plain_en": "A very sweet syrup made from corn. Counts as added sugar.",
+   "plain_ms": "Sirap sangat manis daripada jagung. Dikira sebagai gula tambahan.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false
+  },
+  {
+   "id": "dextrose",
+   "name": "Dextrose",
+   "aliases": [
+    "Glucose"
+   ],
+   "domain": "food",
+   "category": "sugar",
+   "allergens": [],
+   "tags": [
+    "sugar"
+   ],
+   "plain_en": "A simple sugar that is absorbed quickly. Counts as added sugar.",
+   "plain_ms": "Gula ringkas yang diserap dengan cepat. Dikira sebagai gula tambahan.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false
+  },
+  {
+   "id": "fructose",
+   "name": "Fructose",
+   "aliases": [],
+   "domain": "food",
+   "category": "sugar",
+   "allergens": [],
+   "tags": [
+    "sugar"
+   ],
+   "plain_en": "A sugar found in fruit and honey. When added to food it counts as added sugar.",
+   "plain_ms": "Gula yang terdapat dalam buah dan madu. Apabila ditambah ke dalam makanan, ia dikira sebagai gula tambahan.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false
+  },
+  {
+   "id": "honey_powder",
+   "name": "Honey Powder",
+   "aliases": [
+    "Honey",
+    "Dried Honey",
+    "Madu"
+   ],
+   "domain": "food",
+   "category": "sugar",
+   "allergens": [],
+   "tags": [
+    "sugar"
+   ],
+   "plain_en": "Dried honey. A sugar, so it counts towards sugar intake. Honey is not suitable for babies under 1 year.",
+   "plain_ms": "Madu kering. Sejenis gula, jadi dikira dalam pengambilan gula. Madu tidak sesuai untuk bayi di bawah 1 tahun.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false
+  },
+  {
+   "id": "maltodextrin",
+   "name": "Maltodextrin",
+   "aliases": [],
+   "domain": "food",
+   "category": "sugar",
+   "allergens": [],
+   "tags": [
+    "sugar"
+   ],
+   "plain_en": "A starch-based carbohydrate that acts like sugar in the body and can raise blood sugar quickly.",
+   "plain_ms": "Karbohidrat berasaskan kanji yang bertindak seperti gula dalam badan dan boleh menaikkan paras gula darah dengan cepat.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false
+  },
+  {
+   "id": "molasses",
+   "name": "Molasses",
+   "aliases": [
+    "Treacle",
+    "Palm Sugar",
+    "Gula Melaka",
+    "Gula Apong"
+   ],
+   "domain": "food",
+   "category": "sugar",
+   "allergens": [],
+   "tags": [
+    "sugar"
+   ],
+   "plain_en": "A dark, sugary syrup or sugar. Counts as added sugar.",
+   "plain_ms": "Sirap atau gula berwarna gelap. Dikira sebagai gula tambahan.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false
+  },
+  {
+   "id": "polydextrose",
+   "name": "Polydextrose",
+   "aliases": [],
+   "domain": "food",
+   "category": "fibre",
+   "allergens": [],
+   "tags": [
+    "bulking_agent"
+   ],
+   "plain_en": "A fibre-like ingredient used to add bulk and replace some sugar. Large amounts can have a laxative effect.",
+   "plain_ms": "Bahan seperti serat untuk menambah isi dan menggantikan sebahagian gula. Jumlah banyak boleh menyebabkan kesan julap.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false,
+   "e_number": "E1200"
+  },
+  {
+   "id": "aspartame",
+   "name": "Aspartame",
+   "aliases": [],
+   "domain": "food",
+   "category": "sweetener",
+   "allergens": [],
+   "tags": [
+    "sweetener",
+    "phenylalanine"
+   ],
+   "plain_en": "A very sweet low-calorie sweetener. People with the rare condition phenylketonuria (PKU) must avoid it.",
+   "plain_ms": "Pemanis rendah kalori yang sangat manis. Pesakit fenilketonuria (PKU), satu keadaan yang jarang berlaku, mesti mengelaknya.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false,
+   "e_number": "E951"
+  },
+  {
+   "id": "sucralose",
+   "name": "Sucralose",
+   "aliases": [],
+   "domain": "food",
+   "category": "sweetener",
+   "allergens": [],
+   "tags": [
+    "sweetener"
+   ],
+   "plain_en": "A very sweet low-calorie sweetener made from sugar.",
+   "plain_ms": "Pemanis rendah kalori yang sangat manis, dibuat daripada gula.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false,
+   "e_number": "E955"
+  },
+  {
+   "id": "acesulfame_potassium",
+   "name": "Acesulfame Potassium",
+   "aliases": [
+    "Acesulfame K",
+    "Ace-K"
+   ],
+   "domain": "food",
+   "category": "sweetener",
+   "allergens": [],
+   "tags": [
+    "sweetener"
+   ],
+   "plain_en": "A very sweet low-calorie sweetener, often mixed with other sweeteners.",
+   "plain_ms": "Pemanis rendah kalori yang sangat manis, selalunya dicampur dengan pemanis lain.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false,
+   "e_number": "E950"
+  },
+  {
+   "id": "stevia",
+   "name": "Stevia",
+   "aliases": [
+    "Steviol Glycosides",
+    "Stevia Extract"
+   ],
+   "domain": "food",
+   "category": "sweetener",
+   "allergens": [],
+   "tags": [
+    "sweetener"
+   ],
+   "plain_en": "A low-calorie sweetener from the stevia plant.",
+   "plain_ms": "Pemanis rendah kalori daripada pokok stevia.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false,
+   "e_number": "E960"
+  },
+  {
+   "id": "sorbitol",
+   "name": "Sorbitol",
+   "aliases": [
+    "Xylitol",
+    "Maltitol",
+    "Erythritol"
+   ],
+   "domain": "food",
+   "category": "sweetener",
+   "allergens": [],
+   "tags": [
+    "sweetener",
+    "sugar_alcohol"
+   ],
+   "plain_en": "A sugar alcohol sweetener. It has fewer calories than sugar, and large amounts can cause an upset stomach.",
+   "plain_ms": "Pemanis alkohol gula. Kalorinya lebih rendah daripada gula, dan jumlah banyak boleh menyebabkan perut tidak selesa.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false,
+   "e_number": "E420"
+  },
+  {
+   "id": "salt",
+   "name": "Salt",
+   "aliases": [
+    "Sea Salt",
+    "Garam",
+    "Sodium Chloride",
+    "Iodised Salt",
+    "Iodized Salt"
+   ],
+   "domain": "food",
+   "category": "sodium",
+   "allergens": [],
+   "tags": [
+    "sodium"
+   ],
+   "plain_en": "Table salt. A main source of sodium, which matters if you are limiting salt or have high blood pressure.",
+   "plain_ms": "Garam meja. Sumber utama natrium, penting jika anda mengehadkan garam atau mempunyai tekanan darah tinggi.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false
+  },
+  {
+   "id": "monosodium_glutamate",
+   "name": "Monosodium Glutamate",
+   "aliases": [
+    "MSG",
+    "Sodium Glutamate",
+    "Ajinomoto"
+   ],
+   "domain": "food",
+   "category": "flavour",
+   "allergens": [],
+   "tags": [
+    "sodium",
+    "flavour_enhancer"
+   ],
+   "plain_en": "A flavour booster that adds a savoury taste. It adds sodium. Most people tolerate it, though a few report mild reactions.",
+   "plain_ms": "Penambah rasa yang memberi rasa gurih. Ia menambah natrium. Kebanyakan orang sesuai, walaupun segelintir melaporkan reaksi ringan.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false,
+   "e_number": "E621"
+  },
+  {
+   "id": "yeast_extract",
+   "name": "Yeast Extract",
+   "aliases": [
+    "Hydrolyzed Vegetable Protein",
+    "Hydrolysed Vegetable Protein"
+   ],
+   "domain": "food",
+   "category": "flavour",
+   "allergens": [],
+   "tags": [
+    "flavour_enhancer",
+    "sodium_possible"
+   ],
+   "plain_en": "A savoury flavouring made from yeast or plant protein. Often adds sodium, and it can contain natural glutamates.",
+   "plain_ms": "Perisa gurih daripada yis atau protein tumbuhan. Selalunya menambah natrium dan boleh mengandungi glutamat semula jadi.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false
+  },
+  {
+   "id": "sodium_nitrite",
+   "name": "Sodium Nitrite",
+   "aliases": [
+    "Sodium Nitrate"
+   ],
+   "domain": "food",
+   "category": "preservative",
+   "allergens": [],
+   "tags": [
+    "sodium",
+    "preservative"
+   ],
+   "plain_en": "A preservative used in cured meats that keeps the pink colour and stops germs. It adds sodium; limiting processed meats is generally advised.",
+   "plain_ms": "Pengawet dalam daging proses yang mengekalkan warna merah jambu dan menghalang kuman. Ia menambah natrium; mengurangkan daging proses biasanya disarankan.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false,
+   "e_number": "E250"
+  },
+  {
+   "id": "sodium_benzoate",
+   "name": "Sodium Benzoate",
+   "aliases": [],
+   "domain": "food",
+   "category": "preservative",
+   "allergens": [],
+   "tags": [
+    "preservative",
+    "sodium"
+   ],
+   "plain_en": "A preservative that stops mould and yeast. Safe at permitted levels; adds a little sodium.",
+   "plain_ms": "Pengawet yang menghalang kulat dan yis. Selamat pada paras yang dibenarkan; menambah sedikit natrium.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false,
+   "e_number": "E211"
+  },
+  {
+   "id": "potassium_sorbate",
+   "name": "Potassium Sorbate",
+   "aliases": [
+    "Sorbic Acid"
+   ],
+   "domain": "food",
+   "category": "preservative",
+   "allergens": [],
+   "tags": [
+    "preservative"
+   ],
+   "plain_en": "A preservative that stops mould and yeast. Generally safe at permitted levels.",
+   "plain_ms": "Pengawet yang menghalang kulat dan yis. Biasanya selamat pada paras yang dibenarkan.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false,
+   "e_number": "E202"
+  },
+  {
+   "id": "sulfites",
+   "name": "Sulfites",
+   "aliases": [
+    "Sulphites",
+    "Sulphur Dioxide",
+    "Sodium Metabisulfite",
+    "Sodium Metabisulphite",
+    "Potassium Metabisulfite"
+   ],
+   "domain": "food",
+   "category": "preservative",
+   "allergens": [
+    "sulfites"
+   ],
+   "tags": [
+    "preservative"
+   ],
+   "plain_en": "Preservatives that stop browning and spoilage. They can trigger breathing problems in people with asthma or sulfite sensitivity.",
+   "plain_ms": "Pengawet yang menghalang keperangan dan kerosakan. Boleh mencetuskan masalah pernafasan pada pesakit asma atau yang sensitif kepada sulfit.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false,
+   "e_number": "E220-E228"
+  },
+  {
+   "id": "sodium_bicarbonate",
+   "name": "Sodium Bicarbonate",
+   "aliases": [
+    "Baking Soda",
+    "Bicarbonate of Soda",
+    "Soda Bikarbonat"
+   ],
+   "domain": "food",
+   "category": "leavening",
+   "allergens": [],
+   "tags": [
+    "sodium",
+    "leavening"
+   ],
+   "plain_en": "Baking soda. Makes baked foods rise. Adds a little sodium.",
+   "plain_ms": "Soda penaik. Membuatkan makanan bakar mengembang. Menambah sedikit natrium.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false,
+   "e_number": "E500"
+  },
+  {
+   "id": "sodium_acid_pyrophosphate",
+   "name": "Sodium Acid Pyrophosphate",
+   "aliases": [],
+   "domain": "food",
+   "category": "leavening",
+   "allergens": [],
+   "tags": [
+    "sodium",
+    "leavening"
+   ],
+   "plain_en": "A leavening ingredient that works with baking soda to make baked foods rise. Adds sodium and phosphate.",
+   "plain_ms": "Bahan pengembang yang bekerja bersama soda penaik. Menambah natrium dan fosfat.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false,
+   "e_number": "E450"
+  },
+  {
+   "id": "monocalcium_phosphate",
+   "name": "Monocalcium Phosphate",
+   "aliases": [
+    "Calcium Phosphate"
+   ],
+   "domain": "food",
+   "category": "leavening",
+   "allergens": [],
+   "tags": [
+    "leavening"
+   ],
+   "plain_en": "A leavening ingredient that helps baked foods rise and adds calcium.",
+   "plain_ms": "Bahan pengembang yang membantu makanan bakar mengembang dan menambah kalsium.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false,
+   "e_number": "E341"
+  },
+  {
+   "id": "calcium_sulfate",
+   "name": "Calcium Sulfate",
+   "aliases": [],
+   "domain": "food",
+   "category": "mineral",
+   "allergens": [],
+   "tags": [
+    "leavening",
+    "mineral"
+   ],
+   "plain_en": "A mineral salt used to firm or leaven food and to add calcium.",
+   "plain_ms": "Garam mineral untuk mengukuhkan atau mengembangkan makanan dan menambah kalsium.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false,
+   "e_number": "E516"
+  },
+  {
+   "id": "leavening",
+   "name": "Leavening",
+   "aliases": [
+    "Raising Agent",
+    "Raising Agents",
+    "Baking Powder",
+    "Pengembang",
+    "Leavening Agent"
+   ],
+   "domain": "food",
+   "category": "leavening",
+   "allergens": [],
+   "tags": [
+    "leavening"
+   ],
+   "plain_en": "Ingredients that make baked foods rise. The brackets after it list the actual ones.",
+   "plain_ms": "Bahan yang membuatkan makanan bakar mengembang. Kurungan selepasnya menyenaraikan bahan sebenar.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false
+  },
+  {
+   "id": "soybean_oil",
+   "name": "Soybean Oil",
+   "aliases": [
+    "Vegetable Oil (Soybean)",
+    "Soya Bean Oil",
+    "Soy Oil",
+    "Minyak Soya"
+   ],
+   "domain": "food",
+   "category": "fat",
+   "allergens": [
+    "soy"
+   ],
+   "tags": [
+    "oil"
+   ],
+   "plain_en": "Oil from soybeans. Highly refined soybean oil has very little soy protein, and many people with soy allergy tolerate it, but ask your doctor.",
+   "plain_ms": "Minyak daripada kacang soya. Minyak soya yang ditapis tinggi mengandungi sangat sedikit protein soya, dan ramai pesakit alahan soya boleh menerimanya, tetapi tanya doktor anda.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false
+  },
+  {
+   "id": "palm_oil",
+   "name": "Palm Oil",
+   "aliases": [
+    "Palm Olein",
+    "Minyak Sawit",
+    "Palm Oil (with TBHQ for freshness)",
+    "Soybean and Palm Oil",
+    "Vegetable Oil",
+    "Minyak Sayuran",
+    "Shortening"
+   ],
+   "domain": "food",
+   "category": "fat",
+   "allergens": [],
+   "tags": [
+    "oil",
+    "saturated_fat"
+   ],
+   "plain_en": "A common cooking and baking oil. It is higher in saturated fat than most plant oils.",
+   "plain_ms": "Minyak masak dan baking yang biasa. Kandungan lemak tepunya lebih tinggi daripada kebanyakan minyak tumbuhan.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false
+  },
+  {
+   "id": "hydrogenated_palm_kernel_oil",
+   "name": "Hydrogenated Palm Kernel Oil",
+   "aliases": [
+    "Hydrogenated Palm Oil",
+    "Hydrogenated Vegetable Oil",
+    "Palm Kernel Oil"
+   ],
+   "domain": "food",
+   "category": "fat",
+   "allergens": [],
+   "tags": [
+    "oil",
+    "saturated_fat"
+   ],
+   "plain_en": "A hardened oil used for texture in coatings and snacks. High in saturated fat.",
+   "plain_ms": "Minyak yang dikeraskan untuk tekstur dalam salutan dan snek. Tinggi lemak tepu.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false
+  },
+  {
+   "id": "coconut_milk",
+   "name": "Coconut Milk",
+   "aliases": [
+    "Santan",
+    "Coconut Cream",
+    "Coconut Oil",
+    "Coconut"
+   ],
+   "domain": "food",
+   "category": "fat",
+   "allergens": [],
+   "tags": [
+    "saturated_fat"
+   ],
+   "plain_en": "From coconut. High in saturated fat. Coconut is a fruit, and most people with a tree nut allergy can eat it, but ask your doctor if unsure.",
+   "plain_ms": "Daripada kelapa. Tinggi lemak tepu. Kelapa ialah buah, dan kebanyakan pesakit alahan kacang pokok boleh memakannya, tetapi tanya doktor jika ragu-ragu.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false
+  },
+  {
+   "id": "butter",
+   "name": "Butter",
+   "aliases": [
+    "Mentega",
+    "Ghee"
+   ],
+   "domain": "food",
+   "category": "dairy",
+   "allergens": [
+    "milk"
+   ],
+   "tags": [],
+   "plain_en": "Made from milk fat. Contains milk and is high in saturated fat.",
+   "plain_ms": "Diperbuat daripada lemak susu. Mengandungi susu dan tinggi lemak tepu.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false
+  },
+  {
+   "id": "milk",
+   "name": "Milk",
+   "aliases": [
+    "Susu",
+    "Skim Milk",
+    "Skimmed Milk",
+    "Milk Powder",
+    "Whole Milk",
+    "Susu Tepung",
+    "Milk Solids",
+    "Condensed Milk",
+    "Susu Pekat"
+   ],
+   "domain": "food",
+   "category": "dairy",
+   "allergens": [
+    "milk"
+   ],
+   "tags": [],
+   "plain_en": "Milk. A common allergen. Different from lactose intolerance.",
+   "plain_ms": "Susu. Alergen biasa. Berbeza daripada intoleransi laktosa.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false
+  },
+  {
+   "id": "dried_cream",
+   "name": "Dried Cream",
+   "aliases": [
+    "Cream",
+    "Krim",
+    "Cream Powder"
+   ],
+   "domain": "food",
+   "category": "dairy",
+   "allergens": [
+    "milk"
+   ],
+   "tags": [],
+   "plain_en": "Cream that has been dried. Contains milk.",
+   "plain_ms": "Krim yang telah dikeringkan. Mengandungi susu.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false
+  },
+  {
+   "id": "whey",
+   "name": "Whey",
+   "aliases": [
+    "Whey Protein",
+    "Whey Powder",
+    "Whey Protein Concentrate"
+   ],
+   "domain": "food",
+   "category": "dairy",
+   "allergens": [
+    "milk"
+   ],
+   "tags": [],
+   "plain_en": "A protein from milk. Contains milk, and is not suitable for milk allergy.",
+   "plain_ms": "Protein daripada susu. Mengandungi susu dan tidak sesuai untuk alahan susu.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false
+  },
+  {
+   "id": "casein",
+   "name": "Casein",
+   "aliases": [
+    "Caseinate",
+    "Sodium Caseinate"
+   ],
+   "domain": "food",
+   "category": "dairy",
+   "allergens": [
+    "milk"
+   ],
+   "tags": [],
+   "plain_en": "The main milk protein. Contains milk. Even products labelled non-dairy can contain it.",
+   "plain_ms": "Protein utama susu. Mengandungi susu. Produk berlabel bukan tenusu pun boleh mengandunginya.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false
+  },
+  {
+   "id": "lactose",
+   "name": "Lactose",
+   "aliases": [],
+   "domain": "food",
+   "category": "dairy",
+   "allergens": [
+    "milk"
+   ],
+   "tags": [
+    "sugar"
+   ],
+   "plain_en": "The natural sugar in milk. Matters for lactose intolerance and for milk allergy.",
+   "plain_ms": "Gula semula jadi dalam susu. Penting untuk intoleransi laktosa dan alahan susu.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false
+  },
+  {
+   "id": "egg",
+   "name": "Egg",
+   "aliases": [
+    "Telur",
+    "Eggs",
+    "Egg White",
+    "Egg Yolk",
+    "Whole Egg",
+    "Egg Powder",
+    "Albumen",
+    "Dried Egg"
+   ],
+   "domain": "food",
+   "category": "egg",
+   "allergens": [
+    "egg"
+   ],
+   "tags": [],
+   "plain_en": "Egg. A common allergen.",
+   "plain_ms": "Telur. Alergen biasa.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false
+  },
+  {
+   "id": "soy_lecithin",
+   "name": "Soy Lecithin",
+   "aliases": [
+    "Soya Lecithin",
+    "Soy Lecithin (Emulsifier)",
+    "Lecithin (Soy)"
+   ],
+   "domain": "food",
+   "category": "emulsifier",
+   "allergens": [
+    "soy"
+   ],
+   "tags": [
+    "emulsifier"
+   ],
+   "plain_en": "An emulsifier from soybeans that keeps oil and water mixed. It has very little soy protein, and many people with soy allergy tolerate it, but ask your doctor.",
+   "plain_ms": "Pengemulsi daripada kacang soya yang memastikan minyak dan air kekal bercampur. Ia mengandungi sangat sedikit protein soya, dan ramai pesakit alahan soya boleh menerimanya, tetapi tanya doktor anda.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false,
+   "e_number": "E322"
+  },
+  {
+   "id": "soy",
+   "name": "Soy",
+   "aliases": [
+    "Soya",
+    "Soybean",
+    "Soya Bean",
+    "Soy Protein",
+    "Soy Flour",
+    "Kacang Soya",
+    "Tofu",
+    "Tauhu",
+    "Tempeh",
+    "Edamame",
+    "Soy Sauce",
+    "Kicap",
+    "Kicap Soya"
+   ],
+   "domain": "food",
+   "category": "legume",
+   "allergens": [
+    "soy"
+   ],
+   "tags": [],
+   "plain_en": "Made from soybeans. Soy is a common allergen. Soy sauce usually contains wheat as well.",
+   "plain_ms": "Diperbuat daripada kacang soya. Soya ialah alergen biasa. Kicap soya biasanya mengandungi gandum juga.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false
+  },
+  {
+   "id": "peanut",
+   "name": "Peanut",
+   "aliases": [
+    "Peanuts",
+    "Kacang Tanah",
+    "Groundnut",
+    "Peanut Butter",
+    "Peanut Oil",
+    "Arachis Oil"
+   ],
+   "domain": "food",
+   "category": "nut",
+   "allergens": [
+    "peanut"
+   ],
+   "tags": [],
+   "plain_en": "Peanuts. A common and sometimes severe allergen. Peanuts are legumes, not tree nuts.",
+   "plain_ms": "Kacang tanah. Alergen biasa dan kadangkala teruk. Kacang tanah ialah kekacang, bukan kacang pokok.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false
+  },
+  {
+   "id": "almond",
+   "name": "Almond",
+   "aliases": [
+    "Almonds",
+    "Badam"
+   ],
+   "domain": "food",
+   "category": "nut",
+   "allergens": [
+    "tree_nuts"
+   ],
+   "tags": [],
+   "plain_en": "A tree nut. A common allergen.",
+   "plain_ms": "Kacang pokok. Alergen biasa.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false
+  },
+  {
+   "id": "cashew",
+   "name": "Cashew",
+   "aliases": [
+    "Cashews",
+    "Gajus",
+    "Cashew Nut"
+   ],
+   "domain": "food",
+   "category": "nut",
+   "allergens": [
+    "tree_nuts"
+   ],
+   "tags": [],
+   "plain_en": "A tree nut. A common allergen.",
+   "plain_ms": "Kacang pokok. Alergen biasa.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false
+  },
+  {
+   "id": "walnut",
+   "name": "Walnut",
+   "aliases": [
+    "Walnuts"
+   ],
+   "domain": "food",
+   "category": "nut",
+   "allergens": [
+    "tree_nuts"
+   ],
+   "tags": [],
+   "plain_en": "A tree nut. A common allergen.",
+   "plain_ms": "Kacang pokok. Alergen biasa.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false
+  },
+  {
+   "id": "hazelnut",
+   "name": "Hazelnut",
+   "aliases": [
+    "Hazelnuts",
+    "Filbert"
+   ],
+   "domain": "food",
+   "category": "nut",
+   "allergens": [
+    "tree_nuts"
+   ],
+   "tags": [],
+   "plain_en": "A tree nut. A common allergen.",
+   "plain_ms": "Kacang pokok. Alergen biasa.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false
+  },
+  {
+   "id": "pistachio",
+   "name": "Pistachio",
+   "aliases": [
+    "Pistachios",
+    "Pecan",
+    "Pecans",
+    "Macadamia",
+    "Brazil Nut",
+    "Brazil Nuts",
+    "Tree Nuts",
+    "Nuts"
+   ],
+   "domain": "food",
+   "category": "nut",
+   "allergens": [
+    "tree_nuts"
+   ],
+   "tags": [],
+   "plain_en": "A tree nut. A common allergen.",
+   "plain_ms": "Kacang pokok. Alergen biasa.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false
+  },
+  {
+   "id": "sesame",
+   "name": "Sesame",
+   "aliases": [
+    "Sesame Seeds",
+    "Sesame Oil",
+    "Tahini",
+    "Bijan",
+    "Minyak Bijan"
+   ],
+   "domain": "food",
+   "category": "seed",
+   "allergens": [
+    "sesame"
+   ],
+   "tags": [],
+   "plain_en": "Sesame seeds or oil. A common allergen.",
+   "plain_ms": "Biji atau minyak bijan. Alergen biasa.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false
+  },
+  {
+   "id": "fish",
+   "name": "Fish",
+   "aliases": [
+    "Ikan",
+    "Anchovy",
+    "Anchovies",
+    "Ikan Bilis",
+    "Fish Sauce",
+    "Fish Oil",
+    "Tuna",
+    "Salmon",
+    "Cod",
+    "Budu"
+   ],
+   "domain": "food",
+   "category": "fish",
+   "allergens": [
+    "fish"
+   ],
+   "tags": [],
+   "plain_en": "Fish or a fish product. A common allergen.",
+   "plain_ms": "Ikan atau produk ikan. Alergen biasa.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false
+  },
+  {
+   "id": "shrimp",
+   "name": "Shrimp",
+   "aliases": [
+    "Prawn",
+    "Prawns",
+    "Udang",
+    "Crab",
+    "Ketam",
+    "Lobster",
+    "Shellfish",
+    "Crustacean",
+    "Shrimp Paste",
+    "Belacan",
+    "Cincalok",
+    "Oyster Sauce",
+    "Sos Tiram",
+    "Mollusc"
+   ],
+   "domain": "food",
+   "category": "shellfish",
+   "allergens": [
+    "shellfish"
+   ],
+   "tags": [],
+   "plain_en": "Shellfish or a shellfish product. A common allergen, including in pastes and sauces.",
+   "plain_ms": "Kerang atau produk kerang. Alergen biasa, termasuk dalam pes dan sos.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false
+  },
+  {
+   "id": "gelatin",
+   "name": "Gelatin",
+   "aliases": [
+    "Gelatine",
+    "Gelatin (Bovine)",
+    "Gelatin (Pork)"
+   ],
+   "domain": "food",
+   "category": "additive",
+   "allergens": [],
+   "tags": [
+    "animal_derived",
+    "origin_check"
+   ],
+   "plain_en": "A jelly-like protein from animal bones or skin. It is not vegetarian, and the animal source is often not stated, so check the halal certification if that matters to you.",
+   "plain_ms": "Protein seperti jeli daripada tulang atau kulit haiwan. Ia bukan vegetarian, dan sumber haiwan selalunya tidak dinyatakan, jadi semak pensijilan halal jika perkara ini penting kepada anda.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false
+  },
+  {
+   "id": "mono_and_diglycerides",
+   "name": "Mono- and Diglycerides",
+   "aliases": [
+    "Monoglycerides",
+    "Diglycerides",
+    "Distilled Monoglycerides",
+    "Mono and Diglycerides",
+    "Glycerides"
+   ],
+   "domain": "food",
+   "category": "emulsifier",
+   "allergens": [],
+   "tags": [
+    "emulsifier",
+    "origin_check"
+   ],
+   "plain_en": "Emulsifiers that keep oil and water mixed and soften baked foods. They can come from plant or animal fats, and the source is often not stated.",
+   "plain_ms": "Pengemulsi yang memastikan minyak dan air kekal bercampur dan melembutkan makanan bakar. Ia boleh datang daripada lemak tumbuhan atau haiwan, dan sumbernya selalunya tidak dinyatakan.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false,
+   "e_number": "E471"
+  },
+  {
+   "id": "datem",
+   "name": "DATEM",
+   "aliases": [
+    "Diacetyl Tartaric Acid Esters of Mono- and Diglycerides",
+    "Datem"
+   ],
+   "domain": "food",
+   "category": "emulsifier",
+   "allergens": [],
+   "tags": [
+    "emulsifier",
+    "origin_check"
+   ],
+   "plain_en": "A dough conditioner and emulsifier. The fat it is made from may be plant or animal, and the source is often not stated.",
+   "plain_ms": "Pembaik doh dan pengemulsi. Lemak yang digunakan boleh daripada tumbuhan atau haiwan, dan sumbernya selalunya tidak dinyatakan.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false,
+   "e_number": "E472e"
+  },
+  {
+   "id": "sodium_stearoyl_lactylate",
+   "name": "Sodium Stearoyl Lactylate",
+   "aliases": [
+    "SSL",
+    "Calcium Stearoyl Lactylate"
+   ],
+   "domain": "food",
+   "category": "emulsifier",
+   "allergens": [],
+   "tags": [
+    "emulsifier",
+    "origin_check"
+   ],
+   "plain_en": "A dough softener and emulsifier. Despite the name it does not contain milk. The fat source may be plant or animal.",
+   "plain_ms": "Pelembut doh dan pengemulsi. Walaupun namanya, ia tidak mengandungi susu. Sumber lemaknya boleh daripada tumbuhan atau haiwan.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false,
+   "e_number": "E481"
+  },
+  {
+   "id": "glycerin",
+   "name": "Glycerin",
+   "aliases": [
+    "Glycerine",
+    "Glycerol"
+   ],
+   "domain": "food",
+   "category": "additive",
+   "allergens": [],
+   "tags": [
+    "humectant",
+    "origin_check"
+   ],
+   "plain_en": "Keeps food moist and soft. It can come from plants or animal fat, and the source is often not stated.",
+   "plain_ms": "Mengekalkan makanan lembap dan lembut. Boleh datang daripada tumbuhan atau lemak haiwan, dan sumbernya selalunya tidak dinyatakan.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false,
+   "e_number": "E422"
+  },
+  {
+   "id": "carmine",
+   "name": "Carmine",
+   "aliases": [
+    "Cochineal",
+    "Carminic Acid",
+    "Natural Red 4"
+   ],
+   "domain": "food",
+   "category": "colour",
+   "allergens": [],
+   "tags": [
+    "animal_derived",
+    "origin_check",
+    "colour"
+   ],
+   "plain_en": "A red colour made from crushed insects. It is not vegetarian, and it can cause allergy in a few people.",
+   "plain_ms": "Pewarna merah daripada serangga yang dihancurkan. Ia bukan vegetarian dan boleh menyebabkan alahan pada segelintir orang.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false,
+   "e_number": "E120"
+  },
+  {
+   "id": "l_cysteine",
+   "name": "L-Cysteine",
+   "aliases": [
+    "Cysteine"
+   ],
+   "domain": "food",
+   "category": "additive",
+   "allergens": [],
+   "tags": [
+    "origin_check"
+   ],
+   "plain_en": "A dough softener. It can come from animal or plant sources, and the source is often not stated.",
+   "plain_ms": "Pelembut doh. Boleh datang daripada sumber haiwan atau tumbuhan, dan sumbernya selalunya tidak dinyatakan.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false,
+   "e_number": "E920"
+  },
+  {
+   "id": "vanilla_extract",
+   "name": "Vanilla Extract",
+   "aliases": [
+    "Vanilla",
+    "Vanilla Flavour",
+    "Vanila"
+   ],
+   "domain": "food",
+   "category": "flavour",
+   "allergens": [],
+   "tags": [
+    "alcohol_trace"
+   ],
+   "plain_en": "Flavour from vanilla beans, usually made with alcohol. Only a trace remains in the finished food, but check halal certification if that matters to you.",
+   "plain_ms": "Perisa daripada buah vanila, biasanya dibuat dengan alkohol. Hanya sedikit sisa dalam makanan siap, tetapi semak pensijilan halal jika perkara ini penting kepada anda.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false
+  },
+  {
+   "id": "natural_flavor",
+   "name": "Natural Flavor",
+   "aliases": [
+    "Natural Flavour",
+    "Natural Flavors",
+    "Natural Flavours",
+    "Flavor",
+    "Flavour",
+    "Flavouring",
+    "Perisa Asli",
+    "Perisa",
+    "Natural and Artificial Flavor",
+    "Natural and Artificial Flavour",
+    "Artificial Flavor",
+    "Artificial Flavour",
+    "Perisa Tiruan"
+   ],
+   "domain": "food",
+   "category": "flavour",
+   "allergens": [],
+   "tags": [
+    "unknown_composition"
+   ],
+   "plain_en": "A flavouring blend. The label does not say what is in it, so it can hide ingredients you may want to avoid.",
+   "plain_ms": "Campuran perisa. Label tidak menyatakan kandungannya, jadi ia boleh menyembunyikan bahan yang mungkin ingin anda elakkan.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false
+  },
+  {
+   "id": "caramel_color",
+   "name": "Caramel Color",
+   "aliases": [
+    "Caramel Colour",
+    "Caramel",
+    "Pewarna Karamel",
+    "Color Added",
+    "Colour Added",
+    "Colour",
+    "Pewarna"
+   ],
+   "domain": "food",
+   "category": "colour",
+   "allergens": [],
+   "tags": [
+    "colour"
+   ],
+   "plain_en": "A brown colouring made by heating sugar. Used in small amounts and permitted in food.",
+   "plain_ms": "Pewarna perang yang dibuat dengan memanaskan gula. Digunakan dalam jumlah kecil dan dibenarkan dalam makanan.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false,
+   "e_number": "E150"
+  },
+  {
+   "id": "red_40",
+   "name": "Red 40",
+   "aliases": [
+    "Red #40",
+    "Red 40 Lake",
+    "Red #40 Lake",
+    "Allura Red",
+    "Allura Red AC",
+    "CI 16035"
+   ],
+   "domain": "food",
+   "category": "colour",
+   "allergens": [],
+   "tags": [
+    "colour",
+    "azo_dye",
+    "child_activity_warning"
+   ],
+   "plain_en": "An artificial red dye. In the EU, foods with this dye carry a warning that it may affect activity and attention in some children.",
+   "plain_ms": "Pewarna merah tiruan. Di EU, makanan dengan pewarna ini membawa amaran bahawa ia mungkin menjejaskan aktiviti dan perhatian pada sesetengah kanak-kanak.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false,
+   "e_number": "E129"
+  },
+  {
+   "id": "yellow_5",
+   "name": "Yellow 5",
+   "aliases": [
+    "Yellow #5",
+    "Yellow 5 Lake",
+    "Yellow #5 Lake",
+    "Tartrazine"
+   ],
+   "domain": "food",
+   "category": "colour",
+   "allergens": [],
+   "tags": [
+    "colour",
+    "azo_dye",
+    "child_activity_warning"
+   ],
+   "plain_en": "An artificial yellow dye (tartrazine). In the EU, foods with this dye carry a warning for possible effects on activity and attention in some children. It can also trigger reactions in a few people.",
+   "plain_ms": "Pewarna kuning tiruan (tartrazin). Di EU, makanan dengan pewarna ini membawa amaran kemungkinan kesan pada aktiviti dan perhatian sesetengah kanak-kanak. Ia juga boleh mencetuskan reaksi pada segelintir orang.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false,
+   "e_number": "E102"
+  },
+  {
+   "id": "yellow_6",
+   "name": "Yellow 6",
+   "aliases": [
+    "Yellow #6",
+    "Yellow 6 Lake",
+    "Yellow #6 Lake",
+    "Sunset Yellow",
+    "Sunset Yellow FCF"
+   ],
+   "domain": "food",
+   "category": "colour",
+   "allergens": [],
+   "tags": [
+    "colour",
+    "azo_dye",
+    "child_activity_warning"
+   ],
+   "plain_en": "An artificial orange-yellow dye. In the EU, foods with this dye carry a warning for possible effects on activity and attention in some children.",
+   "plain_ms": "Pewarna jingga-kuning tiruan. Di EU, makanan dengan pewarna ini membawa amaran kemungkinan kesan pada aktiviti dan perhatian sesetengah kanak-kanak.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false,
+   "e_number": "E110"
+  },
+  {
+   "id": "blue_1",
+   "name": "Blue 1",
+   "aliases": [
+    "Blue #1",
+    "Blue 1 Lake",
+    "Blue #1 Lake",
+    "Brilliant Blue",
+    "Brilliant Blue FCF"
+   ],
+   "domain": "food",
+   "category": "colour",
+   "allergens": [],
+   "tags": [
+    "colour"
+   ],
+   "plain_en": "An artificial blue dye. Permitted in food.",
+   "plain_ms": "Pewarna biru tiruan. Dibenarkan dalam makanan.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false,
+   "e_number": "E133"
+  },
+  {
+   "id": "blue_2",
+   "name": "Blue 2",
+   "aliases": [
+    "Blue #2",
+    "Blue 2 Lake",
+    "Blue #2 Lake",
+    "Indigo Carmine",
+    "Indigotine"
+   ],
+   "domain": "food",
+   "category": "colour",
+   "allergens": [],
+   "tags": [
+    "colour"
+   ],
+   "plain_en": "An artificial blue dye. Permitted in food.",
+   "plain_ms": "Pewarna biru tiruan. Dibenarkan dalam makanan.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false,
+   "e_number": "E132"
+  },
+  {
+   "id": "carnauba_wax",
+   "name": "Carnauba Wax",
+   "aliases": [],
+   "domain": "food",
+   "category": "glaze",
+   "allergens": [],
+   "tags": [
+    "glazing_agent"
+   ],
+   "plain_en": "A plant wax from palm leaves that gives a shiny coating to sweets and snacks.",
+   "plain_ms": "Lilin tumbuhan daripada daun palma yang memberi salutan berkilat pada gula-gula dan snek.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false,
+   "e_number": "E903"
+  },
+  {
+   "id": "cocoa",
+   "name": "Cocoa",
+   "aliases": [
+    "Cocoa (Processed with Alkali)",
+    "Cocoa Powder",
+    "Cocoa Processed with Alkali",
+    "Coklat",
+    "Cacao",
+    "Cocoa Mass",
+    "Contains 2% or Less of Cocoa"
+   ],
+   "domain": "food",
+   "category": "flavour",
+   "allergens": [],
+   "tags": [],
+   "plain_en": "Cocoa powder, sometimes treated with alkali to make it darker and milder.",
+   "plain_ms": "Serbuk koko, kadangkala dirawat dengan alkali supaya lebih gelap dan lembut.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false
+  },
+  {
+   "id": "xanthan_gum",
+   "name": "Xanthan Gum",
+   "aliases": [],
+   "domain": "food",
+   "category": "thickener",
+   "allergens": [],
+   "tags": [
+    "thickener"
+   ],
+   "plain_en": "A thickener that gives food a smooth texture. Usually well tolerated.",
+   "plain_ms": "Pemekat yang memberi tekstur licin pada makanan. Biasanya sesuai.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false,
+   "e_number": "E415"
+  },
+  {
+   "id": "guar_gum",
+   "name": "Guar Gum",
+   "aliases": [
+    "Locust Bean Gum",
+    "Gellan Gum",
+    "Carrageenan",
+    "Pectin",
+    "Agar"
+   ],
+   "domain": "food",
+   "category": "thickener",
+   "allergens": [],
+   "tags": [
+    "thickener"
+   ],
+   "plain_en": "A plant-based thickener or gelling agent. Usually well tolerated.",
+   "plain_ms": "Pemekat atau agen pengegel berasaskan tumbuhan. Biasanya sesuai.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false
+  },
+  {
+   "id": "citric_acid",
+   "name": "Citric Acid",
+   "aliases": [
+    "Asid Sitrik"
+   ],
+   "domain": "food",
+   "category": "acid",
+   "allergens": [],
+   "tags": [
+    "acidity_regulator"
+   ],
+   "plain_en": "A fruit acid that adds sourness and helps keep food fresh. Usually well tolerated.",
+   "plain_ms": "Asid buah yang memberi rasa masam dan membantu makanan kekal segar. Biasanya sesuai.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false,
+   "e_number": "E330"
+  },
+  {
+   "id": "ascorbic_acid",
+   "name": "Ascorbic Acid",
+   "aliases": [
+    "Ascorbic Acid [Dough Conditioner]",
+    "Vitamin C"
+   ],
+   "domain": "food",
+   "category": "vitamin",
+   "allergens": [],
+   "tags": [
+    "vitamin",
+    "antioxidant"
+   ],
+   "plain_en": "Vitamin C. Used as a vitamin and to help dough and food stay fresh.",
+   "plain_ms": "Vitamin C. Digunakan sebagai vitamin dan untuk membantu doh dan makanan kekal segar.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false,
+   "e_number": "E300"
+  },
+  {
+   "id": "calcium_carbonate",
+   "name": "Calcium Carbonate",
+   "aliases": [
+    "Chalk"
+   ],
+   "domain": "food",
+   "category": "mineral",
+   "allergens": [],
+   "tags": [
+    "mineral"
+   ],
+   "plain_en": "A form of calcium added to boost nutrition or to adjust acidity.",
+   "plain_ms": "Bentuk kalsium yang ditambah untuk meningkatkan nutrisi atau melaras keasidan.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false,
+   "e_number": "E170"
+  },
+  {
+   "id": "reduced_iron",
+   "name": "Reduced Iron",
+   "aliases": [
+    "Iron",
+    "Ferrous Fumarate",
+    "Ferrous Sulfate",
+    "Zat Besi"
+   ],
+   "domain": "food",
+   "category": "mineral",
+   "allergens": [],
+   "tags": [
+    "mineral"
+   ],
+   "plain_en": "Iron added to boost nutrition. Check with a doctor before taking extra iron if you have an iron-related condition.",
+   "plain_ms": "Zat besi yang ditambah untuk meningkatkan nutrisi. Tanya doktor jika anda mempunyai keadaan berkaitan zat besi.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false
+  },
+  {
+   "id": "niacin",
+   "name": "Niacin",
+   "aliases": [
+    "Vitamin B3",
+    "Niacinamide",
+    "Nicotinamide"
+   ],
+   "domain": "food",
+   "category": "vitamin",
+   "allergens": [],
+   "tags": [
+    "vitamin"
+   ],
+   "plain_en": "Vitamin B3, added to boost nutrition.",
+   "plain_ms": "Vitamin B3, ditambah untuk meningkatkan nutrisi.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false
+  },
+  {
+   "id": "thiamin_mononitrate",
+   "name": "Thiamin Mononitrate",
+   "aliases": [
+    "Thiamine Mononitrate",
+    "Thiamin Hydrochloride",
+    "Thiamine Hydrochloride",
+    "Vitamin B1",
+    "Thiamin"
+   ],
+   "domain": "food",
+   "category": "vitamin",
+   "allergens": [],
+   "tags": [
+    "vitamin"
+   ],
+   "plain_en": "Vitamin B1, added to boost nutrition.",
+   "plain_ms": "Vitamin B1, ditambah untuk meningkatkan nutrisi.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false
+  },
+  {
+   "id": "riboflavin",
+   "name": "Riboflavin",
+   "aliases": [
+    "Vitamin B2"
+   ],
+   "domain": "food",
+   "category": "vitamin",
+   "allergens": [],
+   "tags": [
+    "vitamin"
+   ],
+   "plain_en": "Vitamin B2, added to boost nutrition. It can also give a yellow colour.",
+   "plain_ms": "Vitamin B2, ditambah untuk meningkatkan nutrisi. Ia juga boleh memberi warna kuning.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false
+  },
+  {
+   "id": "folic_acid",
+   "name": "Folic Acid",
+   "aliases": [
+    "Folate",
+    "Vitamin B9"
+   ],
+   "domain": "food",
+   "category": "vitamin",
+   "allergens": [],
+   "tags": [
+    "vitamin"
+   ],
+   "plain_en": "Vitamin B9, added to boost nutrition. Especially important in pregnancy.",
+   "plain_ms": "Vitamin B9, ditambah untuk meningkatkan nutrisi. Sangat penting semasa kehamilan.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false
+  },
+  {
+   "id": "pyridoxine_hydrochloride",
+   "name": "Pyridoxine Hydrochloride",
+   "aliases": [
+    "Vitamin B6",
+    "Pyridoxine"
+   ],
+   "domain": "food",
+   "category": "vitamin",
+   "allergens": [],
+   "tags": [
+    "vitamin"
+   ],
+   "plain_en": "Vitamin B6, added to boost nutrition.",
+   "plain_ms": "Vitamin B6, ditambah untuk meningkatkan nutrisi.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false
+  },
+  {
+   "id": "vitamin_a_palmitate",
+   "name": "Vitamin A Palmitate",
+   "aliases": [
+    "Vitamin A"
+   ],
+   "domain": "food",
+   "category": "vitamin",
+   "allergens": [],
+   "tags": [
+    "vitamin"
+   ],
+   "plain_en": "Vitamin A, added to boost nutrition.",
+   "plain_ms": "Vitamin A, ditambah untuk meningkatkan nutrisi.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false
+  },
+  {
+   "id": "tbhq",
+   "name": "TBHQ",
+   "aliases": [
+    "Tertiary Butylhydroquinone",
+    "TBHQ for Freshness"
+   ],
+   "domain": "food",
+   "category": "preservative",
+   "allergens": [],
+   "tags": [
+    "preservative",
+    "antioxidant"
+   ],
+   "plain_en": "A preservative that keeps oils from going rancid. Safe at the small amounts permitted in food.",
+   "plain_ms": "Pengawet yang menghalang minyak daripada tengik. Selamat pada jumlah kecil yang dibenarkan dalam makanan.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false,
+   "e_number": "E319"
+  },
+  {
+   "id": "dried_fruit",
+   "name": "Dried Fruit",
+   "aliases": [
+    "Dried Strawberries",
+    "Dried Pears",
+    "Dried Apples",
+    "Dried Mango",
+    "Raisins",
+    "Dates",
+    "Kurma"
+   ],
+   "domain": "food",
+   "category": "fruit",
+   "allergens": [],
+   "tags": [
+    "sugar_natural"
+   ],
+   "plain_en": "Fruit that has been dried. It is concentrated, so the natural sugars add up quickly.",
+   "plain_ms": "Buah yang telah dikeringkan. Ia pekat, jadi gula semula jadi cepat bertambah.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false
+  },
+  {
+   "id": "canola_oil",
+   "name": "Canola Oil",
+   "aliases": [
+    "Rapeseed Oil",
+    "Canola"
+   ],
+   "domain": "food",
+   "category": "oil",
+   "allergens": [],
+   "tags": [
+    "oil"
+   ],
+   "plain_en": "A common cooking oil pressed from rapeseed. Low in saturated fat.",
+   "plain_ms": "Minyak masak biasa yang diperah daripada biji rapa. Rendah lemak tepu.",
+   "sources": [
+    {
+     "name": "Open Food Facts (ingredient and additive data)",
+     "url": "https://world.openfoodfacts.org/ingredients"
+    }
+   ],
+   "reference_hints": [
+    "EFSA",
+    "FDA additive listings",
+    "WHO/Codex",
+    "Open Food Facts"
+   ],
+   "reviewed": false,
+   "source_verified": false
+  }
+ ]
+}
