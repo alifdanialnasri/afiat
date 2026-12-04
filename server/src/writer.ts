@@ -64,6 +64,8 @@ export type WriterInput = {
   verdict: string;
   rules: RulesResult;
   allergenLines: string[];
+  /** the user's custom (user-typed) sensitivity names */
+  profile?: { custom?: { name: string; group: string }[] };
   /** allergen keys detected but NOT selected by the user's chips -
    *  the headline/reasons must never mention these */
   informationalAllergens?: string[];
@@ -267,6 +269,7 @@ export async function writeAnalysis(
     mode: input.mode,
     verdict: input.verdict,
     allergen_lines: input.allergenLines,
+    custom_sensitivities: (input.profile?.custom ?? []).map((c) => c.name),
     ingredients: input.rules.ingredients.map((i) => ({
       name: i.name,
       status: i.status,

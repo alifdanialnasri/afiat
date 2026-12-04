@@ -47,14 +47,18 @@ async function main() {
     .map((s) => s.trim().replace(/\.+$/, ""))
     .filter(Boolean);
 
-  let profile: { skin: string[]; food: string[] };
+  let profile: { skin: string[]; food: string[]; custom?: { name: string; group: string }[] };
   if (profileArg === "demo") {
     profile = DEMO_PROFILE_CLIENT;
   } else {
     const raw = JSON.parse(
       await readFile(path.resolve(process.cwd(), profileArg), "utf8")
     );
-    profile = { skin: raw.skin ?? [], food: raw.food ?? [] };
+    profile = {
+      skin: raw.skin ?? [],
+      food: raw.food ?? [],
+      custom: Array.isArray(raw.custom) ? raw.custom : [],
+    };
   }
 
   const mode = modeArg ?? "skincare";

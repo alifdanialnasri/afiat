@@ -16,9 +16,16 @@ import { allergenName } from "./allergenNames.js";
 export type Verdict = "ok" | "caution" | "avoid";
 export type IngredientStatus = "ok" | "caution" | "avoid" | "unknown";
 
+export type CustomChip = {
+  name: string;
+  group: "skin" | "food";
+};
+
 export type ProfileChips = {
   skin: string[];
   food: string[];
+  /** user-typed sensitivities (device-only), matched by name */
+  custom?: CustomChip[];
 };
 
 export type RulesInput = {
@@ -239,6 +246,36 @@ export function runRules(input: RulesInput): RulesResult {
             text_en: "This UV filter can bother some sensitive skin, but sunscreen is still important",
             text_ms: "Penapis UV ini boleh mengganggu sesetengah kulit sensitif, tetapi tabir suria tetap penting",
           });
+        }
+      }
+    }
+
+    // ---- custom (user-typed) sensitivities: word-wise name match,
+    // caution only - name matching is weaker than curated rules ----
+    if (status === "ok" && input.profile.custom?.length) {
+      const haystack = [
+        ing.name,
+        ing.entry?.name ?? "",
+        ...(ing.entry?.aliases ?? []),
+      ]
+        .join(" ")
+        .toLowerCase();
+      for (const custom of input.profile.custom) {
+        const needle = custom.name.toLowerCase().trim();
+        if (!needle || needle.length < 2) continue;
+        const wordRe = new RegExp(
+          `(^|[^a-z0-9])${needle.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}([^a-z0-9]|$)`
+        );
+        if (wordRe.test(haystack)) {
+          status = "caution";
+          reason = `May contain ${custom.name} which you asked to watch for`;
+          reasonMs = `Mungkin mengandungi ${custom.name} yang anda minta diperhatikan`;
+          notes.push({
+            code: "custom_match",
+            text_en: `Matched by name only, based on your custom entry "${custom.name}"`,
+            text_ms: `Padanan nama sahaja, berdasarkan entri tersuai anda "${custom.name}"`,
+          });
+          break;
         }
       }
     }

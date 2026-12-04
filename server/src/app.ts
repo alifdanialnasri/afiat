@@ -152,6 +152,26 @@ export function createApp(
       res.status(400).json({ error: "Please send a valid profile." });
       return;
     }
+    // custom sensitivities: user-typed, device-only. Plain text
+    // entries ("custom:<name>") matched by ingredient name; capped at
+    // 10 with safe names.
+    const customList = (profile as { custom?: unknown }).custom;
+    if (
+      customList !== undefined &&
+      (!Array.isArray(customList) ||
+        customList.length > 10 ||
+        (customList as unknown[]).some(
+          (c) =>
+            !c ||
+            typeof c !== "object" ||
+            typeof (c as { name?: unknown }).name !== "string" ||
+            (c as { name: string }).name.length > 40 ||
+            !((c as { group?: unknown }).group === "skin" || (c as { group?: unknown }).group === "food")
+        ))
+    ) {
+      res.status(400).json({ error: "Please send a valid profile." });
+      return;
+    }
     if (
       !Array.isArray(ingredients) ||
       ingredients.length === 0 ||
@@ -201,6 +221,11 @@ export function createApp(
       profile: {
         skin: (profile.skin as string[]).slice(0, 6),
         food: (profile.food as string[]).slice(0, 11),
+        custom: Array.isArray(customList)
+          ? (customList as { name: string; group: "skin" | "food" }[])
+              .slice(0, 10)
+              .map((c) => ({ name: c.name.slice(0, 40), group: c.group }))
+          : [],
       },
       ingredients: (ingredients as string[]).map((i) => i.slice(0, 200)),
       edited: Boolean(edited),

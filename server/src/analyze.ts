@@ -172,6 +172,7 @@ export async function runAnalysis(
       verdict: rules.verdict,
       rules,
       allergenLines,
+      profile: request.profile,
       informationalAllergens,
     },
     deps.aiConfig
@@ -233,7 +234,17 @@ export async function runAnalysis(
       label_statement:
         request.labelStatements?.contains ?? request.labelStatements?.may_contain ?? null,
     },
-    notes: rules.notes.map((n) => (request.lang === "ms" ? n.text_ms : n.text_en)),
+    notes: [
+      ...rules.notes.map((n) => (request.lang === "ms" ? n.text_ms : n.text_en)),
+      // surface the user's custom sensitivities in the notes
+      ...(request.profile.custom?.length
+        ? [
+            request.lang === "ms"
+              ? `Bahan tersuai anda dipantau: ${request.profile.custom.map((c) => c.name).join(", ")}`
+              : `Watching your custom sensitivities: ${request.profile.custom.map((c) => c.name).join(", ")}`,
+          ]
+        : []),
+    ],
     if_you_still_buy: written.ifYouStillBuy,
     tips: written.tips,
     disclaimer: DISCLAIMER[request.lang],
