@@ -22,6 +22,8 @@ export type ExtractResponse = {
   warnings: string[];
   unreadable?: string;
   message?: string;
+  /** Reader B's cleaned verbatim transcription, may be empty. Never logged. */
+  raw_text?: string;
 };
 
 export type ReaderAResponse = {

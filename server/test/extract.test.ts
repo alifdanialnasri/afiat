@@ -91,6 +91,8 @@ describe("POST /api/extract", () => {
       contains: null,
       may_contain: null,
     });
+    // Reader B's cleaned transcription passes through as raw_text
+    expect(res.body.raw_text).toBe("Water, Glycerin, Fragrance");
   });
 
   it("flags items only Reader B read, and passes statements verbatim", async () => {
@@ -275,16 +277,17 @@ describe("POST /api/extract", () => {
     expect(blocked.status).toBe(429);
   });
 
-  it("never logs image or ingredient data", async () => {
+  it("never logs image, ingredient or raw-text data", async () => {
     const spy = vi.spyOn(console, "log").mockImplementation(() => {});
     const errSpy = vi.spyOn(console, "error").mockImplementation(() => {});
     const warnSpy = vi.spyOn(console, "warn").mockImplementation(() => {});
 
     const secretImage = "data:image/jpeg;base64,SECRETIMAGEDATA123";
     const secretIngredient = "SuperSecretIngredientXyz";
+    const secretRawText = `RawTextWith ${secretIngredient} inside`;
 
     mockState.a = { resolve: readerAJason({ ingredients: [secretIngredient] }) };
-    mockState.b = { reject: new Error("down") };
+    mockState.b = { resolve: secretRawText };
 
     const app = createApp(ENV);
     await request(app)
@@ -303,6 +306,7 @@ describe("POST /api/extract", () => {
 
     expect(allLogged).not.toContain("SECRETIMAGEDATA123");
     expect(allLogged).not.toContain("SuperSecretIngredientXyz");
+    expect(allLogged).not.toContain("RawTextWith");
 
     spy.mockRestore();
     errSpy.mockRestore();

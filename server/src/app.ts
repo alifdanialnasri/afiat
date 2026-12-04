@@ -3,11 +3,21 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { runExtraction, buildReadersForEnv, ExtractError } from "./extract.js";
 import { minuteLimiter } from "./rateLimit.js";
+import { runAnalysis, type AnalyzeRequest } from "./analyze.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const clientDist = path.resolve(here, "../../client/dist");
 
 const DATA_URL_RE = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=\s]+$/;
+
+const SKIN_CHIPS = new Set([
+  "eczema_prone", "fragrance_sensitive", "acne_prone", "rosacea",
+  "contact_allergy_preservatives", "sensitive_skin",
+]);
+const FOOD_CHIPS = new Set([
+  "peanut", "tree_nuts", "milk", "egg", "wheat", "soy", "fish",
+  "shellfish", "sesame", "low_sugar", "low_sodium",
+]);
 
 /**
  * Express app. Stateless: no database, no request-body logging, no
@@ -21,13 +31,16 @@ export function createApp(env: NodeJS.ProcessEnv = process.env) {
   // is the real client IP.
   app.set("trust proxy", 1);
 
-  // JSON body limit set up front for /api/extract; request bodies are
-  // never logged anywhere in this app.
-  app.use(express.json({ limit: "8mb" }));
+  // JSON body limits: 8 MB overall (image uploads for /api/extract),
+  // 1 MB for the text-only /api/analyze. Request bodies are never
+  // logged anywhere in this app.
+  app.use(express.json({ limit: "8mb", strict: false }));
+  app.use("/api/analyze", express.json({ limit: "1mb", strict: false }));
 
   const { config, readers } = buildReadersForEnv(env);
   const extractLimiter = minuteLimiter(20);
   const extractTextLimiter = minuteLimiter(30);
+  const analyzeLimiter = minuteLimiter(60);
 
   app.get("/api/health", (_req, res) => {
     res.json({ ok: true });
@@ -87,6 +100,122 @@ export function createApp(env: NodeJS.ProcessEnv = process.env) {
         readB: () => Promise.reject(new Error("no image for text mode")),
       }
     );
+  });
+
+  app.post("/api/analyze", (req, res) => {
+    if (!analyzeLimiter.allow(String(req.ip))) {
+      res.status(429).json({ error: "Too many requests. Please wait a moment and try again." });
+      return;
+    }
+
+    const body = req.body ?? {};
+    const {
+      mode, lang, ingredients, edited, legibility, warnings,
+      rawText, labelStatements,
+    } = body as Record<string, unknown>;
+    const profile = body.profile as
+      | { skin?: unknown[]; food?: unknown[] }
+      | undefined;
+
+    // ---- validation (friendly errors, never echo the body) ----
+    if (typeof mode !== "string" || !["skincare", "bodycare", "food", "unknown"].includes(mode)) {
+      res.status(400).json({ error: "Please send a valid mode." });
+      return;
+    }
+    if (lang !== "en" && lang !== "ms") {
+      res.status(400).json({ error: "Language must be en or ms." });
+      return;
+    }
+    if (
+      !profile ||
+      typeof profile !== "object" ||
+      Array.isArray(profile) ||
+      !Array.isArray(profile.skin) ||
+      !Array.isArray(profile.food) ||
+      (profile.skin as unknown[]).some((c) => typeof c !== "string" || !SKIN_CHIPS.has(c as string)) ||
+      (profile.food as unknown[]).some((c) => typeof c !== "string" || !FOOD_CHIPS.has(c as string))
+    ) {
+      res.status(400).json({ error: "Please send a valid profile." });
+      return;
+    }
+    if (
+      !Array.isArray(ingredients) ||
+      ingredients.length === 0 ||
+      ingredients.length > 200 ||
+      ingredients.some((i: unknown) => typeof i !== "string" || !i.trim() || i.length > 200)
+    ) {
+      res.status(400).json({ error: "Please send the confirmed ingredient list (1 to 200 items)." });
+      return;
+    }
+    if (rawText !== undefined && (typeof rawText !== "string" || rawText.length > 20_000)) {
+      res.status(400).json({ error: "Invalid raw text." });
+      return;
+    }
+    const labelStatementsTyped = labelStatements as
+      | { contains?: unknown; may_contain?: unknown }
+      | undefined;
+    if (
+      labelStatements !== undefined &&
+      (typeof labelStatements !== "object" ||
+        labelStatements === null ||
+        Array.isArray(labelStatements) ||
+        (labelStatementsTyped?.contains !== undefined &&
+          labelStatementsTyped.contains !== null &&
+          typeof labelStatementsTyped.contains !== "string") ||
+        (labelStatementsTyped?.may_contain !== undefined &&
+          labelStatementsTyped.may_contain !== null &&
+          typeof labelStatementsTyped.may_contain !== "string"))
+    ) {
+      res.status(400).json({ error: "Invalid label statements." });
+      return;
+    }
+    if (
+      legibility !== undefined &&
+      !["clear", "partial", "poor"].includes(String(legibility))
+    ) {
+      res.status(400).json({ error: "Invalid legibility." });
+      return;
+    }
+    if (warnings !== undefined && !Array.isArray(warnings)) {
+      res.status(400).json({ error: "Invalid warnings." });
+      return;
+    }
+
+    const request: AnalyzeRequest = {
+      mode,
+      lang,
+      profile: {
+        skin: (profile.skin as string[]).slice(0, 6),
+        food: (profile.food as string[]).slice(0, 11),
+      },
+      ingredients: (ingredients as string[]).map((i) => i.slice(0, 200)),
+      edited: Boolean(edited),
+      legibility: (legibility as AnalyzeRequest["legibility"]) ?? "clear",
+      warnings: Array.isArray(warnings) ? (warnings as string[]).slice(0, 10) : [],
+      rawText: typeof rawText === "string" ? rawText.slice(0, 20_000) : undefined,
+      labelStatements: {
+        contains: typeof labelStatementsTyped?.contains === "string"
+          ? labelStatementsTyped.contains.slice(0, 500)
+          : null,
+        may_contain: typeof labelStatementsTyped?.may_contain === "string"
+          ? labelStatementsTyped.may_contain.slice(0, 500)
+          : null,
+      },
+    };
+
+    // Analyze works without a key: no AI cards, deterministic writer
+    runAnalysis(request, {
+      aiConfig: {
+        apiKey: config.apiKey,
+        baseUrl: config.baseUrl,
+        flashModel: config.flashModel,
+        visionModel: config.visionModel,
+      },
+    })
+      .then((result) => res.json(result))
+      .catch(() => {
+        res.status(500).json({ error: "Something went wrong. Please try again." });
+      });
   });
 
   async function handleExtract(

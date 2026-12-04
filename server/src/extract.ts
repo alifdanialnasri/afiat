@@ -182,6 +182,9 @@ export async function runExtraction(
   const statements = { contains: null, may_contain: null } as ExtractResponse["label_statements"];
   let unreadable: string | undefined;
   let aItems: RawIngredient[] = [];
+  // Reader B's cleaned verbatim transcription (passed through as
+  // raw_text, never logged)
+  const rawText = b.ok ? b.text.trim().slice(0, 20_000) : undefined;
 
   if (readerA) {
     legibility = readerA.legibility;
@@ -204,6 +207,7 @@ export async function runExtraction(
         label_statements: statements,
         warnings: dedupe(warnings),
         unreadable,
+        raw_text: rawText && rawText.length > 0 ? rawText : undefined,
         message:
           "We could not read the ingredient list clearly enough. Try again with better light, closer, or paste the list instead.",
       };
@@ -232,6 +236,7 @@ export async function runExtraction(
       label_statements: statements,
       warnings: dedupe([...warnings, "partial_legibility"]),
       unreadable,
+      raw_text: rawText && rawText.length > 0 ? rawText : undefined,
     };
   }
 
@@ -249,6 +254,7 @@ export async function runExtraction(
     label_statements: statements,
     warnings: dedupe(warnings),
     unreadable,
+    raw_text: rawText && rawText.length > 0 ? rawText : undefined,
   };
 }
 
