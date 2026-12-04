@@ -49,6 +49,10 @@ irritate = merengsakan, sensitive skin = kulit sensitif, eczema-prone = cenderun
 moisturiser = pelembap, sunscreen = pelindung matahari, ingredient = bahan, label = label,
 formaldehyde = formaldehid, patch test = ujian tampalan, doctor = doktor,
 pharmacist = ahli farmasi, avoid = elakkan, caution = berhati-hati.
+Allergen names in Malay: wheat = gandum, gluten = gluten, milk = susu, egg = telur,
+soy = soya, peanut = kacang tanah, tree nuts = kacang pokok, fish = ikan,
+shellfish = kerang-kerangan, sesame = bijan, sulfites = sulfit. Never leave an
+allergen name in English when writing Malay.
 Prefer simple spoken Malaysian Malay.
 Return JSON only: {"headline":"...","reasons":["up to 3 short reasons"],
 "why_for_you":{"ingredient name":"one plain sentence"},

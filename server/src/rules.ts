@@ -11,6 +11,7 @@
 import type { KbEntry } from "./kb.js";
 import type { AllergenKey, AllergenResult } from "./allergens.js";
 import { CHIP_TO_ALLERGENS, mayContainMatches } from "./allergens.js";
+import { allergenName } from "./allergenNames.js";
 
 export type Verdict = "ok" | "caution" | "avoid";
 export type IngredientStatus = "ok" | "caution" | "avoid" | "unknown";
@@ -158,12 +159,9 @@ export function runRules(input: RulesInput): RulesResult {
       const chipKeys: AllergenKey[] = CHIP_TO_ALLERGENS[chip] ?? [];
       if (ingAllergens.some((k) => chipKeys.includes(k))) {
         status = "avoid";
-        reason = `Contains ${ingAllergens
-          .filter((k) => chipKeys.includes(k))
-          .join(", ")} which your profile says to avoid`;
-        reasonMs = `Mengandungi ${ingAllergens
-          .filter((k) => chipKeys.includes(k))
-          .join(", ")} yang profil anda kata perlu dielak`;
+        const matched = ingAllergens.filter((k) => chipKeys.includes(k));
+        reason = `Contains ${matched.map((k) => allergenName(k, "en")).join(", ")} which your profile says to avoid`;
+        reasonMs = `Mengandungi ${matched.map((k) => allergenName(k, "ms")).join(", ")} yang profil anda kata perlu dielak`;
         break;
       }
     }
@@ -344,8 +342,8 @@ export function runRules(input: RulesInput): RulesResult {
     if (cautionedAllergens.length) {
       notes.push({
         code: "may_contain",
-        text_en: `The label says "may contain" ${cautionedAllergens.join(", ")} which matches your profile`,
-        text_ms: `Label menyatakan "mungkin mengandungi" ${cautionedAllergens.join(", ")} yang sepadan dengan profil anda`,
+        text_en: `The label says "may contain" ${cautionedAllergens.map((k) => allergenName(k, "en")).join(", ")} which matches your profile`,
+        text_ms: `Label menyatakan "mungkin mengandungi" ${cautionedAllergens.map((k) => allergenName(k, "ms")).join(", ")} yang sepadan dengan profil anda`,
       });
     }
   }
@@ -361,8 +359,8 @@ export function runRules(input: RulesInput): RulesResult {
       }
       notes.push({
         code: "raw_text_possible",
-        text_en: `${possible.key} was ${possible.hint}`,
-        text_ms: `${possible.key} dilihat dalam teks label tetapi tidak dalam senarai anda, semak label`,
+        text_en: `${allergenName(possible.key, "en")} was ${possible.hint}`,
+        text_ms: `${allergenName(possible.key, "ms")} dilihat dalam teks label tetapi tidak dalam senarai anda, semak label`,
       });
     }
   }

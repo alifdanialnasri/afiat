@@ -15,6 +15,7 @@ import {
 } from "../components/Icons";
 import { useScan } from "../scanContext";
 import { raiseScanMissingNotice } from "../scanMissing";
+import { allergenName } from "../allergenNames";
 import { useBreakpoint } from "../hooks/useBreakpoint";
 import { groupIngredients, type AnalyzedIngredient } from "../types";
 import { getProfile } from "../storage";
@@ -422,6 +423,7 @@ function WhyTab({
   t: (k: string) => string;
   lang: string;
 }) {
+  const allergenLang = lang === "ms" ? "ms" : "en";
   return (
     <div className="stack" style={{ gap: "16px" }}>
       <section>
@@ -446,7 +448,7 @@ function WhyTab({
           <div className="chip-row" style={{ marginTop: "8px" }}>
             {response.allergens.detected.map((key) => (
               <span key={key} className="chip" style={{ cursor: "default" }}>
-                {t(`chip.${key}`) !== `chip.${key}` ? t(`chip.${key}`) : key}
+                {allergenName(key, allergenLang)}
               </span>
             ))}
           </div>
@@ -459,8 +461,7 @@ function WhyTab({
           <div className="stack" style={{ gap: "6px", marginTop: "8px" }}>
             {response.allergens.possible.map((p) => (
               <p key={p.key} className="muted" style={{ margin: 0 }}>
-                {t(`chip.${p.key}`) !== `chip.${p.key}` ? t(`chip.${p.key}`) : p.key}:{" "}
-                {t("result.allergens.seenInText")}
+                {allergenName(p.key, allergenLang)}: {t("result.allergens.seenInText")}
               </p>
             ))}
           </div>

@@ -103,6 +103,54 @@ describe("POST /api/analyze", () => {
     expect(unknown.printedName).toBe("Totally Made Up Polymer Qqq");
   });
 
+  it("BM output translates allergen names: gandum, never wheat (sample-6 style)", async () => {
+    const res = await request(createApp(ENV))
+      .post("/api/analyze")
+      .send({
+        mode: "food",
+        lang: "ms",
+        profile: { skin: [], food: ["wheat"] },
+        ingredients: [
+          "Enriched unbleached flour", "Wheat flour", "Malted barley flour",
+          "Sugar", "Corn syrup", "Dextrose", "Soybean oil", "Salt", "Egg",
+        ],
+      });
+    expect(res.status).toBe(200);
+    expect(res.body.verdict).toBe("avoid");
+
+    // user-visible translated text (printed ingredient names stay as
+    // on the label, so they are excluded from the no-English check)
+    const whyForYou = (res.body.ingredients as { why_for_you: string }[])
+      .map((i) => i.why_for_you)
+      .join(" ");
+    const translatedFields = [
+      res.body.headline,
+      ...(res.body.reasons as string[]),
+      whyForYou,
+      ...(res.body.notes as string[]),
+    ].join(" ");
+
+    // the BM word appears in the verdict text
+    expect(translatedFields).toMatch(/gandum/i);
+    // the English allergen key never leaks into the Malay output
+    expect(translatedFields).not.toMatch(/\bwheat\b/);
+
+    // allergens.possible hint is translated too
+    const resPossible = await request(createApp(ENV))
+      .post("/api/analyze")
+      .send({
+        mode: "food",
+        lang: "ms",
+        profile: { skin: [], food: ["wheat"] },
+        ingredients: ["Sugar", "Corn Starch"],
+        rawText: "SUGAR, WHEAT STARCH, CORN STARCH",
+      });
+    const possible = resPossible.body.allergens.possible as { key: string; hint: string }[];
+    const wheatPossible = possible.find((p) => p.key === "wheat");
+    expect(wheatPossible?.hint).toMatch(/gandum/i);
+    expect(wheatPossible?.hint).not.toMatch(/\bwheat\b/i);
+  });
+
   it("A2: headline never mentions unselected allergens (deterministic fallback path)", async () => {
     // sample 7-like: low_sugar chip only, wheat/gluten/soy on label
     const res = await request(createApp(ENV))

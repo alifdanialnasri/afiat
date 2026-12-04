@@ -9,6 +9,7 @@
 
 import { buildIndex, domainForMode, loadDomain, lookup, type Domain } from "./kb.js";
 import { detectAllergens, CHIP_TO_ALLERGENS } from "./allergens.js";
+import { allergenName } from "./allergenNames.js";
 import { runRules, type ProfileChips, type RulesInput } from "./rules.js";
 import { getUnknownCards, cardToEntry } from "./cards.js";
 import { writeAnalysis, type Lang } from "./writer.js";
@@ -135,10 +136,15 @@ export async function runAnalysis(
 
   // 5. run the card fetch and the writer in PARALLEL (A4). The writer
   // gets the structured facts + verdict now; card entries only enrich
-  // what_it_does text afterwards.
+  // what_it_does text afterwards. Allergen names in the facts use the
+  // user's language so the BM writer output is Malay.
   const allergenLines = [
-    ...kbAllergens.detected.map((d) => `${d.key}: ${d.ingredients.join(", ")}`),
-    ...kbAllergens.possible.map((p) => `${p.key} ${p.hint}`),
+    ...kbAllergens.detected.map(
+      (d) => `${allergenName(d.key, request.lang)}: ${d.ingredients.join(", ")}`
+    ),
+    ...kbAllergens.possible.map(
+      (p) => `${allergenName(p.key, request.lang)} ${p.hint}`
+    ),
     ...(request.labelStatements?.contains
       ? [`printed contains: ${request.labelStatements.contains}`]
       : []),
@@ -220,7 +226,10 @@ export async function runAnalysis(
     ingredients,
     allergens: {
       detected: kbAllergens.detected.map((d) => d.key),
-      possible: kbAllergens.possible.map((p) => ({ key: p.key, hint: p.hint })),
+      possible: kbAllergens.possible.map((p) => ({
+        key: p.key,
+        hint: allergenName(p.key, request.lang),
+      })),
       label_statement:
         request.labelStatements?.contains ?? request.labelStatements?.may_contain ?? null,
     },
