@@ -815,17 +815,290 @@ h2 {
   transition: width 0.6s ease;
 }
 
-.review-item {
+/* ---------- Review: compact ingredient list ---------- */
+
+.ingredient-card {
+  padding: 12px 14px;
+}
+
+/* paste mode / no photo: centred single column */
+.app-shell--centred {
+  width: min(100%, 720px);
+}
+
+.ingredient-card--centred {
+  max-width: 720px;
+  margin-inline: auto;
+}
+
+.ingredient-card-head {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 10px 12px;
+  flex-wrap: wrap;
+  padding-bottom: 10px;
   border-bottom: 1px solid #eeeaf4;
-  min-height: 56px;
 }
 
-.review-item:last-child {
+.count-chip {
+  display: inline-flex;
+  align-items: center;
+  background: #f0ecf8;
+  color: #4a3f7a;
+  font-size: 0.78rem;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 4px 12px;
+  white-space: nowrap;
+}
+
+.ingredient-card-helper {
+  font-size: 0.82rem;
+}
+
+.ingredient-filter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0 4px;
+  border: 1.5px solid #cfcadf;
+  border-radius: 12px;
+  padding: 8px 12px;
+  color: var(--ink-soft);
+  background: #fbfaff;
+}
+
+.ingredient-filter input {
+  border: none;
+  background: none;
+  outline: none;
+  flex: 1;
+  min-height: 32px;
+  font: inherit;
+  color: var(--ink-strong);
+}
+
+.ingredient-rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ingredient-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 44px;
+  border-bottom: 1px solid #f0edf7;
+  position: relative;
+}
+
+.ingredient-row:last-child {
   border-bottom: none;
+}
+
+.ingredient-row-main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: none;
+  padding: 10px 6px 10px 2px;
+  min-height: 44px;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+.ingredient-row-main:hover,
+.ingredient-row-main:focus-visible {
+  background: #f7f5fb;
+}
+
+.ingredient-index {
+  flex: 0 0 26px;
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+  color: #9b98a8;
+  text-align: right;
+}
+
+.ingredient-name {
+  flex: 1;
+  min-width: 0;
+  color: var(--ink-strong);
+  overflow-wrap: break-word;
+  /* allow two lines for long names */
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.ingredient-row-actions {
+  flex-shrink: 0;
+  color: #b6b3c4;
+  opacity: 0;
+  transition: opacity var(--dur-fast) var(--ease-soft);
+}
+
+.ingredient-row-main:hover .ingredient-row-actions,
+.ingredient-row-main:focus-visible .ingredient-row-actions {
+  opacity: 1;
+}
+
+/* keyboard/touch fallback: always visible on coarse pointers */
+@media (hover: none) {
+  .ingredient-row-actions {
+    opacity: 0.6;
+  }
+}
+
+/* amber dot "Check" badge (replaces the big pill) */
+.check-dot {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.check-dot-inner {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #e0a53c;
+}
+
+.check-dot-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #7a4f14;
+}
+
+.ingredient-edit-input {
+  flex: 1;
+  min-width: 0;
+  border: 1.5px solid #5b4f92;
+  border-radius: 8px;
+  padding: 8px 10px;
+  min-height: 40px;
+  font: inherit;
+  color: var(--ink-strong);
+  background: #ffffff;
+}
+
+.ingredient-edit-input:focus {
+  outline: none;
+  box-shadow: var(--focus-ring);
+}
+
+.ingredient-row--add input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: none;
+  outline: none;
+  padding: 10px 6px;
+  min-height: 44px;
+  font: inherit;
+  color: var(--ink-strong);
+}
+
+.ingredient-row--add .ingredient-index {
+  color: #5b4f92;
+  font-weight: 700;
+}
+
+/* ---------- Review: confirm card ---------- */
+
+.confirm-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  width: 100%;
+  text-align: left;
+  background: #ffffff;
+  border: 1.5px solid #d8d4e2;
+  border-radius: 16px;
+  padding: 16px;
+  min-height: 72px;
+  cursor: pointer;
+  font: inherit;
+  transition: border-color var(--dur-fast) var(--ease-soft),
+    background var(--dur-fast) var(--ease-soft);
+}
+
+.confirm-card:hover {
+  background: #fbfaff;
+}
+
+.confirm-card--checked {
+  border-color: #5d8a70;
+  background: #f4faf5;
+}
+
+.big-checkbox {
+  flex: 0 0 24px;
+  width: 24px;
+  height: 24px;
+  margin-top: 2px;
+  border: 2px solid #b6b3c4;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+  transition: background var(--dur-fast) var(--ease-soft),
+    border-color var(--dur-fast) var(--ease-soft);
+}
+
+.confirm-card--checked .big-checkbox {
+  background: #5d8a70;
+  border-color: #5d8a70;
+}
+
+.confirm-card-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.confirm-card-label {
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--ink-strong);
+  overflow-wrap: break-word;
+}
+
+.confirm-card-helper {
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+
+/* ---------- Review: analysis modal ---------- */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(36, 37, 45, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 60;
+  padding: 20px;
+}
+
+.modal-card {
+  background: #ffffff;
+  border-radius: 24px;
+  box-shadow: 0 16px 48px rgba(36, 37, 45, 0.28);
+  padding: 24px;
+  width: min(100%, 380px);
+  outline: none;
 }
 
 /* Shared single-line text input (feedback nickname, review rows) */
@@ -845,17 +1118,6 @@ input.ingredient-edit,
   outline: none;
   border-color: #5b4f92;
   box-shadow: var(--focus-ring);
-}
-
-.review-item input.ingredient-edit {
-  flex: 1;
-  border-radius: 10px;
-  padding: 8px 10px;
-}
-
-.review-item input.ingredient-edit:focus {
-  outline: none;
-  border-color: #5b4f92;
 }
 
 .badge-check {
@@ -1408,15 +1670,47 @@ input.ingredient-edit,
   gap: 16px;
 }
 
-.verdict-body > svg {
-  flex-shrink: 0;
+/* mascot + status icon stacked in a fixed slot: the icon never
+   overlaps the text */
+.verdict-mascot-slot {
+  position: relative;
+  flex: 0 0 84px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
 }
 
 .verdict-icon {
-  position: absolute;
-  top: 18px;
-  right: 18px;
+  position: static;
   color: #5b4f92;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+}
+
+.verdict-word {
+  margin: 0;
+  font-family: "Fraunces Variable", Georgia, serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--ink-strong);
+}
+
+.verdict-headline {
+  margin: 4px 0 0;
+  font-size: 1.02rem;
+  font-weight: 600;
+  color: #3f3d4a;
+  overflow-wrap: break-word;
+}
+
+.verdict-reasons {
+  margin: 10px 0 0;
+  padding-left: 18px;
 }
 
 /* ---------- Empty state illustration ---------- */
@@ -1834,6 +2128,40 @@ input.ingredient-edit,
   border-radius: 12px;
   padding: 10px 14px;
   font-size: 0.88rem;
+}
+
+/* ---------- Result: status dots + collapsible groups ---------- */
+
+.status-dot {
+  flex: 0 0 10px;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #cfcadf;
+}
+
+.status-dot--avoid { background: #c76a6a; }
+.status-dot--caution { background: #e0a53c; }
+.status-dot--unknown { background: #7d9bc4; }
+.status-dot--ok { background: #5d8a70; }
+
+.group-heading {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.group-heading--static {
+  margin: 0;
+}
+
+.result-row-head {
+  gap: 10px;
 }
 
 /* ---------- Scroll reveal ---------- */

@@ -182,6 +182,24 @@ export function ChevronDownIcon({ size = 22 }: IconProps) {
   );
 }
 
+export function PencilIcon({ size = 16 }: IconProps) {
+  return (
+    <svg {...base(size)}>
+      <path d="M4 20 L5 16 L16 5 L19 8 L8 19 Z" />
+      <path d="M14 7 L17 10" />
+    </svg>
+  );
+}
+
+export function SearchIcon({ size = 16 }: IconProps) {
+  return (
+    <svg {...base(size)}>
+      <circle cx="10.5" cy="10.5" r="6" />
+      <path d="M15 15 L20 20" />
+    </svg>
+  );
+}
+
 export function FeedbackIcon({ size = 22 }: IconProps) {
   return (
     <svg {...base(size)}>
