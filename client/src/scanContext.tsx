@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
-import type { ExtractResponse, IngredientItem } from "./types";
+import type { AnalyzeResponse, ExtractResponse, IngredientItem } from "./types";
 
 /**
  * In-memory scan state passed between Scan -> Review -> Result.
@@ -7,6 +7,9 @@ import type { ExtractResponse, IngredientItem } from "./types";
  * health-adjacent data that must never land in localStorage/IndexedDB.
  * `photoUrl` is an object URL of the ORIGINAL photo (never the upload
  * copy) revoked when the scan is reset or the provider unmounts.
+ *
+ * The analysis response lives here too; only the trimmed HistoryEntry
+ * (see history.ts) is ever persisted.
  */
 
 export type ScanState = {
@@ -22,6 +25,8 @@ export type ScanState = {
   photoUrl: string | null;
   /** original photo dimensions for the size chip */
   photoSize: { width: number; height: number } | null;
+  /** /api/analyze response once available */
+  analysis: AnalyzeResponse | null;
 };
 
 const EMPTY: ScanState = {
@@ -31,6 +36,7 @@ const EMPTY: ScanState = {
   confirmed: false,
   photoUrl: null,
   photoSize: null,
+  analysis: null,
 };
 
 const ScanContext = createContext<{

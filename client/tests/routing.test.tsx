@@ -3,6 +3,7 @@ import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { App } from "../src/App";
 import { LangProvider } from "../src/i18n/LangContext";
+import { ScanProvider } from "../src/scanContext";
 import { setOnboarded, deleteAllData } from "../src/storage";
 
 /**
@@ -16,9 +17,11 @@ const ROUTES = ["/", "/home", "/scan", "/review", "/history", "/learn", "/profil
 function renderAt(path: string) {
   return render(
     <MemoryRouter initialEntries={[path]}>
-      <LangProvider>
-        <App />
-      </LangProvider>
+      <ScanProvider>
+        <LangProvider>
+          <App />
+        </LangProvider>
+      </ScanProvider>
     </MemoryRouter>
   );
 }

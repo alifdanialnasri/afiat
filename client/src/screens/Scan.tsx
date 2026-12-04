@@ -79,6 +79,7 @@ export function Scan() {
       confirmed: false,
       photoUrl: activePhotoRef.current,
       photoSize: activeSizeRef.current,
+      analysis: null,
     });
     // ownership of the URL transfers to the scan context
     previewUrlRef.current = null;

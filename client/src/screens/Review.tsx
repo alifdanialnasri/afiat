@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useLang } from "../i18n/LangContext";
 import { AppShell } from "../components/AppShell";
@@ -11,13 +11,22 @@ import {
   CloseIcon,
   ScanIcon,
   ChevronDownIcon,
+  CameraIcon,
 } from "../components/Icons";
 import { useScan } from "../scanContext";
 import { useBreakpoint } from "../hooks/useBreakpoint";
-import type { IngredientItem } from "../types";
+import { callAnalyze, needsRetakeGate } from "../types";
+import { getProfile } from "../storage";
+import { getHistorySettings, addHistory, toHistoryEntry } from "../history";
+import type { AnalyzeResponse, IngredientItem } from "../types";
+
+type AnalysePhase =
+  | { kind: "idle" }
+  | { kind: "analysing"; step: 0 | 1 }
+  | { kind: "error" };
 
 export function Review() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const navigate = useNavigate();
   const bp = useBreakpoint();
   const { state, setState, reset } = useScan();
@@ -29,12 +38,19 @@ export function Review() {
   const [newItem, setNewItem] = useState("");
   const [photoOpen, setPhotoOpen] = useState(false);
   const [lastAdded, setLastAdded] = useState(-1);
+  const [phase, setPhase] = useState<AnalysePhase>({ kind: "idle" });
+  const [gateDismissed, setGateDismissed] = useState(false);
+  const abortRef = useRef<AbortController | null>(null);
 
-  // No extract result (e.g. direct navigation): back to scan.
-  if (!state.extract) {
-    navigate("/scan", { replace: true });
-    return null;
-  }
+  const extract = state.extract;
+
+  // No extract result (e.g. direct navigation): back to scan. Kept
+  // AFTER all hooks so the hook order stays stable.
+  useEffect(() => {
+    if (!extract) navigate("/scan", { replace: true });
+  }, [extract, navigate]);
+
+  if (!extract) return null;
 
   const update = (next: IngredientItem[], addedIndex = -1) => {
     setItems(next);
@@ -67,13 +83,76 @@ export function Review() {
     setNewItem("");
   };
 
-  const warnings = state.extract.warnings;
-  const statements = state.extract.label_statements;
+  const warnings = extract.warnings;
+  const statements = extract.label_statements;
 
-  const analyse = () => {
-    setState({ ...state, confirmedIngredients: items, confirmed: true });
+  const applyAnalysis = (response: AnalyzeResponse) => {
+    setState({
+      ...state,
+      confirmedIngredients: items,
+      confirmed: true,
+      analysis: response,
+    });
+    // auto-history (Profile setting, default on)
+    if (getHistorySettings().autoSave) {
+      addHistory(
+        toHistoryEntry(response, {
+          mode: extract.mode,
+          chips: getProfile(),
+          lang,
+        })
+      );
+    }
     navigate("/result");
   };
+
+  const analyse = async () => {
+    const controller = new AbortController();
+    abortRef.current = controller;
+    setPhase({ kind: "analysing", step: 0 });
+    const advance = setTimeout(
+      () => setPhase((p) => (p.kind === "analysing" ? { ...p, step: 1 } : p)),
+      3000
+    );
+    try {
+      const response = await callAnalyze(
+        {
+          mode: extract.mode,
+          lang,
+          profile: getProfile(),
+          ingredients: items.map((i) => i.name),
+          edited: state.edited,
+          legibility: extract.legibility,
+          warnings,
+          rawText: extract.raw_text,
+          labelStatements: statements,
+        },
+        controller.signal
+      );
+      clearTimeout(advance);
+      setPhase((p) => (p.kind === "analysing" ? { ...p, step: 1 } : p));
+      await new Promise((r) => setTimeout(r, 300));
+      applyAnalysis(response);
+    } catch (err) {
+      clearTimeout(advance);
+      if ((err as Error).name === "AbortError") {
+        setPhase({ kind: "idle" });
+        return;
+      }
+      setPhase({ kind: "error" });
+    } finally {
+      abortRef.current = null;
+    }
+  };
+
+  const retake = () => {
+    abortRef.current?.abort();
+    reset();
+    navigate("/scan");
+  };
+
+  const showGate =
+    needsRetakeGate(extract.legibility, warnings) && !gateDismissed;
 
   const photoPanel = state.photoUrl ? (
     <div className="card">
@@ -109,20 +188,20 @@ export function Review() {
 
   const listPanel = (
     <>
-      {state.extract.message && (
+      {extract.message && (
         <div className="warning-banner" role="status">
           <AlertIcon size={22} />
           <span>{t("review.readAgain")}</span>
         </div>
       )}
 
-      {warnings.includes("low_resolution") && state.extract.legibility === "clear" && (
+      {warnings.includes("low_resolution") && extract.legibility === "clear" && (
         <div className="info-note" role="status">
           <InfoIcon size={20} />
           <span>{t("review.note.lowResolution")}</span>
         </div>
       )}
-      {warnings.includes("low_resolution") && state.extract.legibility !== "clear" && (
+      {warnings.includes("low_resolution") && extract.legibility !== "clear" && (
         <div className="warning-banner" role="status">
           <AlertIcon size={22} />
           <span>{t("review.warning.lowResolution")}</span>
@@ -241,28 +320,117 @@ export function Review() {
         </span>
       </label>
 
-      <button
-        type="button"
-        className="btn btn--primary btn--block"
-        disabled={!checked || items.length === 0}
-        onClick={analyse}
-      >
-        {t("review.analyse")}
-      </button>
+      {phase.kind === "idle" && (
+        <>
+          <button
+            type="button"
+            className="btn btn--primary btn--block"
+            disabled={!checked || items.length === 0}
+            onClick={() => void analyse()}
+          >
+            {t("review.analyse")}
+          </button>
 
-      <button
-        type="button"
-        className="btn btn--secondary btn--block"
-        onClick={() => {
-          reset();
-          navigate("/scan");
-        }}
-      >
-        <ScanIcon size={18} />
-        {t("review.scanAgain")}
-      </button>
+          <button type="button" className="btn btn--secondary btn--block" onClick={retake}>
+            <ScanIcon size={18} />
+            {t("review.scanAgain")}
+          </button>
+        </>
+      )}
+
+      {phase.kind === "analysing" && (
+        <div className="card" role="status" aria-live="polite">
+          <div className="stack" style={{ gap: "12px" }}>
+            <div className="step-row step-row--active">
+              <span className="step-dot step-dot--active" />
+              <span>
+                {phase.step === 0
+                  ? t("review.progress.checking", { count: items.length })
+                  : t("review.progress.checkingDone")}
+              </span>
+            </div>
+            <div className={`step-row ${phase.step >= 1 ? "step-row--active" : ""}`}>
+              <span className={`step-dot${phase.step >= 1 ? " step-dot--active" : ""}`} />
+              <span>{t("review.progress.writing")}</span>
+            </div>
+            <div className="progress-track" role="progressbar" aria-valuenow={phase.step === 0 ? 50 : 90} aria-valuemin={0} aria-valuemax={100}>
+              <div className="progress-bar" style={{ width: `${phase.step === 0 ? 50 : 90}%` }} />
+            </div>
+            <button
+              type="button"
+              className="btn btn--secondary btn--block"
+              onClick={() => {
+                abortRef.current?.abort();
+                setPhase({ kind: "idle" });
+              }}
+            >
+              <CloseIcon size={18} />
+              {t("scan.cancel")}
+            </button>
+          </div>
+        </div>
+      )}
+
+      {phase.kind === "error" && (
+        <div className="card" style={{ border: "1.5px solid #c76a6a" }} role="alert">
+          <div style={{ display: "flex", gap: "12px", alignItems: "flex-start" }}>
+            <span style={{ color: "#9b3737", flexShrink: 0 }}>
+              <AlertIcon size={26} />
+            </span>
+            <div className="stack" style={{ gap: "10px", flex: 1 }}>
+              <p style={{ margin: 0, fontWeight: 600 }}>{t("review.analyseError")}</p>
+              <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
+                <button
+                  type="button"
+                  className="btn btn--primary btn--small"
+                  onClick={() => void analyse()}
+                >
+                  {t("review.retry")}
+                </button>
+                <button
+                  type="button"
+                  className="btn btn--secondary btn--small"
+                  onClick={retake}
+                >
+                  {t("review.scanAgain")}
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </>
   );
+
+  // B2 retake gate: bad reads get a prominent card before the editor
+  const gateCard = showGate ? (
+    <div className="card retake-gate rise-in" role="alert">
+      <div className="stack" style={{ gap: "12px" }}>
+        <div style={{ display: "flex", gap: "12px", alignItems: "flex-start" }}>
+          <span style={{ color: "#8a6216", flexShrink: 0 }}>
+            <AlertIcon size={28} />
+          </span>
+          <p style={{ margin: 0, fontWeight: 600 }}>{t("review.gate.title")}</p>
+        </div>
+        <p className="muted" style={{ margin: 0 }}>
+          {t("review.gate.body")}
+        </p>
+        <div style={{ display: "flex", gap: "10px", flexWrap: "wrap" }}>
+          <button type="button" className="btn btn--primary btn--small" onClick={retake}>
+            <CameraIcon size={18} />
+            {t("review.gate.retake")}
+          </button>
+          <button
+            type="button"
+            className="btn btn--secondary btn--small"
+            onClick={() => setGateDismissed(true)}
+          >
+            {t("review.gate.checkMyself")}
+          </button>
+        </div>
+      </div>
+    </div>
+  ) : null;
 
   return (
     <AppShell>
@@ -272,18 +440,24 @@ export function Review() {
           {t("review.intro")} · {t("review.itemsCount", { count: items.length })}
         </p>
 
-        {bp === "desktop" ? (
-          <div className="review-2col">
-            <div className="review-photo-panel">{photoPanel}</div>
-            <div className="stack" style={{ gap: "14px" }}>
-              {listPanel}
-            </div>
-          </div>
-        ) : (
-          <div className="stack" style={{ gap: "14px" }}>
-            {photoPanel}
-            {listPanel}
-          </div>
+        {gateCard}
+
+        {!showGate && (
+          <>
+            {bp === "desktop" ? (
+              <div className="review-2col">
+                <div className="review-photo-panel">{photoPanel}</div>
+                <div className="stack" style={{ gap: "14px" }}>
+                  {listPanel}
+                </div>
+              </div>
+            ) : (
+              <div className="stack" style={{ gap: "14px" }}>
+                {photoPanel}
+                {listPanel}
+              </div>
+            )}
+          </>
         )}
 
         <DisclaimerFooter />
