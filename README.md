@@ -194,6 +194,12 @@ specs and prompts in `docs/`, research on trusted ingredient sources, the draft 
 data in `docs/seed/`, the logo files in `docs/brand/`, and reviewing and testing the
 result against sample labels. All of it is shared openly in this repository.
 
+When the ILMUcode allowance ran out near the end of the week, the organisers confirmed
+other AI tools may be used as long as at least 90% of the project comes from ILMUcode.
+The only code written directly by Claude after that point is listed here:
+
+- `7903ff5` Fix phone photos: stop applying EXIF rotation twice (`client/src/image.ts`)
+
 ## Credits
 
 - **ILMU** models and the ILMUcode platform by YTL AI Labs
