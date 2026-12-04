@@ -1430,12 +1430,23 @@ input.ingredient-edit,
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: none;
   }
 }
 
+/* Route entrance: fade + slide-up. animationend removes the class
+   (see RouteTransition in main.tsx) because ANY computed transform -
+   even the identity matrix left behind by fill-mode - makes this
+   wrapper the containing block for position: fixed children (the
+   bottom tab bar). After the class is removed the element has no
+   transform at all. */
 .route-transition {
   animation: route-in 250ms var(--ease-out) both;
+}
+
+.route-transition.route-done {
+  animation: none;
+  opacity: 1;
 }
 
 /* ---------- Home hero / greeting ---------- */

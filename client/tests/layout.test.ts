@@ -79,11 +79,14 @@ describe("shared page container CSS", () => {
     }
   });
 
-  it("route transition ends at translate 0", () => {
+  it("route transition ends at transform none (fixed tab bar containment)", () => {
     const css = readBuiltCss();
     const routeIn = css.match(/@keyframes route-in\{[^@]*\}/)?.[0] ?? "";
     expect(routeIn).toMatch(/translateY\(12px\)/);
-    expect(routeIn).toMatch(/translateY\(0\)/);
+    // 'to' must clear the transform entirely so position: fixed
+    // children (the bottom tab bar) anchor to the viewport
+    expect(routeIn).toMatch(/to\{opacity:1;transform:none\}/);
+    expect(routeIn).not.toMatch(/translateY\(0\)/);
   });
 
   it("medicine card has the same radius as the pastel cards", () => {
