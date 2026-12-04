@@ -38,7 +38,8 @@ Pick sensitivities  ->  Scan label  ->  Review the list  ->  Analyse  ->  Verdic
 ```
 
 1. **Choose your sensitivities** from a short list, for example eczema-prone skin,
-   fragrance sensitivity, a peanut or wheat allergy, or low sugar. No sign-up.
+   fragrance sensitivity, a peanut or wheat allergy, or low sugar, or type your own
+   custom sensitivity. No sign-up.
 2. **Scan** a photo of the ingredient list, upload one, or paste the ingredients.
 3. **Review.** Two ILMU models read the photo in parallel. You see the extracted list,
    correct it, and tick that you checked it against the real label.
@@ -61,7 +62,9 @@ Pick sensitivities  ->  Scan label  ->  Review the list  ->  Analyse  ->  Verdic
   shellfish, sesame and sulfites, plus the label's own "Contains / May contain" text
   quoted word for word
 - Notes that apply to everyone, for example "source not stated, check certification"
+- Custom sensitivities you type yourself, matched by the rules engine
 - History and Safe picks stored only on your device
+- A public Feedback page where anyone can leave a rated, moderated note
 - Installable PWA, responsive layouts for phone and desktop
 
 ### Safety by design
@@ -80,7 +83,9 @@ Pick sensitivities  ->  Scan label  ->  Review the list  ->  Analyse  ->  Verdic
 ## Privacy
 
 - Your sensitivities and history are stored **only on your own device**.
-- There are **no accounts** and **no database of health information**.
+- There are **no accounts** and **no database of health information**. The only
+  server-side data is the optional public Feedback page (see below), which never
+  includes sensitivities, scans or anything health-related.
 - A photo is used for one scan and is **never stored**. The scan result is not kept on
   the server.
 - Your sensitivities are sent with each scan only to produce the analysis. Request bodies
@@ -94,7 +99,8 @@ Pick sensitivities  ->  Scan label  ->  Review the list  ->  Analyse  ->  Verdic
 | Client | React 19, TypeScript, Vite 6, React Router, installable PWA (vite-plugin-pwa) |
 | Server | Node 20+, Express, TypeScript |
 | AI | ILMU API (OpenAI-compatible): `ilmu-vision-v1.3` and `ilmu-glm-5.3-flash` read labels, `ilmu-glm-5.3` writes ingredient cards for unknown ingredients |
-| Data | JSON ingredient knowledge bases in `server/data/` (no database) |
+| Data | JSON ingredient knowledge bases in `server/data/` (no database for scans) |
+| Feedback | Firebase Firestore, accessed only by the server through the Admin SDK |
 | Tests | Vitest (client and server) |
 
 ## Run it locally
@@ -131,6 +137,8 @@ npm test
 | `PORT` | Server port, default `3000` |
 | `ILMU_MODEL_FLASH` | Optional. Default `ilmu-glm-5.3-flash` |
 | `ILMU_MODEL_VISION` | Optional. Default `ilmu-vision-v1.3` |
+| `FIREBASE_SERVICE_ACCOUNT_PATH` | Optional. Path to a Firebase service-account JSON **outside the repo**. Without it, feedback uses an in-memory store. |
+| `ADMIN_TOKEN` | Optional. Enables the hide/delete moderation endpoints. |
 
 ### Try the pipeline from the command line
 
@@ -149,6 +157,10 @@ Both read the key from `.env` and never print it.
 | `POST /api/extract` | Photo in, ingredient list, legibility and warnings out |
 | `POST /api/extract-text` | Same, for pasted text |
 | `POST /api/analyze` | Ingredient list plus sensitivities in, verdict and explanations out |
+| `GET /api/feedback` | Public feedback cards and the average rating |
+| `POST /api/feedback` | Submit feedback (validated, rate limited) |
+| `POST /api/feedback/:id/report` | Report a card; 3 reports hide it |
+| `POST /api/feedback/:id/hide`, `DELETE /api/feedback/:id` | Moderation, need the `X-Admin-Token` header |
 
 ## Project structure
 
@@ -157,6 +169,7 @@ client/   React PWA (screens, components, i18n, device storage)
 server/   Express API (extraction, normaliser, rules, allergens, writer, knowledge base)
   data/   ingredient knowledge bases (skincare and food)
 docs/     specs, UI direction, brand files and the prompts used to build the app
+firestore.rules, firestore.indexes.json   Firestore rules (deny all clients) and index
 ```
 
 ## Known limitations
@@ -168,6 +181,8 @@ docs/     specs, UI direction, brand files and the prompts used to build the app
   both languages, but label reading was tested on English labels only.
 - The ingredient explanations are **general information drafted for this prototype and
   not yet reviewed by a clinician**. Use them as a starting point, not as advice.
+- Feedback cards are public and moderated only automatically and by reports, so a
+  harmful message could briefly appear before it is hidden.
 - Verdicts depend on the sensitivities you choose. It does not check medicines or drug
   interactions (planned, out of scope for now).
 
@@ -214,6 +229,9 @@ Server environment variables (in `.env`, never committed):
   (`X-Admin-Token` header, compared in constant time)
 
 Without these, feedback runs in an in-memory dev store and the page says so.
+
+The Firestore rules (`firestore.rules`) and the index the list query needs
+(`firestore.indexes.json`) are in the repo; deploy them with the Firebase CLI.
 
 ## Team
 
