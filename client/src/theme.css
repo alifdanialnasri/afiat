@@ -799,14 +799,29 @@ h2 {
   border-bottom: none;
 }
 
-.review-item input.ingredient-edit {
-  flex: 1;
+/* Shared single-line text input (feedback nickname, review rows) */
+input.ingredient-edit,
+.ingredient-edit {
   border: 1.5px solid #cfcadf;
-  border-radius: 10px;
-  padding: 8px 10px;
+  border-radius: 14px;
+  padding: 12px 14px;
   min-height: 44px;
+  width: 100%;
   font: inherit;
   color: var(--ink-strong);
+  background: #fbfaff;
+}
+
+.ingredient-edit:focus {
+  outline: none;
+  border-color: #5b4f92;
+  box-shadow: var(--focus-ring);
+}
+
+.review-item input.ingredient-edit {
+  flex: 1;
+  border-radius: 10px;
+  padding: 8px 10px;
 }
 
 .review-item input.ingredient-edit:focus {
