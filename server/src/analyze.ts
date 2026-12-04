@@ -8,10 +8,10 @@
  */
 
 import { buildIndex, domainForMode, loadDomain, lookup, type Domain } from "./kb.js";
-import { detectAllergens } from "./allergens.js";
+import { detectAllergens, CHIP_TO_ALLERGENS } from "./allergens.js";
 import { runRules, type ProfileChips, type RulesInput } from "./rules.js";
 import { getUnknownCards, cardToEntry } from "./cards.js";
-import { writeAnalysis, type Lang, type WriterOutput } from "./writer.js";
+import { writeAnalysis, type Lang } from "./writer.js";
 
 export type AnalyzeRequest = {
   mode: string;
@@ -31,6 +31,10 @@ export type AnalyzeResponse = {
   reasons: string[];
   ingredients: {
     name: string;
+    /** name exactly as printed/confirmed by the user */
+    printedName: string;
+    /** title-cased KB name when matched, else undefined */
+    canonicalName?: string;
     status: "ok" | "caution" | "avoid" | "unknown";
     what_it_does: string;
     why_for_you: string;
@@ -102,30 +106,21 @@ export async function runAnalysis(
   // without a key - the ingredient stays "unknown".
   const unknownNames = resolved.filter((r) => !r.entry).map((r) => r.name);
   let aiEntries = new Map<string, ReturnType<typeof cardToEntry>>();
-  if (unknownNames.length && deps.aiConfig.apiKey) {
-    const fetchCards = deps.fetchCards ?? getUnknownCards;
-    const { cards } = await fetchCards(unknownNames, deps.aiConfig);
-    for (const [name, card] of cards) {
-      aiEntries.set(name, cardToEntry(card, domain));
-    }
-  }
-  const withEntries = resolved.map((r) => ({
-    ...r,
-    entry: r.entry ?? aiEntries.get(r.name),
-  }));
 
-  // 3. allergen detection (confirmed list + rawText)
-  const allergens = detectAllergens({
-    ingredients: withEntries.map((r) => ({ name: r.name, entry: r.entry })),
+  // 3. pre-compute allergen detection on the resolved KB entries so
+  // the writer can run in parallel with the card fetch (A4): the
+  // allergen set from the confirmed list does not depend on AI cards.
+  const kbAllergens = detectAllergens({
+    ingredients: resolved.map((r) => ({ name: r.name, entry: r.entry })),
     rawText: request.rawText,
   });
 
-  // 4. rules engine decides the verdict
+  // 4. rules engine on KB-resolved entries (AI cards add no allergens)
   const rulesInput: RulesInput = {
     mode: request.mode,
     profile: request.profile,
-    ingredients: withEntries,
-    allergens,
+    ingredients: resolved,
+    allergens: kbAllergens,
     labelStatements: {
       contains: request.labelStatements?.contains ?? null,
       may_contain: request.labelStatements?.may_contain ?? null,
@@ -138,10 +133,12 @@ export async function runAnalysis(
   };
   const rules = runRules(rulesInput);
 
-  // 5. writer (AI, validated, deterministic fallback)
+  // 5. run the card fetch and the writer in PARALLEL (A4). The writer
+  // gets the structured facts + verdict now; card entries only enrich
+  // what_it_does text afterwards.
   const allergenLines = [
-    ...allergens.detected.map((d) => `${d.key}: ${d.ingredients.join(", ")}`),
-    ...allergens.possible.map((p) => `${p.key} ${p.hint}`),
+    ...kbAllergens.detected.map((d) => `${d.key}: ${d.ingredients.join(", ")}`),
+    ...kbAllergens.possible.map((p) => `${p.key} ${p.hint}`),
     ...(request.labelStatements?.contains
       ? [`printed contains: ${request.labelStatements.contains}`]
       : []),
@@ -149,17 +146,46 @@ export async function runAnalysis(
       ? [`printed may contain: ${request.labelStatements.may_contain}`]
       : []),
   ];
+
+  // A2: allergens detected but not selected by the user's chips are
+  // information only - the headline/reasons must never mention them
+  const selectedKeys = new Set(
+    [...request.profile.skin, ...request.profile.food].flatMap(
+      (chip) => CHIP_TO_ALLERGENS[chip] ?? []
+    )
+  );
+  const informationalAllergens = kbAllergens.detected
+    .map((d) => d.key)
+    .filter((k) => !selectedKeys.has(k));
+
   const writer = deps.write ?? writeAnalysis;
-  const written: WriterOutput & { usedFallback: boolean } = await writer(
+  const writePromise = writer(
     {
       lang: request.lang,
       mode: request.mode,
       verdict: rules.verdict,
       rules,
       allergenLines,
+      informationalAllergens,
     },
     deps.aiConfig
   );
+
+  const cardsPromise: Promise<void> = (async () => {
+    if (unknownNames.length && deps.aiConfig.apiKey) {
+      const fetchCards = deps.fetchCards ?? getUnknownCards;
+      const { cards } = await fetchCards(unknownNames, deps.aiConfig);
+      for (const [name, card] of cards) {
+        aiEntries.set(name, cardToEntry(card, domain));
+      }
+    }
+  })();
+
+  const [written] = await Promise.all([writePromise, cardsPromise]);
+  const withEntries = resolved.map((r) => ({
+    ...r,
+    entry: r.entry ?? aiEntries.get(r.name),
+  }));
 
   // 6. assemble the response
   const ingredients = rules.ingredients.map((ing) => {
@@ -167,6 +193,8 @@ export async function runAnalysis(
     const isAiCard = source?.id.startsWith("ai_");
     return {
       name: ing.name,
+      printedName: ing.name,
+      canonicalName: ing.canonicalName ?? undefined,
       status: ing.status,
       what_it_does: request.lang === "ms" ? source?.plain_ms ?? "" : source?.plain_en ?? "",
       why_for_you: written.whyForYou[ing.name] ?? "",
@@ -191,8 +219,8 @@ export async function runAnalysis(
     reasons: written.reasons,
     ingredients,
     allergens: {
-      detected: allergens.detected.map((d) => d.key),
-      possible: allergens.possible.map((p) => ({ key: p.key, hint: p.hint })),
+      detected: kbAllergens.detected.map((d) => d.key),
+      possible: kbAllergens.possible.map((p) => ({ key: p.key, hint: p.hint })),
       label_statement:
         request.labelStatements?.contains ?? request.labelStatements?.may_contain ?? null,
     },

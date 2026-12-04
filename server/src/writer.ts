@@ -35,6 +35,10 @@ const WRITER_PROMPT = `You write the plain-language result for a label-checking 
 structured facts and the verdict ALREADY DECIDED by rules. Your text must not contradict the verdict.
 Rules: simple words for non-experts; use "may"/"can", never "will"; never diagnose or promise safety;
 no medicine advice, no doses; say "not enough information" for unknowns.
+IMPORTANT: the headline and reasons must come ONLY from what drove the verdict (the flagged
+ingredients and matched profile chips). Allergens detected that the user did NOT select as a
+sensitivity are information only - NEVER mention them in the headline or reasons. For an "ok"
+verdict keep the headline short and calm.
 If the mode is skincare/body care, "if_you_still_buy" is: patch test on the inner forearm for 48 hours,
 start small, watch for redness/itching/swelling, stop and ask a doctor or pharmacist if it happens.
 If the mode is food, "if_you_still_buy" is: avoid / ask first / check with your doctor.
@@ -49,6 +53,9 @@ export type WriterInput = {
   verdict: string;
   rules: RulesResult;
   allergenLines: string[];
+  /** allergen keys detected but NOT selected by the user's chips -
+   *  the headline/reasons must never mention these */
+  informationalAllergens?: string[];
 };
 
 /** Validate a parsed writer response. */
@@ -94,6 +101,26 @@ export function validateWriterOutput(parsed: unknown): WriterOutput | null {
   }
 
   return { headline, reasons, whyForYou, ifYouStillBuy, tips };
+}
+
+/**
+ * A2 validator: the headline must not mention an allergen the user
+ * did not select (informational allergens). Also applies to
+ * reasons, which must come only from verdict drivers.
+ */
+export function headlineMentionsUnselectedAllergen(
+  output: WriterOutput,
+  unselected: string[]
+): boolean {
+  if (!unselected.length) return false;
+  const text = `${output.headline} ${output.reasons.join(" ")}`.toLowerCase();
+  for (const key of unselected) {
+    // word-boundary match, handles multi-word keys
+    const escaped = key.replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/_/g, " ");
+    const re = new RegExp(`(^|[^a-z])${escaped}([^a-z]|$)`, "i");
+    if (re.test(text)) return true;
+  }
+  return false;
 }
 
 /** Deterministic fallback: seed plain text + rule reasons. */
@@ -225,7 +252,7 @@ export async function writeAnalysis(
 
   try {
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 20_000);
+    const timer = setTimeout(() => controller.abort(), 10_000);
     const response = await Promise.race([
       call(
         {
@@ -236,14 +263,18 @@ export async function writeAnalysis(
         `${WRITER_PROMPT}\n\nFacts: ${JSON.stringify(facts)}`
       ),
       new Promise<never>((_, reject) =>
-        setTimeout(() => reject(new Error("writer timeout")), 20_000)
+        setTimeout(() => reject(new Error("writer timeout")), 10_000)
       ),
     ]);
     clearTimeout(timer);
 
     const parsed = safeParseJson<Record<string, unknown>>(response);
     const valid = validateWriterOutput(parsed);
-    if (valid) return { ...valid, usedFallback: false };
+    // A2: reject a headline/reasons that mention an allergen the user
+    // did not select (informational only)
+    if (valid && !headlineMentionsUnselectedAllergen(valid, input.informationalAllergens ?? [])) {
+      return { ...valid, usedFallback: false };
+    }
   } catch {
     // fall through
   }

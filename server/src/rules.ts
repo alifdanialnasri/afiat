@@ -218,6 +218,31 @@ export function runRules(input: RulesInput): RulesResult {
         reason = "Fragrance with unknown composition may hide triggers";
         reasonMs = "Wangian dengan komposisi tidak diketahui mungkin menyembunyi pencetus";
       }
+
+      // ---- UV filters never drive the verdict (A1). chemical UV
+      // filters with allergen_possible (avobenzone, octocrylene...)
+      // are informational for eczema/sensitive profiles - a note, not
+      // a caution - EXCEPT oxybenzone, which stays a caution. Sun
+      //screen use is never discouraged. ----
+      if (
+        status === "caution" &&
+        has("chemical_uv_filter") &&
+        [...skin].some((s) => ECZEMA_LIKE.has(s))
+      ) {
+        const isOxybenzone =
+          ing.entry?.id === "oxybenzone" ||
+          /^(oxybenzone|benzophenone-?3)/i.test(ing.name);
+        if (!isOxybenzone) {
+          status = "ok";
+          reason = "";
+          reasonMs = "";
+          notes.push({
+            code: "uv_filter_info",
+            text_en: "This UV filter can bother some sensitive skin, but sunscreen is still important",
+            text_ms: "Penapis UV ini boleh mengganggu sesetengah kulit sensitif, tetapi tabir suria tetap penting",
+          });
+        }
+      }
     }
 
     // ---- positive notes (good sign, never a promise) ----

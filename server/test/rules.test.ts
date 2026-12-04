@@ -149,6 +149,24 @@ describe("sample 5 (sunscreen with zinc oxide, ceramide, glycerin)", () => {
     expect(zinc?.status).toBe("ok");
     expect(r.ingredients.every((i) => i.status !== "avoid")).toBe(true);
   });
+
+  it("chemical UV filters are informational for eczema/sensitive, oxybenzone stays caution", () => {
+    const r = analyse(
+      "skincare",
+      ["Avobenzone", "Octocrylene", "Oxybenzone", "Aqua"],
+      { skin: ["eczema_prone"], food: [] }
+    );
+    const avo = r.ingredients.find((i) => i.name === "Avobenzone");
+    expect(avo?.status).toBe("ok");
+    expect(avo?.notes.some((n) => n.code === "uv_filter_info")).toBe(true);
+    const octo = r.ingredients.find((i) => i.name === "Octocrylene");
+    expect(octo?.status).toBe("ok");
+    expect(octo?.notes.some((n) => n.code === "uv_filter_info")).toBe(true);
+    const oxy = r.ingredients.find((i) => i.name === "Oxybenzone");
+    expect(oxy?.status).toBe("caution");
+    expect(oxy?.notes.some((n) => n.code === "mineral_option")).toBe(true);
+    expect(r.verdict).toBe("caution");
+  });
 });
 
 describe("sample 6 (food, wheat + may contain)", () => {

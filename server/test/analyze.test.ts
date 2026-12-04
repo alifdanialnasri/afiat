@@ -82,6 +82,50 @@ describe("POST /api/analyze", () => {
     expect(res.body.allergens.possible.some((p: { key: string }) => p.key === "wheat")).toBe(true);
   });
 
+  it("A3: every ingredient carries printedName and canonicalName when matched", async () => {
+    const res = await request(createApp(ENV))
+      .post("/api/analyze")
+      .send({
+        mode: "food",
+        lang: "en",
+        profile: { skin: [], food: [] },
+        ingredients: ["dried cream", "Totally Made Up Polymer Qqq"],
+      });
+    expect(res.status).toBe(200);
+    const cream = res.body.ingredients.find(
+      (i: { printedName: string }) => i.printedName === "dried cream"
+    );
+    expect(cream.canonicalName).toBe("Dried Cream");
+    const unknown = res.body.ingredients.find(
+      (i: { printedName: string }) => /made up/i.test(i.printedName)
+    );
+    expect(unknown.canonicalName).toBeUndefined();
+    expect(unknown.printedName).toBe("Totally Made Up Polymer Qqq");
+  });
+
+  it("A2: headline never mentions unselected allergens (deterministic fallback path)", async () => {
+    // sample 7-like: low_sugar chip only, wheat/gluten/soy on label
+    const res = await request(createApp(ENV))
+      .post("/api/analyze")
+      .send({
+        mode: "food",
+        lang: "en",
+        profile: { skin: [], food: ["low_sugar"] },
+        ingredients: [
+          "Enriched flour", "Sugar", "Canola oil", "High fructose corn syrup",
+          "Leavening", "Corn starch", "Salt", "Dextrose", "Soy lecithin",
+        ],
+      });
+    expect(res.status).toBe(200);
+    expect(res.body.verdict).toBe("caution");
+    const headlineAndReasons = [res.body.headline, ...res.body.reasons].join(" ").toLowerCase();
+    expect(headlineAndReasons).not.toMatch(/\bwheat\b|\bgluten\b|\bsoy\b/);
+    // the sugar driver IS mentioned
+    expect(headlineAndReasons).toMatch(/sugar/);
+    // detected allergens still appear as information
+    expect(res.body.allergens.detected).toContain("wheat");
+  });
+
   it("unknown ingredient works without a key (no AI cards, status unknown)", async () => {
     const res = await request(createApp(ENV))
       .post("/api/analyze")

@@ -135,6 +135,53 @@ describe("writeAnalysis fallback", () => {
     expect(result.headline).toBe("Fine for most people");
   });
 
+  it("A2: falls back when the headline mentions an unselected allergen", async () => {
+    const rules = rulesFor(S1, { skin: [], food: [] });
+    const result = await writeAnalysis(
+      {
+        lang: "en",
+        mode: "food",
+        verdict: "caution",
+        rules,
+        allergenLines: [],
+        // wheat detected on the label but the user has no wheat chip
+        informationalAllergens: ["wheat"],
+      },
+      AI_CONFIG,
+      (async () =>
+        JSON.stringify({
+          headline: "Contains wheat - be careful",
+          reasons: [],
+          if_you_still_buy: [],
+          tips: [],
+        })) as unknown as Parameters<typeof writeAnalysis>[2]
+    );
+    expect(result.usedFallback).toBe(true);
+  });
+
+  it("A2: a headline without unselected allergens passes", async () => {
+    const rules = rulesFor(S1, { skin: [], food: [] });
+    const result = await writeAnalysis(
+      {
+        lang: "en",
+        mode: "food",
+        verdict: "caution",
+        rules,
+        allergenLines: [],
+        informationalAllergens: ["wheat"],
+      },
+      AI_CONFIG,
+      (async () =>
+        JSON.stringify({
+          headline: "Sugar is listed early",
+          reasons: ["Sugar appears in the first three ingredients"],
+          if_you_still_buy: [],
+          tips: [],
+        })) as unknown as Parameters<typeof writeAnalysis>[2]
+    );
+    expect(result.usedFallback).toBe(false);
+  });
+
   it("BM fallback is natural Malay", async () => {
     const rules = rulesFor(S1, { skin: ["eczema_prone"], food: [] });
     const result = await writeAnalysis(
