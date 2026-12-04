@@ -8,6 +8,7 @@ import { Review } from "./screens/Review";
 import { Result } from "./screens/Result";
 import { History } from "./screens/History";
 import { SafePicks } from "./screens/SafePicks";
+import { Feedback } from "./screens/Feedback";
 import { Learn } from "./screens/Learn";
 import { Profile } from "./screens/Profile";
 import { getHistory } from "./history";
@@ -47,6 +48,7 @@ export function App() {
       <Route path="/history" element={<History />} />
       <Route path="/picks" element={<SafePicks />} />
       <Route path="/learn" element={<Learn />} />
+      <Route path="/feedback" element={<Feedback />} />
       <Route path="/profile" element={<Profile />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>

@@ -9,6 +9,7 @@ import {
   HistoryIcon,
   ScanIcon,
   LearnIcon,
+  FeedbackIcon,
   ProfileIcon,
 } from "./Icons";
 import { TabBar } from "./TabBar";
@@ -45,6 +46,7 @@ function Sidebar() {
     { to: "/home", labelKey: "tabs.home", Icon: HomeIcon },
     { to: "/history", labelKey: "tabs.history", Icon: HistoryIcon },
     { to: "/learn", labelKey: "tabs.learn", Icon: LearnIcon },
+    { to: "/feedback", labelKey: "tabs.feedback", Icon: FeedbackIcon },
     { to: "/profile", labelKey: "tabs.profile", Icon: ProfileIcon },
   ];
 

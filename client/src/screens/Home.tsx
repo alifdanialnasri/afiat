@@ -17,6 +17,7 @@ import {
   HandIcon,
   AppleIcon,
   ScanIcon,
+  FeedbackIcon,
 } from "../components/Icons";
 import { getMode, setMode } from "../storage";
 import { useBreakpoint } from "../hooks/useBreakpoint";
@@ -33,6 +34,7 @@ const pastelCards = [
   { to: "/sensitivities", tint: "tint-pink", Icon: HeartIcon, titleKey: "home.mySensitivities", subKey: "home.mySensitivitiesSub" },
   { to: "/picks", tint: "tint-green", Icon: ShieldCheckIcon, titleKey: "home.safePicks", subKey: "home.safePicksSub" },
   { to: "/learn", tint: "tint-peach", Icon: LearnIcon, titleKey: "home.learn", subKey: "home.learnSub" },
+  { to: "/feedback", tint: "tint-blue", Icon: FeedbackIcon, titleKey: "home.feedback", subKey: "home.feedbackSub" },
 ];
 
 export function Home() {

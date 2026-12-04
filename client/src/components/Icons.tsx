@@ -182,6 +182,15 @@ export function ChevronDownIcon({ size = 22 }: IconProps) {
   );
 }
 
+export function FeedbackIcon({ size = 22 }: IconProps) {
+  return (
+    <svg {...base(size)}>
+      <path d="M4 5 H20 V16 H12 L8 20 V16 H4 Z" />
+      <path d="M8.5 9 H15.5 M8.5 12 H13" />
+    </svg>
+  );
+}
+
 export function CameraIcon({ size = 22 }: IconProps) {
   return (
     <svg {...base(size)}>

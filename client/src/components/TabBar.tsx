@@ -1,7 +1,7 @@
 import { NavLink, useNavigate } from "react-router-dom";
 import { useEffect, useState } from "react";
 import { useLang } from "../i18n/LangContext";
-import { HomeIcon, HistoryIcon, ScanIcon, LearnIcon, ProfileIcon } from "./Icons";
+import { HomeIcon, HistoryIcon, ScanIcon, FeedbackIcon, ProfileIcon } from "./Icons";
 
 export function TabBar() {
   const { t } = useLang();
@@ -35,9 +35,10 @@ export function TabBar() {
       >
         <ScanIcon size={26} />
       </button>
-      <NavLink to="/learn" className="tab">
-        <LearnIcon />
-        <span>{t("tabs.learn")}</span>
+      {/* Learn stays reachable from the Home card; the tab goes to Feedback */}
+      <NavLink to="/feedback" className="tab">
+        <FeedbackIcon />
+        <span>{t("tabs.feedback")}</span>
       </NavLink>
       <NavLink to="/profile" className="tab">
         <ProfileIcon />
