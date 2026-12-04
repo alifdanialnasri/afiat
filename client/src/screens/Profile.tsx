@@ -7,18 +7,26 @@ import { LanguageToggle } from "../components/LanguageToggle";
 import { ChevronRightIcon, TrashIcon, HeartIcon } from "../components/Icons";
 import { deleteAllData } from "../storage";
 import { useBreakpoint } from "../hooks/useBreakpoint";
+import { getHistorySettings, setHistorySettings } from "../history";
 
 export function Profile() {
   const { t } = useLang();
   const navigate = useNavigate();
   const bp = useBreakpoint();
   const [deleted, setDeleted] = useState(false);
+  const [autoSave, setAutoSave] = useState(() => getHistorySettings().autoSave);
 
   const deleteData = () => {
     if (window.confirm(t("profile.deleteConfirm"))) {
       deleteAllData();
       setDeleted(true);
     }
+  };
+
+  const toggleAutoSave = () => {
+    const next = { autoSave: !autoSave };
+    setHistorySettings(next);
+    setAutoSave(next.autoSave);
   };
 
   const cards = (
@@ -35,6 +43,19 @@ export function Profile() {
           <span style={{ fontWeight: 600 }}>{t("profile.language")}</span>
           <LanguageToggle />
         </div>
+      </div>
+
+      <div className="card rise-in">
+        <label className="confirm-row" style={{ cursor: "pointer", alignItems: "center" }}>
+          <input
+            type="checkbox"
+            checked={autoSave}
+            onChange={toggleAutoSave}
+          />
+          <span style={{ fontWeight: 600, fontSize: "0.95rem" }}>
+            {t("profile.autoSave")}
+          </span>
+        </label>
       </div>
 
       <button

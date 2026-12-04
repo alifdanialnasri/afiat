@@ -20,6 +20,7 @@ import {
 } from "../components/Icons";
 import { getMode, setMode } from "../storage";
 import { useBreakpoint } from "../hooks/useBreakpoint";
+import { getHistory } from "../history";
 
 const MODES = [
   { id: "skincare", labelKey: "mode.skincare", Icon: DropletIcon, tile: "tile--mint" },
@@ -30,7 +31,7 @@ const MODES = [
 const pastelCards = [
   { to: "/history", tint: "tint-blue", Icon: ClockIcon, titleKey: "home.recentScans", subKey: "home.recentScansSub" },
   { to: "/sensitivities", tint: "tint-pink", Icon: HeartIcon, titleKey: "home.mySensitivities", subKey: "home.mySensitivitiesSub" },
-  { to: "/history", tint: "tint-green", Icon: ShieldCheckIcon, titleKey: "home.safePicks", subKey: "home.safePicksSub" },
+  { to: "/picks", tint: "tint-green", Icon: ShieldCheckIcon, titleKey: "home.safePicks", subKey: "home.safePicksSub" },
   { to: "/learn", tint: "tint-peach", Icon: LearnIcon, titleKey: "home.learn", subKey: "home.learnSub" },
 ];
 
@@ -138,6 +139,7 @@ export function Home() {
           </div>
         </div>
 
+        <RecentScans />
         {isDesktop ? (
           <div className="layout-2col">
             <div className="stack">
@@ -179,5 +181,45 @@ export function Home() {
         <DisclaimerFooter />
       </div>
     </AppShell>
+  );
+}
+
+/** The last 3 scans (device only), linking to the saved results. */
+function RecentScans() {
+  const { t, lang } = useLang();
+  const navigate = useNavigate();
+  const recent = getHistory().slice(0, 3);
+  if (recent.length === 0) return null;
+
+  const dateLabel = (iso: string) =>
+    new Date(iso).toLocaleDateString(lang === "ms" ? "ms-MY" : "en-GB", {
+      day: "numeric",
+      month: "short",
+    });
+
+  return (
+    <div className="card stack rise-in" style={{ gap: "4px", padding: "8px" }}>
+      <p className="section-label" style={{ margin: "6px 8px 0" }}>
+        {t("home.recentScans")}
+      </p>
+      {recent.map((entry) => (
+        <button
+          key={entry.id}
+          type="button"
+          className="history-row"
+          style={{ padding: "10px 8px", minHeight: 52 }}
+          onClick={() => navigate(`/result/${entry.id}`)}
+        >
+          <span className="history-row-main">
+            <span className="history-row-title" style={{ fontSize: "0.9rem" }}>
+              {entry.productName || t(`history.mode.${entry.mode}`)}
+            </span>
+            <span className="history-row-date" style={{ display: "block" }}>
+              {dateLabel(entry.date)} · {t(`result.status.${entry.verdict}`)}
+            </span>
+          </span>
+        </button>
+      ))}
+    </div>
   );
 }
