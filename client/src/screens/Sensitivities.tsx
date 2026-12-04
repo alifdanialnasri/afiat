@@ -4,11 +4,17 @@ import { useLang } from "../i18n/LangContext";
 import { AppShell } from "../components/AppShell";
 import { DisclaimerFooter } from "../components/DisclaimerFooter";
 import { Chip } from "../components/Chip";
+import { CloseIcon, PlusIcon } from "../components/Icons";
 import {
   SKIN_SENSITIVITIES,
   FOOD_SENSITIVITIES,
   DEMO_PROFILE,
+  CUSTOM_PREFIX,
+  sanitiseCustomName,
   type SensitivityProfile,
+  type CustomSensitivity,
+  type SkinSensitivity,
+  type FoodSensitivity,
 } from "../sensitivities";
 import { getProfile, setProfile } from "../storage";
 import { useBreakpoint } from "../hooks/useBreakpoint";
@@ -18,31 +24,143 @@ export function Sensitivities() {
   const navigate = useNavigate();
   const bp = useBreakpoint();
   const [profile, setProfileState] = useState<SensitivityProfile>(() => getProfile());
+  const [newCustom, setNewCustom] = useState("");
+  const [customError, setCustomError] = useState<string | null>(null);
 
-  const toggleSkin = (id: (typeof SKIN_SENSITIVITIES)[number]) => {
+  const save = (next: SensitivityProfile) => {
+    setProfileState(next);
+    setProfile(next);
+  };
+
+  const toggleSkin = (id: SkinSensitivity) => {
     const next = profile.skin.includes(id)
       ? profile.skin.filter((s) => s !== id)
       : [...profile.skin, id];
-    const nextProfile = { ...profile, skin: next };
-    setProfileState(nextProfile);
-    setProfile(nextProfile);
+    save({ ...profile, skin: next });
   };
 
-  const toggleFood = (id: (typeof FOOD_SENSITIVITIES)[number]) => {
+  const toggleFood = (id: FoodSensitivity) => {
     const next = profile.food.includes(id)
       ? profile.food.filter((f) => f !== id)
       : [...profile.food, id];
-    const nextProfile = { ...profile, food: next };
-    setProfileState(nextProfile);
-    setProfile(nextProfile);
+    save({ ...profile, food: next });
   };
 
   const tryDemo = () => {
-    setProfileState(DEMO_PROFILE);
-    setProfile(DEMO_PROFILE);
+    save(DEMO_PROFILE);
   };
 
-  const count = profile.skin.length + profile.food.length;
+  // ---- custom sensitivities ----
+  const customId = (name: string) => `${CUSTOM_PREFIX}${name}` as SkinSensitivity & FoodSensitivity;
+
+  const addCustom = (group: "skin" | "food") => {
+    setCustomError(null);
+    const name = sanitiseCustomName(newCustom);
+    if (!name) {
+      setCustomError(t("sensitivities.custom.error"));
+      return;
+    }
+    // avoid duplicates (case-insensitive) across both groups
+    if (
+      profile.custom.some((c) => c.name.toLowerCase() === name.toLowerCase())
+    ) {
+      setCustomError(t("sensitivities.custom.duplicate"));
+      return;
+    }
+    if (profile.custom.length >= 10) {
+      setCustomError(t("sensitivities.custom.limit"));
+      return;
+    }
+    const entry: CustomSensitivity = { name, group };
+    const id = customId(name);
+    const next =
+      group === "skin"
+        ? { ...profile, skin: [...profile.skin, id], custom: [...profile.custom, entry] }
+        : { ...profile, food: [...profile.food, id], custom: [...profile.custom, entry] };
+    save(next);
+    setNewCustom("");
+  };
+
+  const removeCustom = (name: string) => {
+    const id = customId(name);
+    save({
+      skin: profile.skin.filter((s) => s !== id),
+      food: profile.food.filter((f) => f !== id),
+      custom: profile.custom.filter((c) => c.name !== name),
+    });
+  };
+
+  const count =
+    profile.skin.length + profile.food.length + profile.custom.length;
+
+  const customCard = (group: "skin" | "food") => {
+    const customs = profile.custom.filter((c) => c.group === group);
+    return (
+      <section aria-labelledby={`custom-${group}-section`} className="rise-in">
+        <h2 id={`custom-${group}-section`} className="section-label" style={{ marginBottom: "10px" }}>
+          {t(group === "skin" ? "sensitivities.custom.skinTitle" : "sensitivities.custom.foodTitle")}
+        </h2>
+        <div className="card">
+          <div className="stack" style={{ gap: "12px" }}>
+            {customs.length > 0 && (
+              <div className="chip-row stagger">
+                {customs.map((c) => (
+                  <span
+                    key={c.name}
+                    className="chip chip--on"
+                    style={{ cursor: "default" }}
+                    aria-label={c.name}
+                  >
+                    {c.name}
+                    <button
+                      type="button"
+                      className="chip-remove"
+                      aria-label={t("sensitivities.custom.remove", { name: c.name })}
+                      onClick={() => removeCustom(c.name)}
+                    >
+                      <CloseIcon size={13} />
+                    </button>
+                  </span>
+                ))}
+              </div>
+            )}
+            <div className="row" style={{ gap: "8px" }}>
+              <input
+                className="ingredient-edit"
+                type="text"
+                maxLength={40}
+                value={newCustom}
+                placeholder={t("sensitivities.custom.placeholder")}
+                onChange={(e) => setNewCustom(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") {
+                    e.preventDefault();
+                    addCustom(group);
+                  }
+                }}
+                aria-label={t("sensitivities.custom.placeholder")}
+              />
+              <button
+                type="button"
+                className="icon-btn"
+                aria-label={t("sensitivities.custom.add")}
+                onClick={() => addCustom(group)}
+                disabled={newCustom.trim().length < 2}
+              >
+                <PlusIcon size={20} />
+              </button>
+            </div>
+            {customError && (
+              <p className="feedback-error" role="alert">{customError}</p>
+            )}
+            <p className="muted" style={{ margin: 0, fontSize: "0.78rem" }}>
+              {t("sensitivities.custom.hint")}
+            </p>
+          </div>
+        </div>
+      </section>
+    );
+  };
 
   const skinCard = (
     <section aria-labelledby="skin-section" className="rise-in">
@@ -55,8 +173,8 @@ export function Sensitivities() {
             <Chip
               key={id}
               label={t(`chip.${id}`)}
-              on={profile.skin.includes(id)}
-              onClick={() => toggleSkin(id)}
+              on={profile.skin.includes(id as SkinSensitivity)}
+              onClick={() => toggleSkin(id as SkinSensitivity)}
             />
           ))}
         </div>
@@ -75,8 +193,8 @@ export function Sensitivities() {
             <Chip
               key={id}
               label={t(`chip.${id}`)}
-              on={profile.food.includes(id)}
-              onClick={() => toggleFood(id)}
+              on={profile.food.includes(id as FoodSensitivity)}
+              onClick={() => toggleFood(id as FoodSensitivity)}
             />
           ))}
         </div>
@@ -109,6 +227,18 @@ export function Sensitivities() {
             <>
               {skinCard}
               {foodCard}
+            </>
+          )}
+
+          {bp === "desktop" ? (
+            <div className="sensitivities-2col">
+              {customCard("skin")}
+              {customCard("food")}
+            </div>
+          ) : (
+            <>
+              {customCard("skin")}
+              {customCard("food")}
             </>
           )}
 

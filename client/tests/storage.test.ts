@@ -61,27 +61,52 @@ describe("storage", () => {
   });
 
   it("profile round-trips", () => {
-    expect(getProfile()).toEqual({ skin: [], food: [] });
-    setProfile({ skin: ["eczema_prone"], food: ["peanut"] });
-    expect(getProfile()).toEqual({ skin: ["eczema_prone"], food: ["peanut"] });
+    expect(getProfile()).toEqual({ skin: [], food: [], custom: [] });
+    setProfile({ skin: ["eczema_prone"], food: ["peanut"], custom: [] });
+    expect(getProfile()).toEqual({ skin: ["eczema_prone"], food: ["peanut"], custom: [] });
   });
 
   it("corrupt profile JSON falls back to empty", () => {
     window.localStorage.setItem("afiat.profile", "{not json");
-    expect(getProfile()).toEqual({ skin: [], food: [] });
+    expect(getProfile()).toEqual({ skin: [], food: [], custom: [] });
+  });
+
+  it("custom sensitivities round-trip and are sanitised on read", () => {
+    setProfile({
+      skin: ["custom:Lavender oil"],
+      food: [],
+      custom: [{ name: "Lavender oil", group: "skin" }],
+    });
+    const profile = getProfile();
+    expect(profile.custom).toEqual([{ name: "Lavender oil", group: "skin" }]);
+    expect(profile.skin).toContain("custom:Lavender oil");
+    // malformed entries are dropped, safe ones kept
+    window.localStorage.setItem(
+      "afiat.profile",
+      JSON.stringify({
+        skin: [],
+        food: [],
+        custom: [
+          { name: "Ok name", group: "food" },
+          { name: 42, group: "skin" },
+          { name: "Bad group", group: "other" },
+        ],
+      })
+    );
+    expect(getProfile().custom).toEqual([{ name: "Ok name", group: "food" }]);
   });
 
   it("deleteAllData removes only afiat.* keys", () => {
     setLang("ms");
     setOnboarded(true);
-    setProfile({ skin: ["rosacea"], food: [] });
+    setProfile({ skin: ["rosacea"], food: [], custom: [] });
     window.localStorage.setItem("unrelated.key", "keep me");
 
     deleteAllData();
 
     expect(getLang()).toBeNull();
     expect(isOnboarded()).toBe(false);
-    expect(getProfile()).toEqual({ skin: [], food: [] });
+    expect(getProfile()).toEqual({ skin: [], food: [], custom: [] });
     expect(window.localStorage.getItem("unrelated.key")).toBe("keep me");
   });
 });

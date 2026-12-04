@@ -51,15 +51,26 @@ export function setOnboarded(value: boolean): void {
 
 export function getProfile(): SensitivityProfile {
   const value = read(STORAGE_KEYS.profile);
-  if (!value) return { skin: [], food: [] };
+  if (!value) return { skin: [], food: [], custom: [] };
   try {
     const parsed = JSON.parse(value) as SensitivityProfile;
+    const customs = Array.isArray(parsed.custom)
+      ? parsed.custom
+          .filter(
+            (c) =>
+              c &&
+              typeof c.name === "string" &&
+              (c.group === "skin" || c.group === "food")
+          )
+          .map((c) => ({ name: String(c.name).slice(0, 40), group: c.group }))
+      : [];
     return {
       skin: Array.isArray(parsed.skin) ? parsed.skin : [],
       food: Array.isArray(parsed.food) ? parsed.food : [],
+      custom: customs,
     };
   } catch {
-    return { skin: [], food: [] };
+    return { skin: [], food: [], custom: [] };
   }
 }
 

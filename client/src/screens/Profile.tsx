@@ -5,7 +5,7 @@ import { AppShell } from "../components/AppShell";
 import { DisclaimerFooter } from "../components/DisclaimerFooter";
 import { LanguageToggle } from "../components/LanguageToggle";
 import { ChevronRightIcon, TrashIcon, HeartIcon } from "../components/Icons";
-import { deleteAllData } from "../storage";
+import { deleteAllData, getProfile } from "../storage";
 import { useBreakpoint } from "../hooks/useBreakpoint";
 import { getHistorySettings, setHistorySettings } from "../history";
 
@@ -70,6 +70,9 @@ export function Profile() {
           <span className="card-title">{t("profile.sensitivities")}</span>
           <span className="card-sub" style={{ display: "block" }}>
             {t("profile.sensitivitiesSub")}
+            {getProfile().custom.length > 0
+              ? " · " + t("profile.customCount", { count: getProfile().custom.length })
+              : ""}
           </span>
         </span>
         <span style={{ marginLeft: "auto" }}>
