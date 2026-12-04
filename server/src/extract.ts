@@ -151,7 +151,9 @@ function normaliseAItems(ingredients: string[]): RawIngredient[] {
  * Reconcile A and B normalised sets. The final list is Reader A's list
  * ONLY: Reader B is used just to flag A items it could not confirm
  * (case/punctuation-insensitive key match) and to compute overlap.
- * B-only items are never appended to the list.
+ * B-only items are never appended to the list. When Reader B produced
+ * nothing (did not run - text mode), NO item is flagged: the user
+ * supplied the text themselves, so there is nothing to cross-check.
  */
 function reconcile(
   aItems: RawIngredient[],
@@ -168,7 +170,8 @@ function reconcile(
   const items: IngredientItem[] = aItems.map((item, i) => ({
     name: item.name,
     note: item.note,
-    flags: bKeys.has(aKeys[i]) ? [] : ["check"],
+    // B absent (text mode) -> no flags; B present -> flag mismatches
+    flags: bKeys.size === 0 || bKeys.has(aKeys[i]) ? [] : ["check"],
   }));
 
   return { items, overlap };
@@ -265,8 +268,8 @@ export async function runExtraction(
     throw new ExtractError(RETRY_OR_PASTE, 502);
   }
 
-  const { items, overlap } = reconcile(aItems, bItems);
-  if (overlap < OVERLAP_THRESHOLD) warnings.push("readers_disagree");
+  const { items, overlap } = reconcile(aItems, bTextOk ? bItems : []);
+  if (bTextOk && overlap < OVERLAP_THRESHOLD) warnings.push("readers_disagree");
 
   return {
     mode,

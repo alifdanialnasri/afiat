@@ -136,6 +136,24 @@ describe("POST /api/extract", () => {
     expect(names).not.toContain("SecretBOnlyItem");
   });
 
+  it("text mode: NO check flags - the user supplied the text, nothing to cross-check", async () => {
+    mockState.a = {
+      resolve: readerAJason({ ingredients: ["Water", "Glycerin", "Fragrance"] }),
+    };
+    mockState.b = null;
+
+    const res = await request(createApp(ENV))
+      .post("/api/extract-text")
+      .send({ text: "Water, Glycerin, Fragrance", lang: "en" });
+
+    expect(res.status).toBe(200);
+    for (const item of res.body.ingredients) {
+      expect(item.flags ?? []).toEqual([]);
+    }
+    // and no readers_disagree warning in single-reader text mode
+    expect(res.body.warnings).not.toContain("readers_disagree");
+  });
+
   it("rejects 2%-or-less text as a contains statement", async () => {
     mockState.a = {
       resolve: readerAJason({

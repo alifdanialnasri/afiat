@@ -195,18 +195,14 @@ export function fallbackWriter(input: WriterInput): WriterOutput {
     }
   }
 
-  // per-ingredient why_for_you from rule reasons or seed plain text
+  // per-ingredient why_for_you from rule reasons or seed plain text.
+  // Unknown ingredients get NO text here: the result screen groups
+  // them under a "Not enough information" heading that already says
+  // it, so repeating the sentence per ingredient was noise.
   const whyForYou: Record<string, string> = {};
   for (const ing of rules.ingredients) {
-    if (ing.status === "ok") continue;
-    whyForYou[ing.name] =
-      ing.status === "unknown"
-        ? ms
-          ? "Maklumat tidak mencukupi tentang bahan ini."
-          : "Not enough information about this ingredient."
-        : ms
-          ? ing.reason_ms
-          : ing.reason;
+    if (ing.status !== "avoid" && ing.status !== "caution") continue;
+    whyForYou[ing.name] = ms ? ing.reason_ms : ing.reason;
   }
 
   const ifYouStillBuy =
