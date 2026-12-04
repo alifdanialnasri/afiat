@@ -97,7 +97,7 @@ Pick sensitivities  ->  Scan label  ->  Review the list  ->  Analyse  ->  Verdic
 | Part | Technology |
 |---|---|
 | Client | React 19, TypeScript, Vite 6, React Router, installable PWA (vite-plugin-pwa) |
-| Server | Node 20+, Express, TypeScript |
+| Server | Node 22+, Express, TypeScript |
 | AI | ILMU API (OpenAI-compatible): `ilmu-vision-v1.3` and `ilmu-glm-5.3-flash` read labels, `ilmu-glm-5.3` writes ingredient cards for unknown ingredients |
 | Data | JSON ingredient knowledge bases in `server/data/` (no database for scans) |
 | Feedback | Firebase Firestore, accessed only by the server through the Admin SDK |
@@ -105,7 +105,7 @@ Pick sensitivities  ->  Scan label  ->  Review the list  ->  Analyse  ->  Verdic
 
 ## Run it locally
 
-**Prerequisites:** Node.js 20 or newer, and an ILMU API key from
+**Prerequisites:** Node.js 22 or newer, and an ILMU API key from
 <https://console.ilmu.ai/dashboard/keys>.
 
 ```bash

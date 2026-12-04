@@ -5,7 +5,7 @@
   "description": "Afiat - bilingual ingredient-check PWA (client + server)",
   "type": "module",
   "engines": {
-    "node": ">=20"
+    "node": ">=22"
   },
   "workspaces": [
     "client",
