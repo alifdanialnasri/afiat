@@ -1,10 +1,21 @@
 import { NavLink, useNavigate } from "react-router-dom";
+import { useEffect, useState } from "react";
 import { useLang } from "../i18n/LangContext";
 import { HomeIcon, HistoryIcon, ScanIcon, LearnIcon, ProfileIcon } from "./Icons";
 
 export function TabBar() {
   const { t } = useLang();
   const navigate = useNavigate();
+  // one-time pulse on the centre Scan button
+  const [pulse, setPulse] = useState(false);
+
+  useEffect(() => {
+    const stored = sessionStorage.getItem("afiat.tab.pulsed");
+    if (!stored) {
+      sessionStorage.setItem("afiat.tab.pulsed", "1");
+      setPulse(true);
+    }
+  }, []);
 
   return (
     <nav className="tabbar" aria-label={t("app.name")}>
@@ -18,7 +29,7 @@ export function TabBar() {
       </NavLink>
       <button
         type="button"
-        className="tab-scan"
+        className={`tab-scan${pulse ? " tab-scan--pulse" : ""}`}
         aria-label={t("tabs.scan")}
         onClick={() => navigate("/scan")}
       >
