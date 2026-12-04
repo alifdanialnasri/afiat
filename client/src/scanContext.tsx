@@ -1,10 +1,12 @@
-import { createContext, useContext, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import type { ExtractResponse, IngredientItem } from "./types";
 
 /**
  * In-memory scan state passed between Scan -> Review -> Result.
  * Deliberately NOT persisted: label photos and ingredient text are
  * health-adjacent data that must never land in localStorage/IndexedDB.
+ * `photoUrl` is an object URL of the ORIGINAL photo (never the upload
+ * copy) revoked when the scan is reset or the provider unmounts.
  */
 
 export type ScanState = {
@@ -16,6 +18,10 @@ export type ScanState = {
   confirmedIngredients: IngredientItem[];
   /** legibility confirmed by the user via the checkbox */
   confirmed: boolean;
+  /** object URL of the original photo, memory only */
+  photoUrl: string | null;
+  /** original photo dimensions for the size chip */
+  photoSize: { width: number; height: number } | null;
 };
 
 const EMPTY: ScanState = {
@@ -23,6 +29,8 @@ const EMPTY: ScanState = {
   edited: false,
   confirmedIngredients: [],
   confirmed: false,
+  photoUrl: null,
+  photoSize: null,
 };
 
 const ScanContext = createContext<{
@@ -32,11 +40,29 @@ const ScanContext = createContext<{
 } | null>(null);
 
 export function ScanProvider({ children }: { children: ReactNode }) {
-  const [state, setState] = useState<ScanState>(EMPTY);
+  const [state, setStateRaw] = useState<ScanState>(EMPTY);
+  const prevPhoto = useRef<string | null>(null);
+
+  const setState = (next: ScanState) => {
+    if (prevPhoto.current && next.photoUrl !== prevPhoto.current) {
+      URL.revokeObjectURL(prevPhoto.current);
+    }
+    prevPhoto.current = next.photoUrl;
+    setStateRaw(next);
+  };
+
+  const reset = () => setState(EMPTY);
+
+  // final cleanup on unmount
+  useEffect(
+    () => () => {
+      if (prevPhoto.current) URL.revokeObjectURL(prevPhoto.current);
+    },
+    []
+  );
+
   return (
-    <ScanContext.Provider
-      value={{ state, setState, reset: () => setState(EMPTY) }}
-    >
+    <ScanContext.Provider value={{ state, setState, reset }}>
       {children}
     </ScanContext.Provider>
   );
