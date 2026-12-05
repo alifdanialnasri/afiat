@@ -192,7 +192,7 @@ export function geminiConfigFromEnv(env: NodeJS.ProcessEnv): GeminiConfig {
     apiKey: env.GEMINI_API_KEY ?? "",
     baseUrl:
       env.GEMINI_BASE_URL ?? "https://generativelanguage.googleapis.com/v1beta/openai",
-    model: env.GEMINI_MODEL ?? "gemini-2.5-flash",
+    model: env.GEMINI_MODEL ?? "gemini-3.5-flash",
   };
 }
 

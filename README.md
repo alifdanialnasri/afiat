@@ -136,7 +136,7 @@ npm test
 | Variable | Purpose |
 |---|---|
 | `GEMINI_API_KEY` | Optional. Enables Gemini as the main label reader. Without it, ILMU reads labels. **Never commit it.** |
-| `GEMINI_MODEL` | Optional. Default `gemini-2.5-flash` |
+| `GEMINI_MODEL` | Optional. Default `gemini-3.5-flash` |
 | `ILMU_API_KEY` | Your ILMU API key. **Never commit it.** Without it, analysis still works with built-in text but photo reading returns a friendly error. |
 | `PORT` | Server port, default `3000` |
 | `ILMU_MODEL_FLASH` | Optional. Default `ilmu-glm-5.3-flash` |

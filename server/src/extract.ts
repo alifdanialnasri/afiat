@@ -36,9 +36,11 @@ can actually read. Return JSON only: {"product_type":"skincare|bodycare|food|unk
 "unreadable":"what you could not read"}.
 The photo may be cropped, tilted, glary, or show only PART of the ingredient list.
 Capture every ingredient you can read, even if the list is incomplete. Do NOT return
-an empty list just because part of the list is missing from the photo. If the list
-starts or continues outside the frame, or lines are cut off at an edge, set
-"cut_off": true and legibility "partial", and say what is missing in "unreadable".
+an empty list just because part of the list is missing from the photo. Set
+"cut_off": true (and legibility "partial") ONLY when the ingredient text itself is
+truncated: the list begins mid-way, stops without its natural end, or ingredient lines are
+clipped at the edge of the photo. Do NOT set it just because other parts of the label
+(directions, warnings, barcode) are cropped or out of frame. Say what is missing in "unreadable".
 Include an item only when its full name is readable; skip a name that is cut in half.
 Include active and inactive ingredients. Flatten bracketed sub-ingredients into
 separate items. Split "(and)" groups. Keep names as printed. Never guess unreadable
@@ -93,7 +95,10 @@ export function makeReaders(config: IlmuConfig, gemini?: GeminiConfig): Readers 
     readA: async (prompt, imageDataUrl) => {
       if (gemini?.apiKey) {
         try {
-          return await callGemini(gemini, prompt, imageDataUrl);
+          const out = await callGemini(gemini, prompt, imageDataUrl);
+          // Gemini can answer with nothing (e.g. a recitation filter) or
+          // non-JSON: treat that as a failure and use the fallback reader.
+          if (safeParseJson(out)) return out;
         } catch {
           // fall through to the ILMU model (no details logged)
         }

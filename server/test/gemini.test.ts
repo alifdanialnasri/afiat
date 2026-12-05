@@ -7,7 +7,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
  */
 
 const calls: string[] = [];
-let geminiBehaviour: "ok" | "fail" = "ok";
+let geminiBehaviour: "ok" | "fail" | "empty" | "notjson" = "ok";
 
 vi.mock("../src/ilmu.js", async (importOriginal) => {
   const actual = await importOriginal<typeof import("../src/ilmu.js")>();
@@ -16,7 +16,9 @@ vi.mock("../src/ilmu.js", async (importOriginal) => {
     callGemini: vi.fn(async () => {
       calls.push("gemini");
       if (geminiBehaviour === "fail") throw new Error("gemini down");
-      return "from-gemini";
+      if (geminiBehaviour === "empty") return "";
+      if (geminiBehaviour === "notjson") return "Sorry, I cannot help with that.";
+      return '{"from":"gemini"}';
     }),
     callFlash: vi.fn(async () => {
       calls.push("flash");
@@ -48,12 +50,26 @@ beforeEach(() => {
 describe("Reader A provider order", () => {
   it("uses Gemini first", async () => {
     const readers = makeReaders(ilmu, gemini);
-    expect(await readers.readA("p", "data:image/jpeg;base64,xx")).toBe("from-gemini");
+    expect(await readers.readA("p", "data:image/jpeg;base64,xx")).toBe('{"from":"gemini"}');
     expect(calls).toEqual(["gemini"]);
   });
 
   it("falls back to ILMU flash when Gemini fails", async () => {
     geminiBehaviour = "fail";
+    const readers = makeReaders(ilmu, gemini);
+    expect(await readers.readA("p", "data:image/jpeg;base64,xx")).toBe("from-flash");
+    expect(calls).toEqual(["gemini", "flash"]);
+  });
+
+  it("falls back when Gemini returns nothing (recitation filter)", async () => {
+    geminiBehaviour = "empty";
+    const readers = makeReaders(ilmu, gemini);
+    expect(await readers.readA("p", "data:image/jpeg;base64,xx")).toBe("from-flash");
+    expect(calls).toEqual(["gemini", "flash"]);
+  });
+
+  it("falls back when Gemini returns text that is not JSON", async () => {
+    geminiBehaviour = "notjson";
     const readers = makeReaders(ilmu, gemini);
     expect(await readers.readA("p", "data:image/jpeg;base64,xx")).toBe("from-flash");
     expect(calls).toEqual(["gemini", "flash"]);
