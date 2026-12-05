@@ -23,6 +23,11 @@ console.log(
   `ILMU API key: ${env.keyConfigured ? "configured" : "NOT configured - /api/extract will return 503"}`
 );
 console.log(`ILMU base URL: ${env.baseUrl}`);
+console.log(
+  env.geminiConfigured
+    ? `Gemini label reader: configured (${env.geminiModel}), ILMU is the fallback`
+    : "Gemini label reader: not configured (ILMU only)"
+);
 
 // ---- Feedback store: Firestore when configured, else in-memory ----
 // Firebase is accessed ONLY from this server via the Admin SDK.

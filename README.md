@@ -86,8 +86,10 @@ Pick sensitivities  ->  Scan label  ->  Review the list  ->  Analyse  ->  Verdic
 - There are **no accounts** and **no database of health information**. The only
   server-side data is the optional public Feedback page (see below), which never
   includes sensitivities, scans or anything health-related.
-- A photo is used for one scan and is **never stored**. The scan result is not kept on
-  the server.
+- A photo is used for one scan and is **never stored** by us. The scan result is not kept
+  on the server. The photo is sent to the label-reading models (Gemini and ILMU) to read
+  the text. It contains no profile data. Your sensitivities are never sent to Gemini, only
+  to the ILMU model that writes the explanation.
 - Your sensitivities are sent with each scan only to produce the analysis. Request bodies
   are never logged.
 - The app does not collect names, emails or any identifiers.
@@ -98,7 +100,7 @@ Pick sensitivities  ->  Scan label  ->  Review the list  ->  Analyse  ->  Verdic
 |---|---|
 | Client | React 19, TypeScript, Vite 6, React Router, installable PWA (vite-plugin-pwa) |
 | Server | Node 22+, Express, TypeScript |
-| AI | ILMU API (OpenAI-compatible): `ilmu-vision-v1.3` and `ilmu-glm-5.3-flash` read labels, `ilmu-glm-5.3` writes ingredient cards for unknown ingredients |
+| AI | **Gemini** reads the label photo (main reader), with the ILMU models as fallback. ILMU API (OpenAI-compatible): `ilmu-vision-v1.3` is the second reader, `ilmu-glm-5.3-flash` is the fallback reader and writes the explanations, `ilmu-glm-5.3` writes ingredient cards for unknown ingredients |
 | Data | JSON ingredient knowledge bases in `server/data/` (no database for scans) |
 | Feedback | Firebase Firestore, accessed only by the server through the Admin SDK |
 | Tests | Vitest (client and server) |
@@ -133,6 +135,8 @@ npm test
 
 | Variable | Purpose |
 |---|---|
+| `GEMINI_API_KEY` | Optional. Enables Gemini as the main label reader. Without it, ILMU reads labels. **Never commit it.** |
+| `GEMINI_MODEL` | Optional. Default `gemini-2.5-flash` |
 | `ILMU_API_KEY` | Your ILMU API key. **Never commit it.** Without it, analysis still works with built-in text but photo reading returns a friendly error. |
 | `PORT` | Server port, default `3000` |
 | `ILMU_MODEL_FLASH` | Optional. Default `ilmu-glm-5.3-flash` |
@@ -199,12 +203,15 @@ other AI tools may be used as long as at least 90% of the project comes from ILM
 The only code written directly by Claude after that point is listed here:
 
 - `7903ff5` Fix phone photos: stop applying EXIF rotation twice (`client/src/image.ts`)
+- Gemini as the main label reader with ILMU fallback, and the partial-photo prompt
+  (`server/src/ilmu.ts`, `server/src/extract.ts`, tests in `server/test/gemini.test.ts`)
 
 ## Credits
 
 - **ILMU** models and the ILMUcode platform by YTL AI Labs
 - Fonts: **Fraunces** and **Inter** (SIL Open Font License), served via `@fontsource`
 - Open-source libraries: React, Vite, React Router, Express, Vitest and others
+- **Google Gemini** API for reading label photos
 - Ingredient information was drafted with reference to public sources such as **CIR**,
   **EU CosIng**, **DermNet NZ**, **PubChem**, **EFSA**, **FDA** and **Open Food Facts**,
   written in our own words. No data from these sources is bundled.

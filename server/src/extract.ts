@@ -6,9 +6,12 @@
 
 import {
   callFlash,
+  callGemini,
   callVision,
   configFromEnv,
+  geminiConfigFromEnv,
   MissingApiKeyError,
+  type GeminiConfig,
   type IlmuConfig,
 } from "./ilmu.js";
 import {
@@ -25,16 +28,22 @@ import type {
 } from "./types.js";
 
 /** Prompt 4.1, verbatim from build-spec. */
-export const READER_A_PROMPT = `Read this product label photo and transcribe it. Use only text you can actually
-read. Return JSON only: {"product_type":"skincare|bodycare|food|unknown",
-"legibility":"clear|partial|poor","ingredients":["..."],
+export const READER_A_PROMPT = `Read this product label photo and transcribe the ingredient list. Use only text you
+can actually read. Return JSON only: {"product_type":"skincare|bodycare|food|unknown",
+"legibility":"clear|partial|poor","cut_off":false,"ingredients":["..."],
 "contains_statement":"verbatim text of a printed Contains/Allergen sentence or null",
 "may_contain_statement":"verbatim text of a printed May contain sentence or null",
 "unreadable":"what you could not read"}.
+The photo may be cropped, tilted, glary, or show only PART of the ingredient list.
+Capture every ingredient you can read, even if the list is incomplete. Do NOT return
+an empty list just because part of the list is missing from the photo. If the list
+starts or continues outside the frame, or lines are cut off at an edge, set
+"cut_off": true and legibility "partial", and say what is missing in "unreadable".
+Include an item only when its full name is readable; skip a name that is cut in half.
 Include active and inactive ingredients. Flatten bracketed sub-ingredients into
-separate items. Split "(and)" groups. Keep names as printed. Do not guess
-unreadable words. Do not add typical ingredients. If you cannot read the list,
-return an empty ingredients array and legibility "poor".`;
+separate items. Split "(and)" groups. Keep names as printed. Never guess unreadable
+words. Never add typical ingredients that are not visible. Use legibility "poor" with
+an empty ingredients array only when no ingredient text is readable at all.`;
 
 /** Prompt 4.2, verbatim from build-spec. */
 export const READER_B_PROMPT = `Transcribe the ingredient list exactly as printed, in order. Output plain text
@@ -74,9 +83,23 @@ export type Readers = {
   readB: (prompt: string, imageDataUrl: string) => Promise<string>;
 };
 
-export function makeReaders(config: IlmuConfig): Readers {
+/**
+ * Reader A (structured list) uses Gemini when a key is set and falls back to
+ * the ILMU flash model if Gemini is missing or fails. Reader B stays on the
+ * ILMU vision model so the cross-check comes from a different model.
+ */
+export function makeReaders(config: IlmuConfig, gemini?: GeminiConfig): Readers {
   return {
-    readA: (prompt, imageDataUrl) => callFlash(config, prompt, imageDataUrl),
+    readA: async (prompt, imageDataUrl) => {
+      if (gemini?.apiKey) {
+        try {
+          return await callGemini(gemini, prompt, imageDataUrl);
+        } catch {
+          // fall through to the ILMU model (no details logged)
+        }
+      }
+      return callFlash(config, prompt, imageDataUrl);
+    },
     readB: (prompt, imageDataUrl) => callVision(config, prompt, imageDataUrl),
   };
 }
@@ -131,6 +154,7 @@ function parseReaderA(text: string): ReaderAResponse | null {
   return {
     product_type: parsed.product_type ?? "unknown",
     legibility,
+    cut_off: parsed.cut_off === true,
     ingredients: Array.isArray(parsed.ingredients)
       ? parsed.ingredients.filter((i) => typeof i === "string")
       : [],
@@ -212,6 +236,9 @@ export async function runExtraction(
 
   if (readerA) {
     legibility = readerA.legibility;
+    // A partial photo that still yielded ingredients is "partial", not "poor":
+    // keep what could be read (the user reviews and confirms the list).
+    if (legibility === "poor" && readerA.ingredients.length > 0) legibility = "partial";
     mode = readerA.product_type;
     statements.contains = validContainsStatement(readerA.contains_statement);
     statements.may_contain = validMayContainStatement(readerA.may_contain_statement);
@@ -219,6 +246,7 @@ export async function runExtraction(
     if (legibility === "partial" || legibility === "poor") {
       warnings.push("partial_legibility");
     }
+    if (readerA.cut_off) warnings.push("list_incomplete");
     aItems = normaliseAItems(readerA.ingredients);
 
     // Poor legibility or empty list from Reader A: empty list + clear
@@ -329,10 +357,18 @@ export function validMayContainStatement(value: string | null): string | null {
 
 export function buildReadersForEnv(env: NodeJS.ProcessEnv): {
   config: IlmuConfig;
+  gemini: GeminiConfig;
   readers: Readers;
+  hasReader: boolean;
 } {
   const config = configFromEnv(env);
-  return { config, readers: makeReaders(config) };
+  const gemini = geminiConfigFromEnv(env);
+  return {
+    config,
+    gemini,
+    readers: makeReaders(config, gemini),
+    hasReader: Boolean(config.apiKey || gemini.apiKey),
+  };
 }
 
 export { MissingApiKeyError };

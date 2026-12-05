@@ -33,4 +33,6 @@ export type ReaderAResponse = {
   contains_statement: string | null;
   may_contain_statement: string | null;
   unreadable: string | null;
+  /** true when the photo cuts the list off (it starts or continues out of frame) */
+  cut_off?: boolean;
 };

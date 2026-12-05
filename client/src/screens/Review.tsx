@@ -233,11 +233,18 @@ export function Review() {
           <span>{t("review.warning.lowResolution")}</span>
         </div>
       )}
-      {warnings.includes("partial_legibility") && (
+      {warnings.includes("list_incomplete") ? (
         <div className="warning-banner" role="status">
           <AlertIcon size={22} />
-          <span>{t("review.warning.partialLegibility")}</span>
+          <span>{t("review.warning.listIncomplete")}</span>
         </div>
+      ) : (
+        warnings.includes("partial_legibility") && (
+          <div className="warning-banner" role="status">
+            <AlertIcon size={22} />
+            <span>{t("review.warning.partialLegibility")}</span>
+          </div>
+        )
       )}
       {warnings.includes("readers_disagree") && (
         <div className="warning-banner" role="status">

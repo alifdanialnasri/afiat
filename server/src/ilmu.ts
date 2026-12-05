@@ -53,6 +53,7 @@ export function configFromEnv(env: NodeJS.ProcessEnv): IlmuConfig {
 }
 
 const TIMEOUT_MS = 60_000;
+const GEMINI_TIMEOUT_MS = 30_000;
 const RETRY_DELAY_MS = 1_000;
 
 function sleep(ms: number) {
@@ -61,10 +62,11 @@ function sleep(ms: number) {
 
 async function postChatCompletion(
   config: IlmuConfig,
-  body: Record<string, unknown>
+  body: Record<string, unknown>,
+  timeoutMs: number = TIMEOUT_MS
 ): Promise<string> {
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), TIMEOUT_MS);
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
 
   try {
     const res = await fetch(`${config.baseUrl}/chat/completions`, {
@@ -172,4 +174,53 @@ export async function callVision(
     max_tokens: 4000,
     temperature: 0,
   });
+}
+
+/**
+ * Gemini (main label reader). Google exposes an OpenAI-compatible
+ * endpoint, so the same request code is reused. Bodies are never logged.
+ * Any failure throws; the caller falls back to the ILMU models.
+ */
+export type GeminiConfig = {
+  apiKey: string;
+  baseUrl: string;
+  model: string;
+};
+
+export function geminiConfigFromEnv(env: NodeJS.ProcessEnv): GeminiConfig {
+  return {
+    apiKey: env.GEMINI_API_KEY ?? "",
+    baseUrl:
+      env.GEMINI_BASE_URL ?? "https://generativelanguage.googleapis.com/v1beta/openai",
+    model: env.GEMINI_MODEL ?? "gemini-2.5-flash",
+  };
+}
+
+export async function callGemini(
+  gemini: GeminiConfig,
+  prompt: string,
+  imageDataUrl?: string
+): Promise<string> {
+  const parts: ChatContentPart[] = [{ type: "text", text: prompt }];
+  if (imageDataUrl) {
+    parts.push({ type: "image_url", image_url: { url: imageDataUrl } });
+  }
+  // postChatCompletion only needs apiKey and baseUrl from the config
+  const asConfig: IlmuConfig = {
+    apiKey: gemini.apiKey,
+    baseUrl: gemini.baseUrl,
+    flashModel: gemini.model,
+    visionModel: gemini.model,
+  };
+  return postChatCompletion(
+    asConfig,
+    {
+      model: gemini.model,
+      messages: [{ role: "user", content: parts }],
+      max_tokens: 4000,
+      temperature: 0.1,
+      reasoning_effort: "low",
+    },
+    GEMINI_TIMEOUT_MS
+  );
 }

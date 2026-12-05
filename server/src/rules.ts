@@ -432,6 +432,13 @@ export function runRules(input: RulesInput): RulesResult {
       text_ms: "Gambar berkualiti rendah",
     });
   }
+  if (warnings.includes("list_incomplete")) {
+    notes.push({
+      code: "list_incomplete",
+      text_en: "Only part of the ingredient list was in the photo, so this check may miss something",
+      text_ms: "Hanya sebahagian senarai bahan ada dalam gambar, jadi semakan ini mungkin terlepas sesuatu",
+    });
+  }
   if (edited) {
     notes.push({
       code: "edited_list",

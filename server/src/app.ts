@@ -51,7 +51,7 @@ export function createApp(
   app.use(express.json({ limit: "8mb", strict: false }));
   app.use("/api/analyze", express.json({ limit: "1mb", strict: false }));
 
-  const { config, readers } = buildReadersForEnv(env);
+  const { config, readers, hasReader } = buildReadersForEnv(env);
   const extractLimiter = minuteLimiter(20);
   const extractTextLimiter = minuteLimiter(30);
   const analyzeLimiter = minuteLimiter(60);
@@ -65,7 +65,7 @@ export function createApp(
       res.status(429).json({ error: "Too many requests. Please wait a moment and try again." });
       return;
     }
-    if (!config.apiKey) {
+    if (!hasReader) {
       res.status(503).json({ error: "The label reader is not configured. Please try again later." });
       return;
     }
@@ -95,7 +95,7 @@ export function createApp(
       res.status(429).json({ error: "Too many requests. Please wait a moment and try again." });
       return;
     }
-    if (!config.apiKey) {
+    if (!hasReader) {
       res.status(503).json({ error: "The label reader is not configured. Please try again later." });
       return;
     }

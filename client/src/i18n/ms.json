@@ -71,6 +71,7 @@
   "review.warning.lowResolution": "Gambar berkualiti rendah, sesetengah item mungkin salah",
   "review.note.lowResolution": "Gambar kecil, tetapi dapat dibaca dengan jelas - masih baik disemak cepat",
   "review.warning.partialLegibility": "Sebahagian label sukar dibaca",
+  "review.warning.listIncomplete": "Hanya sebahagian senarai ada dalam gambar. Kami simpan apa yang boleh dibaca. Tambah yang tertinggal, atau ambil semula gambar dengan seluruh senarai dalam bingkai.",
   "review.warning.readersDisagree": "Dua pembaca kami tidak sependapat, sila semak item bertanda",
   "review.printedOnLabel": "Tertera pada label",
   "review.contains": "Mengandungi",
