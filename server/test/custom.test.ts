@@ -130,3 +130,29 @@ describe("custom sensitivities", () => {
     expect(res2.status).toBe(200);
   });
 });
+
+describe("custom sensitivities as the browser sends them", () => {
+  it("accepts custom:<name> entries in the skin/food arrays next to the custom list", async () => {
+    // exactly what client/src/screens/Sensitivities.tsx stores and sends
+    const res = await post({
+      ...BASE,
+      profile: {
+        skin: ["eczema_prone", "custom:Lavender oil"],
+        food: ["peanut", "custom:Walnut"],
+        custom: [
+          { name: "Lavender oil", group: "skin" },
+          { name: "Walnut", group: "food" },
+        ],
+      },
+    });
+    expect(res.status).toBe(200);
+    expect(["caution", "avoid", "ok"]).toContain(res.body.verdict);
+  });
+
+  it("still rejects unknown preset keys and oversized custom ids", async () => {
+    const bad = await post({ ...BASE, profile: { skin: ["not_a_chip"], food: [], custom: [] } });
+    expect(bad.status).toBe(400);
+    const long = await post({ ...BASE, profile: { skin: ["custom:" + "x".repeat(60)], food: [], custom: [] } });
+    expect(long.status).toBe(400);
+  });
+});

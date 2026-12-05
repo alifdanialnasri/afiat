@@ -205,6 +205,7 @@ The only code written directly by Claude after that point is listed here:
 - `7903ff5` Fix phone photos: stop applying EXIF rotation twice (`client/src/image.ts`)
 - Gemini as the main label reader with ILMU fallback, and the partial-photo prompt
   (`server/src/ilmu.ts`, `server/src/extract.ts`, tests in `server/test/gemini.test.ts`)
+- Fix: custom sensitivities were rejected by the server (`server/src/app.ts`, `server/test/custom.test.ts`)
 - Sources and credits page, footer link and readable source labels
   (`client/src/sources.ts`, `client/src/screens/Sources.tsx`, `client/tests/sources.test.tsx`)
 

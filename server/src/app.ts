@@ -15,6 +15,16 @@ const clientDist = path.resolve(here, "../../client/dist");
 
 const DATA_URL_RE = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=\s]+$/;
 
+/**
+ * The client lists a typed (custom) sensitivity in profile.skin/food as
+ * "custom:<name>" next to the preset chip keys; the details travel in
+ * profile.custom (validated below). Accept both.
+ */
+function isChipOrCustom(value: unknown, chips: Set<string>): boolean {
+  if (typeof value !== "string") return false;
+  return chips.has(value) || (value.startsWith("custom:") && value.length <= 46);
+}
+
 const SKIN_CHIPS = new Set([
   "eczema_prone", "fragrance_sensitive", "acne_prone", "rosacea",
   "contact_allergy_preservatives", "sensitive_skin",
@@ -146,8 +156,8 @@ export function createApp(
       Array.isArray(profile) ||
       !Array.isArray(profile.skin) ||
       !Array.isArray(profile.food) ||
-      (profile.skin as unknown[]).some((c) => typeof c !== "string" || !SKIN_CHIPS.has(c as string)) ||
-      (profile.food as unknown[]).some((c) => typeof c !== "string" || !FOOD_CHIPS.has(c as string))
+      (profile.skin as unknown[]).some((c) => !isChipOrCustom(c, SKIN_CHIPS)) ||
+      (profile.food as unknown[]).some((c) => !isChipOrCustom(c, FOOD_CHIPS))
     ) {
       res.status(400).json({ error: "Please send a valid profile." });
       return;
