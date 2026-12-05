@@ -213,8 +213,10 @@ The only code written directly by Claude after that point is listed here:
 - Open-source libraries: React, Vite, React Router, Express, Vitest and others
 - **Google Gemini** API for reading label photos
 - Ingredient information was drafted with reference to public sources such as **CIR**,
-  **EU CosIng**, **DermNet NZ**, **PubChem**, **EFSA**, **FDA** and **Open Food Facts**,
-  written in our own words. No data from these sources is bundled.
+  **EU CosIng**, **DermNet NZ**, **AAD**, **National Eczema Association**, **PubChem**,
+  **MedlinePlus**, **NHS**, **WHO**, **EFSA**, **FDA**, **NIH ODS**, **MyHEALTH Malaysia**
+  and **Open Food Facts**, written in our own words. No data from these sources is
+  bundled and the app does not call them. The full list is in `docs/sources.md`.
 - Logo and brand: an original mark drawn for this project (see `docs/brand/`)
 
 ## Real user

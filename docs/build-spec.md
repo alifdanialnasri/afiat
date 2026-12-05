@@ -244,21 +244,24 @@ loads and uses it. Entries not yet reviewed are tagged `reviewed:false` and show
 as "AI explanation, not verified". The app never browses the web live: facts are
 written in advance from the sources below, in our own words, with a link back.
 
-Approved sources (curated `sources` links may only point to these):
+Approved sources (curated `sources` links may only point to these). The full, current
+list with usage notes and tested APIs is in `docs/sources.md`; this table is the summary:
 
 | Use | Source | Notes |
 |---|---|---|
-| Skincare safety | CIR (cir-safety.org), EU CosIng (ec.europa.eu/growth/tools-databases/cosing), DermNet (dermnetnz.org) | Primary for cosmetic ingredients and skin conditions |
+| Skincare safety | CIR (cir-safety.org), EU CosIng (ec.europa.eu/growth/tools-databases/cosing), DermNet (dermnetnz.org), AAD (aad.org), National Eczema Association (nationaleczema.org) | Primary for cosmetic ingredients and skin conditions. INCIDecoder (incidecoder.com) is for reading only, not for in-app links |
 | Chemical identity, synonyms | PubChem (pubchem.ncbi.nlm.nih.gov) | Has a free REST API, good for names and CAS numbers |
 | Food additives, E-numbers | EFSA (efsa.europa.eu), FDA additive listings (fda.gov), WHO/Codex | Official safety limits and approvals |
 | Packaged food, additives, allergens | Open Food Facts (world.openfoodfacts.org) | Free API and ingredient/additive taxonomies. Open data licence (ODbL): credit it in the app and README |
 | Supplements and herbal extracts | MedlinePlus (medlineplus.gov), NIH ODS (ods.od.nih.gov) | Public-domain US government text, plain language |
+| General health context | MedlinePlus, NHS (nhs.uk/conditions), Mayo Clinic, WHO, CDC | Condition and symptom background |
 | Research evidence | PubMed, Cochrane Library | For "what the evidence says" notes |
-| Malaysia | MOH / NPRA (npra.gov.my) for cosmetics and products | Local regulatory context |
+| Malaysia | MOH / NPRA (npra.gov.my) for cosmetics and products, MyHEALTH Malaysia (myhealth.gov.my) | Local regulatory context, and BM health wording |
 
 Not used in the product: medicine dosing, drug interaction and medicine
-databases (Drugs.com, NHS Medicines A to Z, MedlinePlus drug pages, Open drug
-data). Medicine checks are out of scope ("coming soon").
+databases (Drugs.com, NHS Medicines A to Z, MedlinePlus drug pages, DailyMed,
+openFDA, RxNav). Medicine checks are out of scope ("coming soon"). The app
+never calls any of these sites or APIs at runtime.
 
 Rules for using sources:
 - Write the explanations in our own words and link to the source. Do not copy
