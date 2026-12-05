@@ -1816,11 +1816,16 @@ input.ingredient-edit,
     color var(--dur-fast) var(--ease-soft);
 }
 
-.result-tab:hover {
-  background: #f4f2f9;
+/* hover only where a mouse exists: on touch screens :hover sticks after a tap
+   and was painting white text on a pale background */
+@media (hover: hover) {
+  .result-tab:hover {
+    background: #f4f2f9;
+  }
 }
 
-.result-tab--on {
+.result-tab--on,
+.result-tab--on:hover {
   background: var(--charcoal);
   color: #ffffff;
 }

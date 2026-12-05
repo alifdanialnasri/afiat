@@ -208,6 +208,8 @@ The only code written directly by Claude after that point is listed here:
 - Fix: custom sensitivities were rejected by the server (`server/src/app.ts`, `server/test/custom.test.ts`)
 - Fix: the skin and food custom-sensitivity boxes shared one text field
   (`client/src/screens/Sensitivities.tsx`, `client/tests/custom-inputs.test.tsx`)
+- Fix: the selected Why / Tips tab turned pale on touch screens because `:hover` stuck after a tap
+  (`client/src/theme.css`)
 - Sources and credits page, footer link and readable source labels
   (`client/src/sources.ts`, `client/src/screens/Sources.tsx`, `client/tests/sources.test.tsx`)
 
