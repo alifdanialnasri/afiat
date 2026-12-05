@@ -24,8 +24,9 @@ export function Sensitivities() {
   const navigate = useNavigate();
   const bp = useBreakpoint();
   const [profile, setProfileState] = useState<SensitivityProfile>(() => getProfile());
-  const [newCustom, setNewCustom] = useState("");
-  const [customError, setCustomError] = useState<string | null>(null);
+  // each custom box (skin / food) keeps its own text and error
+  const [customText, setCustomText] = useState({ skin: "", food: "" });
+  const [customError, setCustomError] = useState<{ group: "skin" | "food"; message: string } | null>(null);
 
   const save = (next: SensitivityProfile) => {
     setProfileState(next);
@@ -55,20 +56,21 @@ export function Sensitivities() {
 
   const addCustom = (group: "skin" | "food") => {
     setCustomError(null);
-    const name = sanitiseCustomName(newCustom);
+    const fail = (message: string) => setCustomError({ group, message });
+    const name = sanitiseCustomName(customText[group]);
     if (!name) {
-      setCustomError(t("sensitivities.custom.error"));
+      fail(t("sensitivities.custom.error"));
       return;
     }
     // avoid duplicates (case-insensitive) across both groups
     if (
       profile.custom.some((c) => c.name.toLowerCase() === name.toLowerCase())
     ) {
-      setCustomError(t("sensitivities.custom.duplicate"));
+      fail(t("sensitivities.custom.duplicate"));
       return;
     }
     if (profile.custom.length >= 10) {
-      setCustomError(t("sensitivities.custom.limit"));
+      fail(t("sensitivities.custom.limit"));
       return;
     }
     const entry: CustomSensitivity = { name, group };
@@ -78,7 +80,7 @@ export function Sensitivities() {
         ? { ...profile, skin: [...profile.skin, id], custom: [...profile.custom, entry] }
         : { ...profile, food: [...profile.food, id], custom: [...profile.custom, entry] };
     save(next);
-    setNewCustom("");
+    setCustomText((prev) => ({ ...prev, [group]: "" }));
   };
 
   const removeCustom = (name: string) => {
@@ -129,9 +131,9 @@ export function Sensitivities() {
                 className="ingredient-edit"
                 type="text"
                 maxLength={40}
-                value={newCustom}
+                value={customText[group]}
                 placeholder={t("sensitivities.custom.placeholder")}
-                onChange={(e) => setNewCustom(e.target.value)}
+                onChange={(e) => setCustomText((prev) => ({ ...prev, [group]: e.target.value }))}
                 onKeyDown={(e) => {
                   if (e.key === "Enter") {
                     e.preventDefault();
@@ -145,13 +147,13 @@ export function Sensitivities() {
                 className="icon-btn"
                 aria-label={t("sensitivities.custom.add")}
                 onClick={() => addCustom(group)}
-                disabled={newCustom.trim().length < 2}
+                disabled={customText[group].trim().length < 2}
               >
                 <PlusIcon size={20} />
               </button>
             </div>
-            {customError && (
-              <p className="feedback-error" role="alert">{customError}</p>
+            {customError && customError.group === group && (
+              <p className="feedback-error" role="alert">{customError.message}</p>
             )}
             <p className="muted" style={{ margin: 0, fontSize: "0.78rem" }}>
               {t("sensitivities.custom.hint")}

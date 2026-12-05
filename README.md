@@ -206,6 +206,8 @@ The only code written directly by Claude after that point is listed here:
 - Gemini as the main label reader with ILMU fallback, and the partial-photo prompt
   (`server/src/ilmu.ts`, `server/src/extract.ts`, tests in `server/test/gemini.test.ts`)
 - Fix: custom sensitivities were rejected by the server (`server/src/app.ts`, `server/test/custom.test.ts`)
+- Fix: the skin and food custom-sensitivity boxes shared one text field
+  (`client/src/screens/Sensitivities.tsx`, `client/tests/custom-inputs.test.tsx`)
 - Sources and credits page, footer link and readable source labels
   (`client/src/sources.ts`, `client/src/screens/Sources.tsx`, `client/tests/sources.test.tsx`)
 
