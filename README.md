@@ -210,6 +210,12 @@ The only code written directly by Claude after that point is listed here:
   (`client/src/screens/Sensitivities.tsx`, `client/tests/custom-inputs.test.tsx`)
 - Fix: the selected Why / Tips tab turned pale on touch screens because `:hover` stuck after a tap
   (`client/src/theme.css`)
+- Hardening before the public launch (`server/src/app.ts`, `server/src/rateLimit.ts`,
+  `server/src/feedbackRoutes.ts`, tests in `server/test/hardening.test.ts`):
+  security headers, per-route body limits (the earlier catch-all 8 MB parser overrode the
+  1 MB and 8 KB limits), 413 and 400 instead of 500 for oversized or broken requests, and
+  feedback limits that count only accepted posts (rejected posts get a 400 and no longer use
+  up the hourly allowance, with a separate 40-attempts-an-hour cap)
 - Sources and credits page, footer link and readable source labels
   (`client/src/sources.ts`, `client/src/screens/Sources.tsx`, `client/tests/sources.test.tsx`)
 

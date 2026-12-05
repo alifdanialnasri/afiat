@@ -55,10 +55,28 @@ export function createApp(
   // is the real client IP.
   app.set("trust proxy", 1);
 
-  // JSON body limits: 8 MB overall (image uploads for /api/extract),
-  // 1 MB for the text-only /api/analyze. Request bodies are never
-  // logged anywhere in this app.
-  app.use(express.json({ limit: "8mb", strict: false }));
+  // Security headers on every response. The CSP here only blocks framing and
+  // plugins and pins base/form targets; it does not restrict scripts or images,
+  // so the camera and photo preview keep working.
+  app.use((_req, res, next) => {
+    res.setHeader("X-Content-Type-Options", "nosniff");
+    res.setHeader("X-Frame-Options", "DENY");
+    res.setHeader(
+      "Content-Security-Policy",
+      "frame-ancestors 'none'; base-uri 'self'; object-src 'none'; form-action 'self'"
+    );
+    res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
+    res.setHeader("Permissions-Policy", "camera=(self), microphone=(), geolocation=(), payment=()");
+    res.setHeader("Strict-Transport-Security", "max-age=15552000");
+    next();
+  });
+
+  // JSON body limits, set per route (the first parser to run wins, so there is
+  // no catch-all one): 8 MB for photo uploads, 64 KB for pasted text, 1 MB for
+  // /api/analyze and 8 KB for feedback (registered with its routes).
+  // Request bodies are never logged anywhere in this app.
+  app.use("/api/extract-text", express.json({ limit: "64kb", strict: false }));
+  app.use("/api/extract", express.json({ limit: "8mb", strict: false }));
   app.use("/api/analyze", express.json({ limit: "1mb", strict: false }));
 
   const { config, readers, hasReader } = buildReadersForEnv(env);
@@ -314,8 +332,16 @@ export function createApp(
   });
 
   // Error handler: never echoes request bodies.
-  app.use((err: express.Errback, _req: express.Request, res: express.Response, _next: express.NextFunction) => {
-    void err;
+  app.use((err: unknown, _req: express.Request, res: express.Response, _next: express.NextFunction) => {
+    const type = (err as { type?: string } | null)?.type;
+    if (type === "entity.too.large") {
+      res.status(413).json({ error: "That is too large to send. Try a smaller photo or shorter text." });
+      return;
+    }
+    if (type === "entity.parse.failed") {
+      res.status(400).json({ error: "That request could not be read." });
+      return;
+    }
     res.status(500).json({ error: "Something went wrong. Please try again." });
   });
 

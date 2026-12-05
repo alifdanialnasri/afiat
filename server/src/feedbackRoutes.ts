@@ -45,6 +45,7 @@ export function registerFeedbackRoutes(
   // rate limiters (memory, keyed by IP hash)
   const post30s = new RateLimiter(1, 30_000);
   const postHour = new RateLimiter(3, 3_600_000);
+  const attemptLimiter = new RateLimiter(40, 3_600_000);
   const getLimiter = new RateLimiter(120, 60_000);
   const reportLimiter = new RateLimiter(5, 3_600_000);
 
@@ -107,20 +108,30 @@ export function registerFeedbackRoutes(
 
   app.post("/api/feedback", async (req: Request, res: Response) => {
     const key = ipHash(String(req.ip));
-    if (!post30s.allow(key)) {
+    // generous cap on every attempt, accepted or not, so the form cannot be hammered
+    if (!attemptLimiter.allow(key)) {
       res.status(429).json(friendlyError("rate_limited"));
       return;
     }
-    if (!postHour.allow(key)) {
-      res.status(429).json(friendlyError("rate_limited_hour"));
-      return;
-    }
 
+    // a rejected post is the writer's mistake, not spam: it gets its 400 and
+    // does not use up the "1 per 30 s / 3 per hour" allowance
     const result = validateFeedback(req.body ?? {});
     if (!result.ok) {
       res.status(400).json(friendlyError(result.code));
       return;
     }
+
+    if (!post30s.check(key)) {
+      res.status(429).json(friendlyError("rate_limited"));
+      return;
+    }
+    if (!postHour.check(key)) {
+      res.status(429).json(friendlyError("rate_limited_hour"));
+      return;
+    }
+    post30s.allow(key);
+    postHour.allow(key);
 
     try {
       const item = await store.add(result.value);

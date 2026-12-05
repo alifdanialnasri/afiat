@@ -26,6 +26,13 @@ export class RateLimiter {
     return true;
   }
 
+  /** true when one more request would be allowed. Does not count it. */
+  check(key: string, now = Date.now()): boolean {
+    const win = this.windows.get(key);
+    if (!win || win.resetAt <= now) return true;
+    return win.count < this.limit;
+  }
+
   /** Periodically drop expired windows so the map does not grow forever. */
   sweep(now = Date.now()): void {
     for (const [key, win] of this.windows) {
