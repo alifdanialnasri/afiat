@@ -278,5 +278,18 @@
   "tabs.feedback": "Maklum balas",
 
   "lang.en": "EN",
-  "lang.ms": "BM"
+  "lang.ms": "BM",
+  "sources.title": "Sumber dan penghargaan",
+  "sources.intro": "Penerangan bahan kami ditulis dengan perkataan sendiri selepas membaca sumber yang dipercayai ini. Ia maklumat umum, bukan nasihat perubatan. Afiat tidak menyalin teks mereka, dan imbasan serta kepekaan anda tidak pernah dihantar kepada mereka.",
+  "sources.group.health": "Kesihatan am",
+  "sources.group.skin": "Bahan kimia penjagaan kulit dan badan",
+  "sources.group.conditions": "Keadaan kulit",
+  "sources.group.food": "Makanan, bahan tambah dan alergen",
+  "sources.group.nutrition": "Pemakanan dan suplemen",
+  "sources.group.research": "Penyelidikan dan Malaysia",
+  "sources.credits.title": "Penghargaan",
+  "sources.credits.models": "Gambar label dibaca oleh Google Gemini dan model ILMU (YTL AI Labs). Model ILMU juga menulis penerangan.",
+  "sources.credits.off": "Data Open Food Facts dilesenkan di bawah Open Database Licence (ODbL).",
+  "sources.credits.fonts": "Fon: Fraunces dan Inter (SIL Open Font License).",
+  "footer.sources": "Sumber dan penghargaan"
 }

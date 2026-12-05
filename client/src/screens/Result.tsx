@@ -1,3 +1,4 @@
+import { sourceLabel } from "../sources";
 import { useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
 import { useLang } from "../i18n/LangContext";
@@ -281,7 +282,7 @@ function IngredientRow({
                 </span>
                 {ing.source.links.map((url) => (
                   <a key={url} href={url} target="_blank" rel="noopener noreferrer">
-                    {url.replace(/^https?:\/\//, "").slice(0, 48)}
+                    {sourceLabel(url)}
                   </a>
                 ))}
               </div>

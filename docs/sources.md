@@ -22,7 +22,7 @@ Reference sources used to **read and then write** the ingredient explanations in
 | Mayo Clinic (mayoclinic.org) | Detailed causes, symptoms, treatment |
 | WHO (who.int) | Global health facts and fact sheets |
 | CDC (cdc.gov) | Infections, vaccines, prevention |
-| MyHEALTH Malaysia (myhealth.gov.my) | Ministry of Health guidance, English and Malay. Useful for BM wording |
+| MyHEALTH Malaysia (myhealth.gov.my) | Ministry of Health guidance, English and Malay. Useful for BM wording. The domain did not resolve when checked on 5 Dec 2026, so it is not linked in the app until the correct address is confirmed |
 
 ## 2. Skincare and body care chemicals
 

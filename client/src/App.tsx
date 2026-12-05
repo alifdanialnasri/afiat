@@ -11,6 +11,7 @@ import { SafePicks } from "./screens/SafePicks";
 import { Feedback } from "./screens/Feedback";
 import { Learn } from "./screens/Learn";
 import { Profile } from "./screens/Profile";
+import { Sources } from "./screens/Sources";
 import { getHistory } from "./history";
 import type { HistoryEntry } from "./history";
 
@@ -50,6 +51,7 @@ export function App() {
       <Route path="/learn" element={<Learn />} />
       <Route path="/feedback" element={<Feedback />} />
       <Route path="/profile" element={<Profile />} />
+      <Route path="/sources" element={<Sources />} />
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );

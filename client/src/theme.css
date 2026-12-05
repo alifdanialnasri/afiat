@@ -2249,3 +2249,26 @@ input.ingredient-edit,
     animation-delay: 0ms !important;
   }
 }
+
+/* ---------- Sources and credits ---------- */
+
+.source-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.source-list a {
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footnote a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

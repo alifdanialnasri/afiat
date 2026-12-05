@@ -278,5 +278,18 @@
   "tabs.feedback": "Feedback",
 
   "lang.en": "EN",
-  "lang.ms": "BM"
+  "lang.ms": "BM",
+  "sources.title": "Sources and credits",
+  "sources.intro": "Our ingredient explanations are written in our own words after reading these trusted sources. They are general information, not medical advice. Afiat does not copy their text, and your scans and sensitivities are never sent to them.",
+  "sources.group.health": "General health",
+  "sources.group.skin": "Skincare and body care chemicals",
+  "sources.group.conditions": "Skin conditions",
+  "sources.group.food": "Food, additives and allergens",
+  "sources.group.nutrition": "Nutrition and supplements",
+  "sources.group.research": "Research and Malaysia",
+  "sources.credits.title": "Credits",
+  "sources.credits.models": "Label photos are read by Google Gemini and ILMU models (YTL AI Labs). ILMU models also write the explanations.",
+  "sources.credits.off": "Open Food Facts data is licensed under the Open Database Licence (ODbL).",
+  "sources.credits.fonts": "Fonts: Fraunces and Inter (SIL Open Font License).",
+  "footer.sources": "Sources and credits"
 }
