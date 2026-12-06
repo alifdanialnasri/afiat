@@ -18,7 +18,7 @@ prototype made for one real person, not a finished commercial product.
 | | |
 |---|---|
 | **Live app** | https://afiat.alifdanialnasri.com |
-| **Demo video** | [Watch the demo (1:42)](https://github.com/alifdanialnasri/afiat/blob/main/docs/demo/afiat-demo.mp4) |
+| **Demo video** | [Watch the demo on YouTube (1:42)](https://www.youtube.com/watch?v=uuJOv0bDY8Q) ([copy in this repo](https://github.com/alifdanialnasri/afiat/blob/main/docs/demo/afiat-demo.mp4)) |
 | **Code** | this repository |
 
 ---
