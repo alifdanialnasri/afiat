@@ -18,7 +18,7 @@ prototype made for one real person, not a finished commercial product.
 | | |
 |---|---|
 | **Live app** | https://afiat.alifdanialnasri.com |
-| **Demo video** | [Watch the demo (1:26)](https://github.com/alifdanialnasri/afiat/blob/main/docs/demo/afiat-demo.mp4) |
+| **Demo video** | [Watch the demo (1:42)](https://github.com/alifdanialnasri/afiat/blob/main/docs/demo/afiat-demo.mp4) |
 | **Code** | this repository |
 
 ---
@@ -232,10 +232,15 @@ The only code written directly by Claude after that point is listed here:
   bundled and the app does not call them. The full list is in `docs/sources.md`.
 - Logo and brand: an original mark drawn for this project (see `docs/brand/`)
 
-## Real user
+## Real use
 
-_To be added after the real-user session: who used it, what they checked, and one quote,
-only with their agreement._
+The demo video is a screen recording of a real scan on an iPhone: a real skincare product
+(a d'Alba spray) was photographed with the camera, read by the two readers, checked and
+analysed, then saved to the history on the phone. The result was **Use caution** because the
+product contains fragrance. Nothing in that part was scripted. Only the short Bahasa Malaysia
+clip is a scripted run on a second phone, and the video labels it as such.
+
+_A quote from the person who used it can be added here with their agreement._
 
 ## Feedback
 
